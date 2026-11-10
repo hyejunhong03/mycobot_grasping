@@ -1,0 +1,735 @@
+<title>myCobot 280 궤적 제어 검증 기록</title>
+
+<style>
+  :root {
+    --paper:      #f4f6f8;
+    --paper-2:    #eaeef2;
+    --ink:        #151e27;
+    --ink-2:      #3d4c5a;
+    --mid:        #5b6977;
+    --rule:       #cfd8e0;
+    --accent:     #c25c05;
+    --accent-dim: #f0e2d2;
+    --pass:       #16704f;
+    --pass-bg:    #dcece5;
+    --fail:       #a32e1e;
+    --fail-bg:    #f3ddd9;
+
+    --sans: ui-sans-serif, system-ui, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --serif: Georgia, "Times New Roman", serif;
+    --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper:      #121a22;
+      --paper-2:    #1a242e;
+      --ink:        #e6ecf1;
+      --ink-2:      #b3c0cb;
+      --mid:        #8496a5;
+      --rule:       #2c3a47;
+      --accent:     #f0913d;
+      --accent-dim: #37281a;
+      --pass:       #5fc79c;
+      --pass-bg:    #17322a;
+      --fail:       #e8806e;
+      --fail-bg:    #38201c;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --paper:      #121a22;
+    --paper-2:    #1a242e;
+    --ink:        #e6ecf1;
+    --ink-2:      #b3c0cb;
+    --mid:        #8496a5;
+    --rule:       #2c3a47;
+    --accent:     #f0913d;
+    --accent-dim: #37281a;
+    --pass:       #5fc79c;
+    --pass-bg:    #17322a;
+    --fail:       #e8806e;
+    --fail-bg:    #38201c;
+  }
+
+  :root[data-theme="light"] {
+    --paper:      #f4f6f8;
+    --paper-2:    #eaeef2;
+    --ink:        #151e27;
+    --ink-2:      #3d4c5a;
+    --mid:        #5b6977;
+    --rule:       #cfd8e0;
+    --accent:     #c25c05;
+    --accent-dim: #f0e2d2;
+    --pass:       #16704f;
+    --pass-bg:    #dcece5;
+    --fail:       #a32e1e;
+    --fail-bg:    #f3ddd9;
+  }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: 17px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    max-width: 78ch;
+    margin: 0 auto;
+    padding: 4rem 1.5rem 6rem;
+    display: flex;
+    flex-direction: column;
+    gap: 3.5rem;
+  }
+
+  /* ---------- masthead ---------- */
+
+  .masthead { display: flex; flex-direction: column; gap: 1rem; }
+
+  .kicker {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  h1 {
+    font-family: var(--sans);
+    font-size: clamp(1.9rem, 5vw, 2.7rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.12;
+    text-wrap: balance;
+    margin: 0;
+  }
+
+  .standfirst {
+    color: var(--ink-2);
+    font-size: 1.06rem;
+    max-width: 62ch;
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--rule);
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--mid);
+  }
+  .meta b { color: var(--ink-2); font-weight: 500; }
+
+  /* ---------- sections ---------- */
+
+  section { display: flex; flex-direction: column; gap: 1.1rem; }
+
+  h2 {
+    font-family: var(--sans);
+    font-size: 1.3rem;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    margin: 0;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--ink);
+  }
+
+  h3 {
+    font-family: var(--sans);
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 0.6rem 0 0;
+    color: var(--ink);
+  }
+
+  p { margin: 0; max-width: 68ch; }
+
+  code {
+    font-family: var(--mono);
+    font-size: 0.87em;
+    background: var(--paper-2);
+    padding: 0.1em 0.35em;
+    border-radius: 2px;
+  }
+
+  pre {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    line-height: 1.6;
+    background: var(--paper-2);
+    border-left: 2px solid var(--accent);
+    padding: 0.9rem 1.1rem;
+    overflow-x: auto;
+    margin: 0;
+  }
+  pre code { background: none; padding: 0; font-size: inherit; }
+
+  /* ---------- tables ---------- */
+
+  .scroller { overflow-x: auto; }
+
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  th {
+    text-align: left;
+    font-weight: 500;
+    color: var(--mid);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-size: 0.68rem;
+    padding: 0 0.9rem 0.5rem 0;
+    border-bottom: 1px solid var(--ink-2);
+    white-space: nowrap;
+  }
+
+  td {
+    padding: 0.42rem 0.9rem 0.42rem 0;
+    border-bottom: 1px solid var(--rule);
+    white-space: nowrap;
+  }
+  td:last-child, th:last-child { padding-right: 0; }
+  .num { text-align: right; }
+
+  caption {
+    caption-side: bottom;
+    text-align: left;
+    font-family: var(--sans);
+    font-size: 0.78rem;
+    color: var(--mid);
+    padding-top: 0.7rem;
+    white-space: normal;
+  }
+
+  /* ---------- verdict chips ---------- */
+
+  .chip {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 0.12em 0.5em;
+    border-radius: 2px;
+  }
+  .chip.ok   { color: var(--pass); background: var(--pass-bg); }
+  .chip.no   { color: var(--fail); background: var(--fail-bg); }
+  .chip.warn { color: var(--accent); background: var(--accent-dim); }
+
+  /* ---------- result strip ---------- */
+
+  .strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+  }
+  .cell {
+    background: var(--paper);
+    padding: 0.9rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+  .cell .label {
+    font-family: var(--mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--mid);
+  }
+  .cell .value {
+    font-family: var(--sans);
+    font-size: 1.35rem;
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+  }
+  .cell .note { font-family: var(--sans); font-size: 0.74rem; color: var(--mid); }
+
+  /* ---------- callout ---------- */
+
+  .callout {
+    background: var(--paper-2);
+    border-left: 3px solid var(--accent);
+    padding: 1rem 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+  .callout .tag {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .callout p { font-size: 0.95rem; }
+
+  ul { margin: 0; padding-left: 1.2rem; display: flex; flex-direction: column; gap: 0.45rem; }
+  li { max-width: 66ch; }
+
+  footer {
+    border-top: 1px solid var(--rule);
+    padding-top: 1.2rem;
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    color: var(--mid);
+  }
+
+  a { color: var(--accent); }
+  a:focus-visible, :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+</style>
+
+<div class="wrap">
+
+  <header class="masthead">
+    <div class="kicker">검증 기록 · mycobot_280_gazebo</div>
+    <h1>myCobot 280 M5 — 6축 · 그리퍼 궤적 제어</h1>
+    <p class="standfirst">
+      Gazebo Classic 11 물리 시뮬레이션에서 6축 팔과 어댑티브 그리퍼를
+      <code>joint_trajectory_controller</code>로 구동한 결과와, 그 과정에서 찾아 고친
+      두 건의 결함을 정리한 기록.
+    </p>
+    <div class="meta">
+      <span><b>패키지</b> colcon_ws/src/mycobot_280_gazebo</span>
+      <span><b>환경</b> ROS 2 Humble · Gazebo Classic 11.10.2</span>
+      <span><b>모델</b> mycobot_280_m5_adaptive_gripper.urdf</span>
+    </div>
+  </header>
+
+  <section>
+    <h2>결과 요약</h2>
+    <div class="strip">
+      <div class="cell">
+        <span class="label">FK ↔ Gazebo TF</span>
+        <span class="value">0.00 mm</span>
+        <span class="note">기구학 모델 일치</span>
+      </div>
+      <div class="cell">
+        <span class="label">홈 자세 최대 편차</span>
+        <span class="value">0.0084°</span>
+        <span class="note">기동 직후 6축</span>
+      </div>
+      <div class="cell">
+        <span class="label">그리퍼 추종 오차</span>
+        <span class="value">0.0000</span>
+        <span class="note">rad · 전 구간 6개 관절</span>
+      </div>
+      <div class="cell">
+        <span class="label">잔류 진동</span>
+        <span class="value">11 µm</span>
+        <span class="note">팔 끝 환산 · 드리프트 없음</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>구성</h2>
+    <p>
+      업스트림 <code>mycobot_ros2</code> 클론은 수정하지 않고, 메시만 재사용하는 별도
+      패키지를 만들었다. 원본 URDF는 시각화 전용이라 물리 시뮬에 필요한 요소가 없어
+      관성값, 월드 고정, 0이 아닌 속도 한계, <code>&lt;ros2_control&gt;</code> 블록을
+      새로 작성했다.
+    </p>
+
+    <div class="scroller">
+      <table>
+        <thead>
+          <tr><th>컨트롤러</th><th>타입</th><th>담당 관절</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>joint_state_broadcaster</td>
+            <td>JointStateBroadcaster</td>
+            <td>전체</td>
+          </tr>
+          <tr>
+            <td>arm_controller</td>
+            <td>JointTrajectoryController</td>
+            <td>6축</td>
+          </tr>
+          <tr>
+            <td>gripper_trajectory_controller</td>
+            <td>JointTrajectoryController</td>
+            <td>gripper_controller 1개</td>
+          </tr>
+        </tbody>
+        <caption>
+          그리퍼도 궤적 컨트롤러로 통일해서 <code>rqt_joint_trajectory_controller</code>가
+          팔과 함께 슬라이더를 제공한다. 실기 이식 시에는 파지력(<code>max_effort</code>)을
+          갖는 <code>GripperActionController</code>가 표준이다.
+          <code>gripper_control:=effort</code>로 띄우면 그리퍼가
+          <code>gripper_effort_controller</code>로 올라가 여기 목록에서 사라지고,
+          링키지를 붙드는 <code>gripper_coupler</code>가 함께 뜬다.
+        </caption>
+      </table>
+    </div>
+
+    <pre><code>ros2 launch mycobot_280_gazebo gazebo.launch.py
+ros2 run  mycobot_280_gazebo go_home
+ros2 run  rqt_joint_trajectory_controller rqt_joint_trajectory_controller</code></pre>
+  </section>
+
+  <section>
+    <h2>6축 궤적 제어</h2>
+    <p>
+      "명령한 자세에 도달했다"는 주장은 근거가 세 갈래로 나뉜다. 액션의
+      <code>SUCCEEDED</code>는 컨트롤러의 자기 보고라 가장 약하고, 실제 근거는 명령값과
+      실측 관절각의 직접 비교다.
+    </p>
+
+    <div class="scroller">
+      <table>
+        <thead>
+          <tr>
+            <th>관절</th>
+            <th class="num">명령</th>
+            <th class="num">실측</th>
+            <th class="num">오차</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>joint2_to_joint1</td><td class="num">+0.3660</td><td class="num">+0.3660</td><td class="num">0.0000</td></tr>
+          <tr><td>joint3_to_joint2</td><td class="num">+0.0058</td><td class="num">+0.0058</td><td class="num">0.0000</td></tr>
+          <tr><td>joint4_to_joint3</td><td class="num">−1.5967</td><td class="num">−1.5968</td><td class="num">0.0001</td></tr>
+          <tr><td>joint5_to_joint4</td><td class="num">+0.0134</td><td class="num">+0.0135</td><td class="num">0.0001</td></tr>
+          <tr><td>joint6_to_joint5</td><td class="num">+0.0028</td><td class="num">+0.0028</td><td class="num">0.0000</td></tr>
+          <tr><td>joint6output_to_joint6</td><td class="num">+0.3637</td><td class="num">+0.3637</td><td class="num">0.0000</td></tr>
+        </tbody>
+        <caption>단위 rad. <code>demo_motion</code>의 lift 자세에서 <code>/joint_states</code> 실측.</caption>
+      </table>
+    </div>
+
+    <h3>기구학 모델 대조</h3>
+    <p>
+      URDF의 관절 원점·자세를 손으로 옮겨 적어 별도로 구현한 정기구학과,
+      <code>robot_state_publisher</code>가 KDL로 내보내는 TF를 <code>gripper_base</code>
+      기준으로 비교한 결과 <b>0.00 mm</b>로 일치했다. 이는 IK 웨이포인트를 뽑기 위한
+      내 계산 도구가 Gazebo 모델과 같은 로봇을 보고 있다는 확인이며, 이 URDF가 실물
+      myCobot 280과 일치하는지는 별개 문제로 실기 없이는 확인할 수 없다.
+    </p>
+  </section>
+
+  <section>
+    <h2>그리퍼 — 하나의 모터, 여섯 개의 관절</h2>
+    <p>
+      어댑티브 그리퍼는 손가락 관절이 6개인데 구동원은 하나다. URDF는 이를
+      <code>&lt;mimic&gt;</code> 태그로 표현하지만, <b>Gazebo는 URDF를 SDF로 변환하면서
+      이 태그를 버린다.</b> 그대로 두면 나머지 5개가 중력에 흔들리는 자유 관절이 된다.
+      그래서 같은 관계를 <code>&lt;ros2_control&gt;</code> 블록에 파라미터로 한 번 더
+      선언해야 한다.
+    </p>
+
+    <pre><code>&lt;joint name="gripper_left3_to_gripper_left1"&gt;
+  &lt;param name="mimic"&gt;gripper_controller&lt;/param&gt;
+  &lt;param name="multiplier"&gt;-1.0&lt;/param&gt;
+&lt;/joint&gt;</code></pre>
+
+    <p>
+      결과적으로 같은 정보가 두 곳에 존재한다. RViz와
+      <code>robot_state_publisher</code>는 위쪽 <code>&lt;mimic&gt;</code>을 보고,
+      Gazebo 물리 엔진은 아래쪽 <code>&lt;param&gt;</code>을 본다. 이 이중 구조가
+      아래 결함이 오래 숨어 있던 이유다.
+    </p>
+  </section>
+
+  <section>
+    <h2>결함 1 — mimic 관절 한계 포화</h2>
+
+    <div class="callout">
+      <span class="tag">증상</span>
+      <p>
+        구동 관절 <code>gripper_controller</code>는 −0.74까지 움직이는데, 1:1로 따라가야
+        할 mimic 관절 3개의 URDF 한계가 그 범위를 덮지 못했다. −0.5를 넘어서면 집게
+        끝단만 한계에 걸려 멈추고 근위부는 계속 회전해, 손가락이 오므라드는 대신 벌어졌다.
+      </p>
+    </div>
+
+    <div class="scroller">
+      <table>
+        <thead>
+          <tr>
+            <th>관절</th>
+            <th class="num">배율</th>
+            <th class="num">원본 한계</th>
+            <th class="num">−0.74 명령 시</th>
+            <th class="num">수정 후</th>
+            <th>판정</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>gripper_left3_to_gripper_left1</td><td class="num">−1</td>
+            <td class="num">−0.50 … +0.50</td><td class="num">+0.50</td>
+            <td class="num">+0.74</td><td><span class="chip no">포화</span></td>
+          </tr>
+          <tr>
+            <td>gripper_right3_to_gripper_right1</td><td class="num">+1</td>
+            <td class="num">−0.50 … +0.50</td><td class="num">−0.50</td>
+            <td class="num">−0.74</td><td><span class="chip no">포화</span></td>
+          </tr>
+          <tr>
+            <td>gripper_base_to_gripper_right3</td><td class="num">−1</td>
+            <td class="num">−0.15 … +0.70</td><td class="num">+0.70</td>
+            <td class="num">+0.74</td><td><span class="chip no">포화</span></td>
+          </tr>
+          <tr>
+            <td>gripper_base_to_gripper_left2</td><td class="num">+1</td>
+            <td class="num">−0.80 … +0.50</td><td class="num">−0.74</td>
+            <td class="num">−0.74</td><td><span class="chip ok">정상</span></td>
+          </tr>
+          <tr>
+            <td>gripper_base_to_gripper_right2</td><td class="num">−1</td>
+            <td class="num">−0.50 … +0.80</td><td class="num">+0.74</td>
+            <td class="num">+0.74</td><td><span class="chip ok">정상</span></td>
+          </tr>
+        </tbody>
+        <caption>
+          단위 rad. 수정은 1:1 mimic 관절의 한계를 구동 관절의 전체 가동 범위를 덮도록
+          넓히는 것. 수정 후 6개 관절 모두 −0.74 … +0.15 전 구간을 오차 없이 추종한다.
+        </caption>
+      </table>
+    </div>
+
+    <div class="callout">
+      <span class="tag">왜 늦게 찾았나</span>
+      <p>
+        mimic 관절은 <code>gazebo_ros2_control</code>이 state interface를 만들지 않아
+        원래 이름으로는 <code>/joint_states</code>에서 보이지 않는다. 반면
+        <code>robot_state_publisher</code>는 관절 한계와 무관하게 배율만 곱해 TF를
+        계산하므로, <b>RViz에서는 멀쩡해 보이고 Gazebo 안에서만 틀어져 있었다.</b>
+        <code>/dynamic_joint_states</code>에 <code>&lt;이름&gt;_mimic</code>으로 노출된
+        실측값을 읽고서야 드러났다.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <h2>결함 2 — 기동 시 중력 처짐</h2>
+    <p>
+      Gazebo Classic은 종료 시 상태를 저장하지 않는다. 그럼에도 매번 다른 자세로
+      시작하는 것처럼 보였는데, 원인은 이전 세션이 아니라 기동 순서였다. 모델이 스폰된
+      뒤 컨트롤러가 활성화되기까지 1–2초 동안 물리가 먼저 돌고, 그 사이 처진 자세를
+      컨트롤러가 그대로 붙잡았다.
+    </p>
+
+    <div class="scroller">
+      <table>
+        <thead>
+          <tr>
+            <th>단계</th>
+            <th class="num">j3</th><th class="num">j4</th>
+            <th class="num">최대 편차</th><th>판정</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>수정 전</td><td class="num">+0.2841</td><td class="num">−0.4213</td>
+            <td class="num">24.1°</td><td><span class="chip no">처짐</span></td>
+          </tr>
+          <tr>
+            <td><code>initial_value</code>만</td><td class="num">+0.0940</td><td class="num">−0.1734</td>
+            <td class="num">9.9°</td><td><span class="chip warn">부족</span></td>
+          </tr>
+          <tr>
+            <td>+ <code>go_home</code></td><td class="num">+0.00006</td><td class="num">−0.00015</td>
+            <td class="num">0.0084°</td><td><span class="chip ok">해결</span></td>
+          </tr>
+        </tbody>
+        <caption>
+          단위 rad. <code>initial_value</code>는 스폰 각도만 정하므로 그것만으로는
+          처짐을 막지 못한다. 스포너 종료 후 홈 궤적을 보내는 <code>go_home</code> 노드가
+          실제로 자세를 고정한다.
+        </caption>
+      </table>
+    </div>
+
+    <h3>잔류 진동</h3>
+    <p>
+      홈에 정지한 상태에서도 관절값이 마지막 자리에서 미세하게 움직인다. 25초 동안
+      4,994개를 샘플링해 확인한 결과 최대 진폭은 3.9 × 10⁻⁵ rad(0.0022°)로, 팔 끝에서
+      약 11 µm다. 전반부와 후반부 평균의 차이는 1.6 × 10⁻⁸ rad — 진폭보다 세 자릿수
+      작아 <b>한 방향으로 흐르는 드리프트가 아니라 제자리 진동</b>이다. ODE 솔버가 중력
+      하중 아래서 매 스텝 구속조건을 푸는 과정의 수치 잔차이며, 실물 myCobot 280의
+      반복정밀도(±0.5 mm)보다 50배 작다.
+    </p>
+  </section>
+
+  <section>
+    <h2>기동 검증 항목</h2>
+    <div class="scroller">
+      <table>
+        <thead>
+          <tr><th>항목</th><th class="num">결과</th><th>판정</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>컨트롤러 활성화</td><td class="num">3 / 3</td><td><span class="chip ok">통과</span></td></tr>
+          <tr><td>메시 로드 오류</td><td class="num">0</td><td><span class="chip ok">통과</span></td></tr>
+          <tr><td>mimic 관절 배선</td><td class="num">5 / 5</td><td><span class="chip ok">통과</span></td></tr>
+          <tr><td>gzserver 비정상 종료</td><td class="num">0</td><td><span class="chip ok">통과</span></td></tr>
+          <tr><td>robot_description 파싱 오류</td><td class="num">0</td><td><span class="chip ok">통과</span></td></tr>
+          <tr><td>demo_motion 7단계 완주</td><td class="num">7 / 7</td><td><span class="chip ok">통과</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>이 조합에서 걸렸던 함정</h2>
+    <ul>
+      <li>
+        원본 URDF는 모든 관절 한계에 <code>velocity="0"</code>을 선언한다.
+        <code>ros2_control</code>이 이를 그대로 받아들여 아무것도 움직이지 않는다.
+      </li>
+      <li>
+        <code>gazebo_ros2_control</code> 0.4.10은 URDF 전체를 controller_manager에
+        <code>--param</code> 오버라이드로 넘기고 rcl이 이를 YAML로 파싱한다.
+        <code>-&nbsp;</code>로 시작하는 주석 줄이 YAML 시퀀스로 해석되어 플러그인이
+        죽는다. launch에서 XML 주석을 제거해 우회했다.
+      </li>
+      <li>
+        PID 게인 파라미터(<code>pos_kp</code> 등)는 <code>&lt;command_interface&gt;</code>
+        안이 아니라 관절 레벨에 두어야 한다. 안쪽에 넣으면 파싱은 되지만 조용히 무시된다.
+      </li>
+      <li>
+        메시가 <code>package://</code>에서 <code>model://</code>로 변환되므로,
+        패키지 share 디렉터리의 <b>상위</b> 경로를 <code>GAZEBO_MODEL_PATH</code>에
+        넣어야 해결된다.
+      </li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>그 다음 — 마찰 파지</h2>
+    <p>
+      이 문서를 쓸 당시 남은 과제가 물체 파지였다. 마찰만으로 쥐는 물리 파지는
+      <b>된다</b>. 다만 그렇게 결론 내리기까지 한 번 반대로 결론 내렸고, 그 오진의
+      경위가 결과 자체만큼 남길 가치가 있어 함께 적는다.
+    </p>
+
+    <div class="scroller">
+      <table>
+        <thead>
+          <tr><th>물체</th><th class="num">목표 오차 (mm)</th>
+              <th class="num">턱 안 미끄러짐 (mm)</th><th>판정</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>25 mm, 20 g &mdash; 10회</td><td class="num">11 ~ 28</td>
+              <td class="num">중앙 2</td><td><span class="chip ok">10/10</span></td></tr>
+          <tr><td>15 mm, 4.3 g</td><td class="num">16, 27, 12</td>
+              <td class="num">1, 2, 1</td><td><span class="chip ok">3/3</span></td></tr>
+          <tr><td>35 mm, 55 g</td><td class="num">43, 14, 13</td>
+              <td class="num">1, 1, 1</td><td><span class="chip ok">3/3</span></td></tr>
+          <tr><td>25 mm, 80 g</td><td class="num">26, 49, 27</td>
+              <td class="num">2, 2, 1</td><td><span class="chip ok">3/3</span></td></tr>
+          <tr><td>25 mm, 200 g</td><td class="num">21, 22, 21</td>
+              <td class="num">1, 1, 1</td><td><span class="chip ok">3/3</span></td></tr>
+          <tr><td>25 mm, 400 g</td><td class="num">80, 205, 18</td>
+              <td class="num">126, 190, 25</td><td><span class="chip no">1/3 &mdash; 한계</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>
+      패드 길이가 26.4 mm인데 미끄러짐 중앙값이 2 mm다. 접촉의 10분의 1도 안 쓰고
+      버틴다. 400 g의 실패 방식이 특징적인데, 동일 조건 3회에서 미끄러짐이 25 / 126 /
+      190 mm로 제각각이다. 확실히 실패하는 게 아니라 마찰 한계 근처에서 이기고 지고가
+      갈리는 것이므로, 그 근처는 신뢰하면 안 된다.
+    </p>
+
+    <h3>무엇이 잡게 하는가</h3>
+    <p>
+      <code>gripper.py</code>의 상수 두 개다. 하나씩 분리해서 재고 나서야 갈렸다.
+      각 조건 3회.
+    </p>
+
+    <div class="scroller">
+      <table>
+        <thead>
+          <tr><th class="num">GRIP_TORQUE</th><th class="num">FOLLOW_TORQUE</th>
+              <th class="num">링키지 오차</th><th class="num">목표 오차</th><th>결과</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="num">0.02</td><td class="num">0.05</td><td class="num">16 mrad</td>
+              <td class="num">107~230 mm</td><td><span class="chip no">운반 중 낙하</span></td></tr>
+          <tr><td class="num">0.10</td><td class="num">0.05</td><td class="num">233 mrad</td>
+              <td class="num">&mdash;</td><td><span class="chip no">변형되어 끼임</span></td></tr>
+          <tr><td class="num">0.02</td><td class="num">0.25</td><td class="num">18 mrad</td>
+              <td class="num">217~230 mm</td><td><span class="chip no">운반 중 낙하</span></td></tr>
+          <tr><td class="num"><b>0.10</b></td><td class="num"><b>0.25</b></td><td class="num">26 mrad</td>
+              <td class="num"><b>15~39 mm</b></td><td><span class="chip ok">운반·안착</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>
+      잡는 건 <code>GRIP_TORQUE</code>다. <code>FOLLOW_TORQUE</code>는 그 힘을 줄 때
+      링키지가 형상을 유지하도록 앞서 있기만 하면 된다. 3행이 증거다 &mdash; 링키지를
+      18 mrad로 완벽히 붙들어도 물체는 그대로 빠져나간다. 2행은 팔로워 서보가 포화된
+      경우로, 오른쪽 손가락이 25° 접히면서 물체가 <b>변형된 그리퍼에 끼인다</b>.
+      밖에서 보면 오래 잡고 있어 성공처럼 보이지만 파지가 아니다.
+    </p>
+
+    <div class="callout">
+      <span class="tag">한 번 반대로 결론 냈다</span>
+      <p>
+        토크를 올리기 전, 마찰 파지는 불가능하다고 결론 내리고 문서에 그렇게 적었다.
+        근거가 약하지 않았다 &mdash; 마찰 계수 2→200, 솔버 반복 100→1000, 솔버 교체,
+        접촉 표면층 10배, 패드 <code>maxVel</code>, 접촉 강성 <code>kp</code>,
+        물체 질량 20 g→4.3 g. 전부 실측했고 <b>전부 미끄러짐을 바꾸지 못했다.</b>
+        그 관측들은 지금도 사실이다.
+      </p>
+      <p>
+        틀린 건 거기서 끌어낸 결론이다. 마찰력은
+        <code>&mu; &times; 수직항력</code>인데 부족한 쪽이 수직항력이었다. 부족한 항에
+        100배를 곱해도 안 변하는 게 당연한데, 그걸 "이 접촉에 마찰이 아예 적용되지
+        않는다"로 읽었다. 파지력을 원인 후보에서 지운 근거도 정적 여유였다 &mdash;
+        패드당 2.7 N 대 큐브 0.196 N이면 27배로 보인다. 정적 여유가 있는 것과 움직이는
+        운반 내내 힘을 전달하는 것은 다른 문제였다.
+      </p>
+    </div>
+
+    <div class="callout">
+      <span class="tag">지표가 실패를 못 봤다</span>
+      <p>
+        한동안 성공 판정을 <b>들어올린 최고 높이</b>로 했고, 미끄러짐은 큐브가 50 mm
+        위에 있는 동안의 샘플만 골라 쟀다. 큐브는 매번 116 mm까지 올라갔다가 떨어지는데
+        최고 높이로는 그 둘을 구분할 수 없고, 50 mm 필터는 낙하 구간을 구조적으로
+        버리므로 남은 샘플은 언제나 안정된 파지처럼 보인다. 판정은 반드시
+        <b>물체가 최종적으로 놓인 위치와 목표 위치의 차이</b>로 해야 한다.
+      </p>
+    </div>
+
+    <h3>남길 것 두 가지</h3>
+    <ul>
+      <li><b>아무 효과 없는 파라미터는 그 메커니즘 전체가 무관하다는 증거가 아니다.</b>
+        같은 곱셈식의 다른 항이 병목이라는 뜻일 수도 있다.</li>
+      <li><b>대리 지표가 아니라 결과로 판정한다.</b> 최고 높이는 파지의 대리 지표였고,
+        실패를 볼 수 없는 방향으로 틀려 있었다.</li>
+    </ul>
+
+    <p>
+      기본값은 부착 방식이다. 배치 정확도가 0~1 mm로 마찰의 11~28 mm보다 앞서고
+      가반하중 제한도 없기 때문이다. 파지 자체가 연구 대상이면
+      <code>attach_grasp:=false gripper_control:=effort arm_control:=velocity</code>로
+      마찰 경로를 쓴다. 자세한 측정값은 <code>README.md</code>의 Grasping 절에 있다.
+    </p>
+  </section>
+
+  <footer>
+    mycobot_280_gazebo · 검증은 모두 헤드리스 실행에서 측정, 슬라이더 동작은 GUI에서 확인
+  </footer>
+
+</div>

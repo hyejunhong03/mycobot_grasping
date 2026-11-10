@@ -1,0 +1,12 @@
+indep_a|red cube 0.025 @0.12,0.12; blue cylinder 0.025 @0.17,0.06
+indep_b|blue cylinder 0.025 @0.12,0.12; red cube 0.025 @0.17,0.06
+colour_a|red cube 0.025 @0.12,0.12; red cylinder 0.025 @0.17,0.06
+colour_b|red cylinder 0.025 @0.12,0.12; red cube 0.025 @0.17,0.06
+shape_a|red cube 0.025 @0.12,0.12; blue cube 0.025 @0.17,0.06
+shape_b|blue cube 0.025 @0.12,0.12; red cube 0.025 @0.17,0.06
+size_a|red cube 0.020 @0.12,0.12; red cube 0.035 @0.17,0.06
+size_b|red cube 0.035 @0.12,0.12; red cube 0.020 @0.17,0.06
+absent_a|blue cylinder 0.025 @0.12,0.12; green cube 0.025 @0.17,0.06
+absent_b|green cube 0.025 @0.12,0.12; blue cylinder 0.025 @0.17,0.06
+round_a|red cylinder 0.025 @0.12,0.12; red sphere 0.025 @0.17,0.06
+round_b|red sphere 0.025 @0.12,0.12; red cylinder 0.025 @0.17,0.06

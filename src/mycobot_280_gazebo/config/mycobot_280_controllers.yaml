@@ -1,0 +1,89 @@
+controller_manager:
+  ros__parameters:
+    # Matched to the physics step (1 ms). The rate is what caps the usable gains under
+    # force control: a discrete loop stays stable up to roughly a quarter of the sample
+    # rate, and the gain that buys scales with the square of it. At 200 Hz the fingers'
+    # ~3e-6 kg m^2 allowed barely 0.3, far below what holds the linkage together, and
+    # they visibly buzzed. At 1 kHz the ceiling is about 7.
+    update_rate: 1000  # Hz
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+    arm_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+
+    # A trajectory controller rather than a plain position one, so that
+    # rqt_joint_trajectory_controller lists the gripper alongside the arm. For a real
+    # robot the conventional choice for a 1-DOF gripper is instead
+    # gripper_controllers/GripperActionController, which carries a max_effort.
+    gripper_trajectory_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+
+    # Used instead of the trajectory controller when gripper_control:=effort. Grip force
+    # is then commanded directly as joint torque rather than chased through a position
+    # loop -- which is what actually lets the gripper hold something.
+    gripper_effort_controller:
+      type: effort_controllers/JointGroupEffortController
+
+arm_controller:
+  ros__parameters:
+    # Velocity gains, used only when the arm is on the velocity interface
+    # (arm_control:=velocity). Ignored on the position interface.
+    gains:
+      joint2_to_joint1: {p: 12.0, d: 0.0, i: 0.4, i_clamp: 1.0}
+      joint3_to_joint2: {p: 12.0, d: 0.0, i: 0.4, i_clamp: 1.0}
+      joint4_to_joint3: {p: 12.0, d: 0.0, i: 0.4, i_clamp: 1.0}
+      joint5_to_joint4: {p: 12.0, d: 0.0, i: 0.4, i_clamp: 1.0}
+      joint6_to_joint5: {p: 12.0, d: 0.0, i: 0.4, i_clamp: 1.0}
+      joint6output_to_joint6: {p: 12.0, d: 0.0, i: 0.4, i_clamp: 1.0}
+    joints:
+      - joint2_to_joint1
+      - joint3_to_joint2
+      - joint4_to_joint3
+      - joint5_to_joint4
+      - joint6_to_joint5
+      - joint6output_to_joint6
+    command_interfaces:
+      - __ARM_CMD__   # substituted by gazebo.launch.py from arm_control
+    state_interfaces:
+      - position
+      - velocity
+    allow_partial_joints_goal: false
+    open_loop_control: false
+    constraints:
+      stopped_velocity_tolerance: 0.05
+      goal_time: 0.0
+
+gripper_trajectory_controller:
+  ros__parameters:
+    # All six finger joints are commanded. They are mechanically one degree of freedom,
+    # but the simulator will not enforce that under force control, so the 1:1 coupling
+    # is applied when the command is built -- see mycobot_280_gazebo/gripper.py.
+    joints:
+      - gripper_controller
+      - gripper_base_to_gripper_left2
+      - gripper_left3_to_gripper_left1
+      - gripper_base_to_gripper_right3
+      - gripper_base_to_gripper_right2
+      - gripper_right3_to_gripper_right1
+    command_interfaces:
+      - position
+    state_interfaces:
+      - position
+      - velocity
+    allow_partial_joints_goal: false
+    open_loop_control: true
+    constraints:
+      stopped_velocity_tolerance: 0.05
+      goal_time: 0.0
+
+gripper_effort_controller:
+  ros__parameters:
+    joints:
+      - gripper_controller
+      - gripper_base_to_gripper_left2
+      - gripper_left3_to_gripper_left1
+      - gripper_base_to_gripper_right3
+      - gripper_base_to_gripper_right2
+      - gripper_right3_to_gripper_right1

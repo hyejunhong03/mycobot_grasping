@@ -1,0 +1,774 @@
+<?xml version="1.0"?>
+<!--
+  myCobot 280 M5 + adaptive gripper, Gazebo Classic simulation model.
+
+  Derived from mycobot_description/urdf/mycobot_280_m5/mycobot_280_m5_adaptive_gripper.urdf.
+  Meshes are still referenced from mycobot_description; only the simulation-specific
+  parts are added here so the upstream package stays untouched:
+
+    - a fixed "world" anchor so the arm does not fall over
+    - <inertial> for every link (masses/inertias are engineering estimates, see MASSES below)
+    - non-zero joint velocity limits (the original URDF has velocity="0", which would
+      make ros2_control refuse to move the joints)
+    - a <ros2_control> block, with the five gripper mimic joints declared through the
+      gazebo_ros2_control "mimic"/"multiplier" params
+    - the gazebo_ros2_control plugin and per-link surface properties
+-->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="firefighter">
+
+  <xacro:arg name="controllers_file" default="$(find mycobot_280_gazebo)/config/mycobot_280_controllers.yaml"/>
+  <!-- "position" drives the gripper joints kinematically: Gazebo sets them directly,
+       which is stable, and an object still gets trapped between the closing fingers.
+       "position_pid" drives them with forces instead. UNSTABLE AS SHIPPED: the finger
+       links have inertias around 1e-6 kg m^2, and kp=15 against that diverges and
+       launches whatever the gripper touches. Needs gains scaled to the finger inertia
+       (or inflated finger inertias) before it is usable. -->
+  <xacro:arg name="gripper_control" default="position"/>
+
+  <!-- Position-PID gains for the finger joints, used when gripper_control is
+       position_pid. The fingers have inertias around 3e-6 kg m^2, so the gains that are
+       stable here are small; grip force comes from commanding the gripper *past* the
+       object so a steady position error persists. Exposed as arguments because they
+       need tuning against the object being picked. -->
+  <xacro:arg name="grip_kp" default="0.05"/>
+  <xacro:arg name="grip_ki" default="0.0"/>
+  <xacro:arg name="grip_kd" default="0.002"/>
+  <!-- Joint damping matters most under effort control: it is what stops a constant
+       closing torque from accelerating the near-weightless fingers without limit. With
+       0.02 N m s/rad and a 0.02 N m closing torque the fingers settle at about
+       1 rad/s, then stall against whatever they meet. -->
+  <xacro:arg name="grip_damping" default="0.02"/>
+  <xacro:arg name="grip_effort" default="0.5"/>
+  <xacro:arg name="contact_min_depth" default="0.0"/>
+  <xacro:arg name="contact_mu" default="2.0"/>
+
+  <!-- How the arm joints are driven.
+
+       "position" hands Gazebo the angle and it teleports the link there. That is stable
+       and tracks perfectly, but a teleported link carries no consistent velocity into
+       the contact solver, so friction cannot drag anything along with it: measured, the
+       pads squeeze a cube with 4 N (eighty times what its weight needs) and the cube
+       still stays on the table while the arm lifts away. Anything that has to be carried
+       by friction needs "position_pid", where the joints are moved by torque.
+
+       Gains: the links are around 2.5e-4 kg m^2, and at the 1 kHz controller rate the
+       stable ceiling is in the hundreds; holding the arm against gravity needs roughly
+       50 to 100. -->
+  <xacro:arg name="camera" default="true"/>
+  <xacro:arg name="camera_mount" default="joint6_flange"/>
+  <!-- Which link the camera rides on, and where it sits on it.
+
+       g_base is the arm's foundation: it does not move when the arm does, only when the
+       whole robot does, which is the same relationship the prius camera has to its
+       chassis. Mounting further up the arm makes the camera follow more of the motion:
+       joint2 turns with the base yaw, joint3 also pitches with the shoulder, and
+       joint6_flange follows everything. It is a trade, because the more the camera moves,
+       the more often the object leaves its view, and detection accuracy here is almost
+       entirely a question of whether the object is seen whole (2 mm when it is, 13 mm
+       when it is half hidden).
+
+       camera_xyz / camera_rpy are relative to whichever link camera_mount names, so they
+       have to be recomputed for each one; the values are in the README.
+
+       The default sits on top of joint6_flange looking the way the fingers point: in that
+       frame the gripper runs along +z, and Gazebo aims a camera down its link's +x, hence
+       the rpy of 0 -pi/2 0. Offsetting 38 mm along -y lifts it clear of the gripper, and
+       that is what makes this mount work at all. Looking down over the gripper reads the
+       object whole (0.5 mm) where looking past it from the side gets slivers (9.6 mm).
+       Sideways is the axis that fails; a camera has to be moved 70 mm out to clear the
+       fingers that way, past the edge of the bracket. -->
+  <xacro:arg name="camera_xyz" default="0 -0.038 0.04"/>
+  <xacro:arg name="camera_rpy" default="0 -1.5708 0"/>
+  <xacro:arg name="camera_fov" default="1.2"/>
+  <xacro:arg name="camera_rate" default="15.0"/>
+  <xacro:arg name="depth" default="true"/>
+  <xacro:arg name="camera_x" default="0.032"/>
+  <xacro:arg name="camera_tilt" default="0.0"/>
+  <xacro:arg name="camera_pitch" default="0.0"/>
+
+  <xacro:arg name="arm_control" default="position"/>
+  <xacro:arg name="arm_kp" default="200.0"/>
+  <xacro:arg name="arm_ki" default="0.0"/>
+  <xacro:arg name="arm_kd" default="2.0"/>
+
+  <xacro:property name="mesh" value="package://mycobot_description/urdf/mycobot_280_m5"/>
+  <xacro:property name="gmesh" value="package://mycobot_description/urdf/adaptive_gripper"/>
+  <xacro:property name="gripper_control" value="$(arg gripper_control)"/>
+  <xacro:property name="arm_control" value="$(arg arm_control)"/>
+
+  <!-- Joint velocity limits. The original URDF declares velocity="0" everywhere; the
+       real 280 M5 tops out around 110 deg/s, so ~1.9 rad/s with margin. -->
+  <xacro:property name="arm_vel" value="2.0"/>
+  <xacro:property name="grip_vel" value="1.0"/>
+
+  <!-- Driving-joint travel, and the range every 1:1 mimic joint must therefore cover.
+       The upstream URDF gives the mimic joints narrower limits than the joint they
+       mimic (e.g. gripper_left3_to_gripper_left1 is +-0.5 while gripper_controller
+       reaches -0.74), so past about -0.5 the fingertips saturate while the proximal
+       links keep rotating and the linkage splays open. A small margin is added. -->
+  <xacro:property name="grip_lo" value="-0.74"/>
+  <xacro:property name="grip_hi" value="0.15"/>
+  <xacro:property name="mim_pos_lo" value="-0.80"/>
+  <xacro:property name="mim_pos_hi" value="0.20"/>
+  <xacro:property name="mim_neg_lo" value="-0.20"/>
+  <xacro:property name="mim_neg_hi" value="0.80"/>
+
+  <!-- Home pose: arm straight up, gripper fully open. Keep in sync with HOME_ARM /
+       HOME_GRIPPER in launch/gazebo.launch.py. -->
+  <xacro:property name="grip_home" value="0.15"/>
+
+  <!-- Box-approximation inertia, with a floor.
+
+       `floor` is not physical and is there for the fingers. Their real inertia is around
+       3e-6 kg m^2, and that number sets a ceiling on the gains any discrete controller
+       can use: stability needs the closed loop below about a quarter of the sample rate,
+       and the gain that allows scales with inertia. At 3e-6 the coupling servo that
+       holds the linkage together could only use ~0.07, nowhere near enough, and the
+       fingers buzzed. Raising the fingers to 1e-4 raises that ceiling by thirty-odd
+       times. It makes the fingers slower to accelerate than the real ones; it does not
+       change the grip force, which comes from joint torque. -->
+  <xacro:macro name="box_inertial" params="mass x y z xyz:='0 0 0' min_i:='0.0'">
+    <xacro:property name="fx" value="${max(x, 0.01)}"/>
+    <xacro:property name="fy" value="${max(y, 0.01)}"/>
+    <xacro:property name="fz" value="${max(z, 0.01)}"/>
+    <inertial>
+      <origin xyz="${xyz}" rpy="0 0 0"/>
+      <mass value="${mass}"/>
+      <inertia ixx="${max(mass*(fy*fy+fz*fz)/12.0, float(min_i))}" ixy="0.0" ixz="0.0"
+               iyy="${max(mass*(fx*fx+fz*fz)/12.0, float(min_i))}" iyz="0.0"
+               izz="${max(mass*(fx*fx+fy*fy)/12.0, float(min_i))}"/>
+    </inertial>
+  </xacro:macro>
+
+  <!-- Inertia floor for the finger links; see box_inertial above. -->
+  <xacro:property name="finger_inertia" value="1e-4"/>
+
+  <!-- ==================== anchor ==================== -->
+
+  <link name="world"/>
+
+  <joint name="world_to_g_base" type="fixed">
+    <parent link="world"/>
+    <child link="g_base"/>
+    <origin xyz="0 0 0.03" rpy="0 0 0"/>
+  </joint>
+
+  <!-- ==================== arm links ==================== -->
+  <!-- MASSES: the real 280 M5 weighs ~850 g in total, the adaptive gripper ~100 g.
+       The per-link split below is distributed by size and is an estimate, not a
+       measurement from the datasheet. -->
+
+  <link name="g_base">
+    <visual>
+      <geometry><mesh filename="${mesh}/G_base.dae"/></geometry>
+      <origin xyz="0.0 0 -0.03" rpy="0 0 1.5708"/>
+    </visual>
+    <collision>
+      <geometry><mesh filename="${mesh}/G_base.dae"/></geometry>
+      <origin xyz="0.0 0 -0.03" rpy="0 0 1.5708"/>
+    </collision>
+    <xacro:box_inertial mass="0.25" x="0.12" y="0.12" z="0.08" xyz="0 0 0.0"/>
+  </link>
+
+  <link name="joint1">
+    <visual>
+      <geometry><mesh filename="${mesh}/joint1.dae"/></geometry>
+      <origin xyz="0.0 0 0" rpy="0 0 -1.5708"/>
+    </visual>
+    <collision>
+      <geometry><mesh filename="${mesh}/joint1.dae"/></geometry>
+      <origin xyz="0.0 0 0" rpy="0 0 -1.5708"/>
+    </collision>
+    <xacro:box_inertial mass="0.12" x="0.08" y="0.08" z="0.13" xyz="0 0 0.065"/>
+  </link>
+
+  <link name="joint2">
+    <visual>
+      <geometry><mesh filename="${mesh}/joint2.dae"/></geometry>
+      <origin xyz="0.0 0 -0.06096" rpy="0 0 -1.5708"/>
+    </visual>
+    <collision>
+      <geometry><mesh filename="${mesh}/joint2.dae"/></geometry>
+      <origin xyz="0.0 0 -0.06096" rpy="0 0 -1.5708"/>
+    </collision>
+    <xacro:box_inertial mass="0.13" x="0.06" y="0.06" z="0.07" xyz="0 0 0"/>
+  </link>
+
+  <link name="joint3">
+    <visual>
+      <geometry><mesh filename="${mesh}/joint3.dae"/></geometry>
+      <origin xyz="0.0 0 0.03256" rpy="0 -1.5708 0"/>
+    </visual>
+    <collision>
+      <geometry><mesh filename="${mesh}/joint3.dae"/></geometry>
+      <origin xyz="0.0 0 0.03256" rpy="0 -1.5708 0"/>
+    </collision>
+    <xacro:box_inertial mass="0.12" x="0.11" y="0.05" z="0.05" xyz="-0.055 0 0"/>
+  </link>
+
+  <link name="joint4">
+    <visual>
+      <geometry><mesh filename="${mesh}/joint4.dae"/></geometry>
+      <origin xyz="0.0 0 0.03056" rpy="0 -1.5708 0"/>
+    </visual>
+    <collision>
+      <geometry><mesh filename="${mesh}/joint4.dae"/></geometry>
+      <origin xyz="0.0 0 0.03056" rpy="0 -1.5708 0"/>
+    </collision>
+    <xacro:box_inertial mass="0.10" x="0.096" y="0.05" z="0.05" xyz="-0.048 0 0.03"/>
+  </link>
+
+  <link name="joint5">
+    <visual>
+      <geometry><mesh filename="${mesh}/joint5.dae"/></geometry>
+      <origin xyz="0.0 0 -0.03356" rpy="-1.5708 0 0"/>
+    </visual>
+    <collision>
+      <geometry><mesh filename="${mesh}/joint5.dae"/></geometry>
+      <origin xyz="0.0 0 -0.03356" rpy="-1.5708 0 0"/>
+    </collision>
+    <xacro:box_inertial mass="0.08" x="0.05" y="0.073" z="0.05" xyz="0 -0.036 0"/>
+  </link>
+
+  <link name="joint6">
+    <visual>
+      <geometry><mesh filename="${mesh}/joint6.dae"/></geometry>
+      <origin xyz="0 0.00 -0.038" rpy="0 0 0"/>
+    </visual>
+    <collision>
+      <geometry><mesh filename="${mesh}/joint6.dae"/></geometry>
+      <origin xyz="0 0.00 -0.038" rpy="0 0 0"/>
+    </collision>
+    <xacro:box_inertial mass="0.06" x="0.045" y="0.045" z="0.045" xyz="0 0.022 0"/>
+  </link>
+
+  <link name="joint6_flange">
+    <visual>
+      <geometry><mesh filename="${mesh}/joint7.dae"/></geometry>
+      <origin xyz="0.0 0 -0.012" rpy="0 0 0"/>
+    </visual>
+    <collision>
+      <geometry><mesh filename="${mesh}/joint7.dae"/></geometry>
+      <origin xyz="0.0 0 -0.012" rpy="0 0 0"/>
+    </collision>
+    <xacro:box_inertial mass="0.03" x="0.04" y="0.04" z="0.034" xyz="0 0 0.017"/>
+  </link>
+
+  <!-- ==================== arm joints ==================== -->
+
+  <joint name="g_base_to_joint1" type="fixed">
+    <parent link="g_base"/>
+    <child link="joint1"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+
+  <joint name="joint2_to_joint1" type="revolute">
+    <axis xyz="0 0 1"/>
+    <limit effort="10.0" lower="-2.9321" upper="2.9321" velocity="${arm_vel}"/>
+    <parent link="joint1"/>
+    <child link="joint2"/>
+    <origin xyz="0 0 0.13156" rpy="0 0 0"/>
+  </joint>
+
+  <joint name="joint3_to_joint2" type="revolute">
+    <axis xyz="0 0 1"/>
+    <limit effort="10.0" lower="-2.4434" upper="2.4434" velocity="${arm_vel}"/>
+    <parent link="joint2"/>
+    <child link="joint3"/>
+    <origin xyz="0 0 0" rpy="0 1.5708 -1.5708"/>
+  </joint>
+
+  <joint name="joint4_to_joint3" type="revolute">
+    <axis xyz="0 0 1"/>
+    <limit effort="10.0" lower="-2.6179" upper="2.6179" velocity="${arm_vel}"/>
+    <parent link="joint3"/>
+    <child link="joint4"/>
+    <origin xyz="-0.1104 0 0" rpy="0 0 0"/>
+  </joint>
+
+  <joint name="joint5_to_joint4" type="revolute">
+    <axis xyz="0 0 1"/>
+    <limit effort="10.0" lower="-2.6179" upper="2.6179" velocity="${arm_vel}"/>
+    <parent link="joint4"/>
+    <child link="joint5"/>
+    <origin xyz="-0.096 0 0.06462" rpy="0 0 -1.5708"/>
+  </joint>
+
+  <joint name="joint6_to_joint5" type="revolute">
+    <axis xyz="0 0 1"/>
+    <limit effort="10.0" lower="-2.7052" upper="2.7925" velocity="${arm_vel}"/>
+    <parent link="joint5"/>
+    <child link="joint6"/>
+    <origin xyz="0 -0.07318 0" rpy="1.5708 -1.5708 0"/>
+  </joint>
+
+  <joint name="joint6output_to_joint6" type="revolute">
+    <axis xyz="0 0 1"/>
+    <limit effort="10.0" lower="-3.14159" upper="3.14159" velocity="${arm_vel}"/>
+    <parent link="joint6"/>
+    <child link="joint6_flange"/>
+    <origin xyz="0 0.0456 0" rpy="-1.5708 0 0"/>
+  </joint>
+
+  <!-- Camera.
+
+       Two mounts, chosen with camera_mount.
+
+       "base" (default) puts it on a short mast on the arm's own base, aimed at the
+       workspace. That keeps the camera moving with the robot, which matters because this
+       arm is going on a mobile base, while giving it a clear view: the gripper is never
+       between the lens and the table. Aim is computed for a workspace centred at
+       (0.138, 0.067): yaw 0.2744, pitch 1.0684, and every point the demo uses lands
+       within 19 deg of the optical axis against a 34 deg half angle.
+
+       "flange" is where the real 280's camera_flange bolts on. It is kept because it
+       matches the hardware, but it is a poor place to look for an object from: the
+       gripper is 82 mm long and points the same way the camera does, so it sits directly
+       in the line of sight. Measured on a cube the gripper partly hides, the blob falls
+       from ~2000 px to 123 px and the position error goes from 1.3 mm to 9.6 mm. Sliding
+       the camera sideways to 70 mm clears it, but that is past the 41.5 mm edge of the
+       bracket; pitching it away does not clear it at all, because tilting cannot move the
+       gripper off the line between the lens and the object.
+
+       Note that the upstream camera_flange URDFs carry no camera: the link is the bracket
+       mesh and nothing else, no sensor, no plugin, no optical frame. The optics are ours.
+
+       Either way the camera hangs off its parent as a second branch, never spliced into
+       the arm chain, so nothing about the grasp geometry moves. -->
+  <xacro:if value="$(arg camera)">
+    <xacro:property name="cam_mount" value="$(arg camera_mount)"/>
+
+    <xacro:unless value="${cam_mount == 'flange'}">
+      <!-- Straight off the arm's base, no pole drawn. The body and the little lens
+           cylinder are there so the camera can be seen and, more usefully, so which way
+           it is aimed can be read off the picture: the lens points along +x, which is the
+           direction Gazebo takes as the line of sight. Visual only. -->
+      <link name="camera_link">
+        <visual>
+          <origin xyz="-0.012 0 0" rpy="0 0 0"/>
+          <geometry><box size="0.030 0.034 0.028"/></geometry>
+        </visual>
+        <visual>
+          <origin xyz="0.008 0 0" rpy="0 1.5708 0"/>
+          <geometry><cylinder radius="0.009" length="0.016"/></geometry>
+        </visual>
+        <xacro:box_inertial mass="0.05" x="0.046" y="0.034" z="0.028"/>
+      </link>
+      <joint name="camera_mount_joint" type="fixed">
+        <parent link="${cam_mount}"/>
+        <child link="camera_link"/>
+        <origin xyz="$(arg camera_xyz)" rpy="$(arg camera_rpy)"/>
+      </joint>
+      <!-- Keep the link instead of folding it into g_base. sdformat merges a
+           fixed-joint child into its parent, which is why gripper_base does not appear
+           in /gazebo/link_states either; the sensor and TF work either way, but the
+           camera is then invisible in Gazebo's model tree and can only be found as
+           g_base_fixed_joint_lump__camera_link_visual_1. -->
+      <gazebo reference="camera_mount_joint">
+        <disableFixedJointLumping>true</disableFixedJointLumping>
+      </gazebo>
+      <gazebo reference="camera_link"><material>Gazebo/Blue</material></gazebo>
+    </xacro:unless>
+
+    <xacro:if value="${cam_mount == 'flange'}">
+      <link name="camera_flange">
+        <visual>
+          <origin xyz="0.024 -0.008 0.0" rpy="0 3.14159 0"/>
+          <geometry>
+            <mesh filename="package://mycobot_description/urdf/mycobot_280_m5/camera_flange.dae"/>
+          </geometry>
+        </visual>
+        <xacro:box_inertial mass="0.02" x="0.083" y="0.016" z="0.034" min_i="1e-6"/>
+      </link>
+      <joint name="joint6output_to_camera_flange" type="fixed">
+        <parent link="joint6_flange"/>
+        <child link="camera_flange"/>
+        <origin xyz="0 0 0.01" rpy="1.579 0 0"/>
+      </joint>
+      <link name="camera_link"/>
+      <joint name="camera_flange_to_camera" type="fixed">
+        <parent link="camera_flange"/>
+        <child link="camera_link"/>
+        <origin xyz="$(arg camera_x) 0.008 0"
+                rpy="${float('$(arg camera_pitch)')} 0 ${1.5708 - float('$(arg camera_tilt)')}"/>
+      </joint>
+      <gazebo reference="camera_flange"><material>Gazebo/Black</material></gazebo>
+    </xacro:if>
+
+    <!-- ROS optical convention: z forward, x right, y down. Gazebo aims a camera along
+         the sensor link's +x, so the sensor lives on camera_link and only the frame it
+         stamps on the image is the optical one. -->
+    <link name="camera_link_optical"/>
+    <joint name="camera_optical_joint" type="fixed">
+      <parent link="camera_link"/>
+      <child link="camera_link_optical"/>
+      <origin xyz="0 0 0" rpy="-1.5708 0 -1.5708"/>
+    </joint>
+
+    <!-- Depth alongside the colour image. Same link, same plugin: gazebo_plugins ships no
+         separate depth .so on Humble, and libgazebo_ros_camera.so handles a sensor of
+         type "depth" itself. The point cloud is what lets the object be found without
+         knowing its colour, its class or its size. -->
+    <xacro:if value="$(arg depth)">
+      <gazebo reference="camera_link">
+        <sensor name="hand_depth" type="depth">
+          <always_on>true</always_on>
+          <update_rate>$(arg camera_rate)</update_rate>
+          <camera name="hand_depth">
+            <horizontal_fov>$(arg camera_fov)</horizontal_fov>
+            <image><width>640</width><height>480</height><format>R8G8B8</format></image>
+            <clip><near>0.05</near><far>3.0</far></clip>
+          </camera>
+          <plugin name="hand_depth_controller" filename="libgazebo_ros_camera.so">
+            <ros><namespace>/camera</namespace></ros>
+            <camera_name>hand_depth</camera_name>
+            <frame_name>camera_link_optical</frame_name>
+            <min_depth>0.05</min_depth>
+            <max_depth>3.0</max_depth>
+          </plugin>
+        </sensor>
+      </gazebo>
+    </xacro:if>
+
+    <gazebo reference="camera_link">
+      <sensor name="hand_camera" type="camera">
+        <always_on>true</always_on>
+        <update_rate>$(arg camera_rate)</update_rate>
+        <visualize>false</visualize>
+        <camera name="hand_camera">
+          <horizontal_fov>$(arg camera_fov)</horizontal_fov>
+          <image><width>640</width><height>480</height><format>R8G8B8</format></image>
+          <clip><near>0.02</near><far>5.0</far></clip>
+        </camera>
+        <plugin name="hand_camera_controller" filename="libgazebo_ros_camera.so">
+          <ros><namespace>/camera</namespace></ros>
+          <camera_name>hand_camera</camera_name>
+          <frame_name>camera_link_optical</frame_name>
+        </plugin>
+      </sensor>
+    </gazebo>
+  </xacro:if>
+
+  <joint name="joint6output_to_gripper_base" type="fixed">
+    <parent link="joint6_flange"/>
+    <child link="gripper_base"/>
+    <origin xyz="0 0 0.034" rpy="1.579 0 0"/>
+  </joint>
+
+  <!-- ==================== gripper ==================== -->
+
+  <link name="gripper_base">
+    <visual>
+      <geometry><mesh filename="${gmesh}/gripper_base.dae"/></geometry>
+      <origin xyz="0.0 0 -0.012" rpy="0 0 0"/>
+    </visual>
+    <collision>
+      <geometry><mesh filename="${gmesh}/gripper_base.dae"/></geometry>
+      <origin xyz="0.0 0 -0.012" rpy="0 0 0"/>
+    </collision>
+    <xacro:box_inertial mass="0.05" x="0.05" y="0.04" z="0.025" xyz="0 0.005 0"/>
+  </link>
+
+  <!-- The two fingertips are the only links that touch a grasped object, and they are
+       the one place where mesh collision hurts: each .dae holds a long connecting arm
+       plus the small grip pad, and ODE's trimesh contact on those thin angled plates is
+       unpredictable. Collision here is just the pad, as a box. The visual stays the mesh.
+       Box extents come straight from the mesh; see mycobot_280_gazebo/gripper_gap.py,
+       which is also what the IK tool point and closing angle are derived from. -->
+  <xacro:property name="pad_size" value="0.0131 0.0264 0.0207"/>
+
+  <link name="gripper_left1">
+    <visual>
+      <geometry><mesh filename="${gmesh}/gripper_left1.dae"/></geometry>
+      <origin xyz="0.039 -0.0133 -0.012" rpy="0 0 0"/>
+    </visual>
+    <collision>
+      <geometry><box size="${pad_size}"/></geometry>
+      <origin xyz="0.01221 0.04004 -0.00820" rpy="0 0 0"/>
+    </collision>
+    <xacro:box_inertial mass="0.008" x="0.024" y="0.058" z="0.021" xyz="0.0065 0.0241 -0.0082" min_i="${finger_inertia}"/>
+  </link>
+
+  <link name="gripper_left2">
+    <visual>
+      <geometry><mesh filename="${gmesh}/gripper_left2.dae"/></geometry>
+      <origin xyz="0.005 -0.0195 -0.012" rpy="0 0 0"/>
+    </visual>
+    <collision>
+      <geometry><mesh filename="${gmesh}/gripper_left2.dae"/></geometry>
+      <origin xyz="0.005 -0.0195 -0.012" rpy="0 0 0"/>
+    </collision>
+    <xacro:box_inertial mass="0.005" x="0.01" y="0.03" z="0.008" xyz="-0.003 0.012 0" min_i="${finger_inertia}"/>
+  </link>
+
+  <link name="gripper_left3">
+    <visual>
+      <geometry><mesh filename="${gmesh}/gripper_left3.dae"/></geometry>
+      <origin xyz="0.012 0.0025 -0.012" rpy="0 0 0"/>
+    </visual>
+    <collision>
+      <geometry><mesh filename="${gmesh}/gripper_left3.dae"/></geometry>
+      <origin xyz="0.012 0.0025 -0.012" rpy="0 0 0"/>
+    </collision>
+    <xacro:box_inertial mass="0.008" x="0.03" y="0.02" z="0.01" xyz="-0.013 0.008 0" min_i="${finger_inertia}"/>
+  </link>
+
+  <link name="gripper_right1">
+    <visual>
+      <geometry><mesh filename="${gmesh}/gripper_right1.dae"/></geometry>
+      <origin xyz="-0.039 -0.0133 -0.012" rpy="0 0 0"/>
+    </visual>
+    <collision>
+      <geometry><box size="${pad_size}"/></geometry>
+      <origin xyz="-0.01342 0.04041 -0.00820" rpy="0 0 0"/>
+    </collision>
+    <xacro:box_inertial mass="0.008" x="0.024" y="0.058" z="0.021" xyz="-0.0078 0.0245 -0.0082" min_i="${finger_inertia}"/>
+  </link>
+
+  <link name="gripper_right2">
+    <visual>
+      <geometry><mesh filename="${gmesh}/gripper_right2.dae"/></geometry>
+      <origin xyz="-0.005 -0.0195 -0.012" rpy="0 0 0"/>
+    </visual>
+    <collision>
+      <geometry><mesh filename="${gmesh}/gripper_right2.dae"/></geometry>
+      <origin xyz="-0.005 -0.0195 -0.012" rpy="0 0 0"/>
+    </collision>
+    <xacro:box_inertial mass="0.005" x="0.01" y="0.03" z="0.008" xyz="0.003 0.012 0" min_i="${finger_inertia}"/>
+  </link>
+
+  <link name="gripper_right3">
+    <visual>
+      <geometry><mesh filename="${gmesh}/gripper_right3.dae"/></geometry>
+      <origin xyz="-0.012 0.0025 -0.012" rpy="0 0 0"/>
+    </visual>
+    <collision>
+      <geometry><mesh filename="${gmesh}/gripper_right3.dae"/></geometry>
+      <origin xyz="-0.012 0.0025 -0.012" rpy="0 0 0"/>
+    </collision>
+    <xacro:box_inertial mass="0.008" x="0.03" y="0.02" z="0.01" xyz="0.013 0.008 0" min_i="${finger_inertia}"/>
+  </link>
+
+  <joint name="gripper_controller" type="revolute">
+    <axis xyz="0 0 1"/>
+    <limit effort="$(arg grip_effort)" lower="${grip_lo}" upper="${grip_hi}" velocity="${grip_vel}"/>
+    <dynamics damping="$(arg grip_damping)" friction="0.0"/>
+    <parent link="gripper_base"/>
+    <child link="gripper_left3"/>
+    <origin xyz="-0.012 0.005 0" rpy="0 0 0"/>
+  </joint>
+
+  <joint name="gripper_base_to_gripper_left2" type="revolute">
+    <axis xyz="0 0 1"/>
+    <limit effort="$(arg grip_effort)" lower="${mim_pos_lo}" upper="${mim_pos_hi}" velocity="${grip_vel}"/>
+    <dynamics damping="$(arg grip_damping)" friction="0.0"/>
+    <parent link="gripper_base"/>
+    <child link="gripper_left2"/>
+    <origin xyz="-0.005 0.027 0" rpy="0 0 0"/>
+  </joint>
+
+  <joint name="gripper_left3_to_gripper_left1" type="revolute">
+    <axis xyz="0 0 1"/>
+    <limit effort="$(arg grip_effort)" lower="${mim_neg_lo}" upper="${mim_neg_hi}" velocity="${grip_vel}"/>
+    <dynamics damping="$(arg grip_damping)" friction="0.0"/>
+    <parent link="gripper_left3"/>
+    <child link="gripper_left1"/>
+    <origin xyz="-0.027 0.016 0" rpy="0 0 0"/>
+  </joint>
+
+  <joint name="gripper_base_to_gripper_right3" type="revolute">
+    <axis xyz="0 0 1"/>
+    <limit effort="$(arg grip_effort)" lower="${mim_neg_lo}" upper="${mim_neg_hi}" velocity="${grip_vel}"/>
+    <dynamics damping="$(arg grip_damping)" friction="0.0"/>
+    <parent link="gripper_base"/>
+    <child link="gripper_right3"/>
+    <origin xyz="0.012 0.005 0" rpy="0 0 0"/>
+  </joint>
+
+  <joint name="gripper_base_to_gripper_right2" type="revolute">
+    <axis xyz="0 0 1"/>
+    <limit effort="$(arg grip_effort)" lower="${mim_neg_lo}" upper="${mim_neg_hi}" velocity="${grip_vel}"/>
+    <dynamics damping="$(arg grip_damping)" friction="0.0"/>
+    <parent link="gripper_base"/>
+    <child link="gripper_right2"/>
+    <origin xyz="0.005 0.027 0" rpy="0 0 0"/>
+  </joint>
+
+  <joint name="gripper_right3_to_gripper_right1" type="revolute">
+    <axis xyz="0 0 1"/>
+    <limit effort="$(arg grip_effort)" lower="${mim_pos_lo}" upper="${mim_pos_hi}" velocity="${grip_vel}"/>
+    <dynamics damping="$(arg grip_damping)" friction="0.0"/>
+    <parent link="gripper_right3"/>
+    <child link="gripper_right1"/>
+    <origin xyz="0.027 0.016 0" rpy="0 0 0"/>
+  </joint>
+
+  <!-- ==================== ros2_control ==================== -->
+
+  <!-- initial_value places the joint at spawn time, so the arm appears at the home pose
+       instead of wherever the SDF default put it. It does not by itself keep it there:
+       physics runs for a second or two before the controllers activate, and the arm
+       sags in that window. gazebo.launch.py sends a home trajectory once the spawners
+       finish, which is what actually pins it. -->
+  <xacro:macro name="arm_joint" params="name initial:='0.0'">
+    <joint name="${name}">
+      <xacro:if value="${arm_control == 'velocity'}">
+        <command_interface name="velocity"/>
+      </xacro:if>
+      <xacro:unless value="${arm_control == 'velocity'}">
+        <command_interface name="position"/>
+      </xacro:unless>
+      <state_interface name="position">
+        <param name="initial_value">${initial}</param>
+      </state_interface>
+      <state_interface name="velocity"/>
+      <state_interface name="effort"/>
+      <xacro:if value="${arm_control == 'position_pid'}">
+        <param name="pos_kp">$(arg arm_kp)</param>
+        <param name="pos_ki">$(arg arm_ki)</param>
+        <param name="pos_kd">$(arg arm_kd)</param>
+      </xacro:if>
+    </joint>
+  </xacro:macro>
+
+  <!-- The gripper joints are driven with a position PID so they exert real forces on
+       contact; a plain "position" interface teleports the joint and pushes straight
+       through anything it touches.
+
+       These go at joint level, NOT inside <command_interface>. Humble's
+       hardware_interface::InterfaceInfo has no generic parameter map, so
+       GazeboSystem looks up "pos_kp" and friends in the joint's own parameters,
+       the same place the "mimic"/"multiplier" params live. Nesting them inside the
+       command interface parses fine but is silently ignored. -->
+  <xacro:macro name="grip_pid_params">
+    <param name="pos_kp">$(arg grip_kp)</param>
+    <param name="pos_ki">$(arg grip_ki)</param>
+    <param name="pos_kd">$(arg grip_kd)</param>
+  </xacro:macro>
+
+  <!-- Every finger joint is commanded directly; none of them is declared as a mimic.
+
+       gazebo_ros2_control 0.4.10 only honours "mimic"/"multiplier" on the kinematic
+       position path. Switch to position_pid and the mimicked joints are driven by
+       nobody: measured, they hang free and wander (e.g. -0.34 and +0.52 while the whole
+       gripper was commanded to +0.15), and the driving joint stops tracking too. So the
+       controller commands all six, each with its own PID, and the multiplier lives in
+       the code that builds the command instead: joint_command() in gripper.py on the
+       position path, and the gripper_coupler node's servo on the effort path.
+
+       There are no <mimic> tags left anywhere in this model. They are not needed for
+       robot_state_publisher either, because joint_state_broadcaster publishes all six
+       finger joints, so TF is built from measured angles rather than derived ones. -->
+  <!-- In effort mode all six finger joints are torque driven. Splitting them (torque on
+       the two that press, position on the four that only set the linkage's shape) was
+       tried: it keeps the linkage far tidier, 6 deg of drift instead of 54, but it
+       cannot grasp at all. A position-interface joint is teleported each step, so the
+       contact impulse through the pads never accumulates. Any joint on the path to a
+       pad has to be force driven. -->
+  <xacro:macro name="grip_joint" params="name multiplier:='1.0'">
+    <joint name="${name}">
+      <xacro:if value="${gripper_control == 'effort'}">
+        <command_interface name="effort"/>
+      </xacro:if>
+      <xacro:unless value="${gripper_control == 'effort'}">
+        <command_interface name="position"/>
+      </xacro:unless>
+      <state_interface name="position">
+        <param name="initial_value">${grip_home * float(multiplier)}</param>
+      </state_interface>
+      <state_interface name="velocity"/>
+      <state_interface name="effort"/>
+      <xacro:if value="${gripper_control == 'position_pid'}">
+        <xacro:grip_pid_params/>
+      </xacro:if>
+    </joint>
+  </xacro:macro>
+
+  <ros2_control name="MycobotGazeboSystem" type="system">
+    <hardware>
+      <plugin>gazebo_ros2_control/GazeboSystem</plugin>
+    </hardware>
+
+    <xacro:arm_joint name="joint2_to_joint1"/>
+    <xacro:arm_joint name="joint3_to_joint2"/>
+    <xacro:arm_joint name="joint4_to_joint3"/>
+    <xacro:arm_joint name="joint5_to_joint4"/>
+    <xacro:arm_joint name="joint6_to_joint5"/>
+    <xacro:arm_joint name="joint6output_to_joint6"/>
+
+    <!-- Multipliers here only set the spawn pose; the running command comes from
+         GRIPPER_JOINTS / GRIPPER_MULTIPLIERS in mycobot_280_gazebo/gripper.py. -->
+    <xacro:grip_joint name="gripper_controller"               multiplier="1.0" />
+    <xacro:grip_joint name="gripper_base_to_gripper_right3"   multiplier="-1.0"/>
+    <xacro:grip_joint name="gripper_base_to_gripper_left2"    multiplier="1.0"/>
+    <xacro:grip_joint name="gripper_left3_to_gripper_left1"   multiplier="-1.0"/>
+    <xacro:grip_joint name="gripper_base_to_gripper_right2"   multiplier="-1.0"/>
+    <xacro:grip_joint name="gripper_right3_to_gripper_right1" multiplier="1.0"/>
+  </ros2_control>
+
+  <!-- ==================== gazebo ==================== -->
+
+  <gazebo>
+    <plugin filename="libgazebo_ros2_control.so" name="gazebo_ros2_control">
+      <parameters>$(arg controllers_file)</parameters>
+    </plugin>
+  </gazebo>
+
+  <!-- Rubbery, high-friction fingertips.
+
+       minDepth is deliberately 0. ODE applies no contact correction until penetration
+       exceeds it, and a grasp on this gripper works with well under a millimetre of
+       interference, so the 1 mm that was here to stop the old thin mesh collisions from
+       jittering also suppressed nearly all of the grip force. The fingertips are boxes
+       now, so the jitter it guarded against is gone. -->
+  <xacro:macro name="fingertip_surface" params="link">
+    <gazebo reference="${link}">
+      <mu1>$(arg contact_mu)</mu1>
+      <mu2>$(arg contact_mu)</mu2>
+      <kp>1000000.0</kp>
+      <kd>100.0</kd>
+      <minDepth>$(arg contact_min_depth)</minDepth>
+      <maxVel>0.0</maxVel>
+      <material>Gazebo/DarkGrey</material>
+    </gazebo>
+  </xacro:macro>
+
+  <!-- Contact sensors on the two pads. Grip force is otherwise invisible: whether a
+       failed grasp is a missing normal force, missing friction, or the object being
+       dragged out is not something you can tell from the object's trajectory alone. -->
+  <xacro:macro name="pad_contact_sensor" params="link">
+    <gazebo reference="${link}">
+      <sensor name="${link}_contact" type="contact">
+        <always_on>true</always_on>
+        <update_rate>100.0</update_rate>
+        <contact><collision>${link}_collision</collision></contact>
+        <plugin name="${link}_bumper" filename="libgazebo_ros_bumper.so">
+          <ros><namespace>/contact</namespace>
+               <remapping>bumper_states:=${link}</remapping></ros>
+          <frame_name>${link}</frame_name>
+        </plugin>
+      </sensor>
+    </gazebo>
+  </xacro:macro>
+
+  <xacro:pad_contact_sensor link="gripper_left1"/>
+  <xacro:pad_contact_sensor link="gripper_right1"/>
+
+  <xacro:fingertip_surface link="gripper_left1"/>
+  <xacro:fingertip_surface link="gripper_right1"/>
+  <xacro:fingertip_surface link="gripper_left2"/>
+  <xacro:fingertip_surface link="gripper_right2"/>
+  <xacro:fingertip_surface link="gripper_left3"/>
+  <xacro:fingertip_surface link="gripper_right3"/>
+
+  <gazebo reference="g_base"><material>Gazebo/DarkGrey</material></gazebo>
+  <gazebo reference="joint1"><material>Gazebo/White</material></gazebo>
+  <gazebo reference="joint2"><material>Gazebo/White</material></gazebo>
+  <gazebo reference="joint3"><material>Gazebo/White</material></gazebo>
+  <gazebo reference="joint4"><material>Gazebo/White</material></gazebo>
+  <gazebo reference="joint5"><material>Gazebo/White</material></gazebo>
+  <gazebo reference="joint6"><material>Gazebo/White</material></gazebo>
+  <gazebo reference="joint6_flange"><material>Gazebo/Grey</material></gazebo>
+  <gazebo reference="gripper_base"><material>Gazebo/DarkGrey</material></gazebo>
+
+</robot>

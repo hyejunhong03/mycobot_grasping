@@ -1,0 +1,18 @@
+# Three objects, and every object shares an attribute with another one. Two-object scenes
+# let a grounder score well while only ever resolving a single attribute; here the target
+# is separated from one distractor by colour and from the other by shape, so an answer has
+# to use both. Each condition appears in three position rotations, because a grounder that
+# simply favours whatever sits nearest the optical axis would otherwise be indistinguishable
+# from one that reads the instruction.
+hard3_a|red cube 0.025 @0.12,0.12; red cylinder 0.025 @0.17,0.06; blue cube 0.025 @0.08,0.18
+hard3_b|blue cube 0.025 @0.12,0.12; red cube 0.025 @0.17,0.06; red cylinder 0.025 @0.08,0.18
+hard3_c|red cylinder 0.025 @0.12,0.12; blue cube 0.025 @0.17,0.06; red cube 0.025 @0.08,0.18
+round3_a|red cylinder 0.025 @0.12,0.12; red sphere 0.025 @0.17,0.06; blue cylinder 0.025 @0.08,0.18
+round3_b|blue cylinder 0.025 @0.12,0.12; red cylinder 0.025 @0.17,0.06; red sphere 0.025 @0.08,0.18
+round3_c|red sphere 0.025 @0.12,0.12; blue cylinder 0.025 @0.17,0.06; red cylinder 0.025 @0.08,0.18
+mono_a|red cube 0.025 @0.12,0.12; red cylinder 0.025 @0.17,0.06; red sphere 0.025 @0.08,0.18
+mono_b|red sphere 0.025 @0.12,0.12; red cube 0.025 @0.17,0.06; red cylinder 0.025 @0.08,0.18
+size3_a|red cube 0.020 @0.12,0.12; red cube 0.035 @0.17,0.06; blue cube 0.025 @0.08,0.18
+size3_b|blue cube 0.025 @0.12,0.12; red cube 0.020 @0.17,0.06; red cube 0.035 @0.08,0.18
+absent3_a|blue cube 0.025 @0.12,0.12; green cylinder 0.025 @0.17,0.06; yellow sphere 0.025 @0.08,0.18
+absent3_b|yellow sphere 0.025 @0.12,0.12; blue cube 0.025 @0.17,0.06; green cylinder 0.025 @0.08,0.18
