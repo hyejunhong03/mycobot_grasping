@@ -16,7 +16,7 @@ import re
 import cv2
 import numpy as np
 
-from .object_sdf import COLOURS, SHAPE_WORDS, SHAPES
+from .object_sdf import COLOURS, SHAPE_WORDS, SHAPES, SPAWNABLE_SHAPES
 
 # The words the instruction may use, derived from what can actually be spawned so the two
 # cannot drift apart. A vocabulary written out by hand here would keep accepting "purple"
@@ -68,7 +68,8 @@ def parse(instruction):
 # entries and the threshold all stay as they are, so a difference between "object" and
 # "korean" is a difference in what the model does with the language and nothing else.
 KO_COLOUR = {"red": "빨간", "green": "초록", "blue": "파란", "yellow": "노란"}
-KO_NOUN = {"cube": "큐브", "cylinder": "원기둥", "sphere": "구", "object": "물체"}
+KO_NOUN = {"cube": "큐브", "cylinder": "원기둥", "sphere": "구", "object": "물체",
+           "prism": "삼각기둥", "cone": "원뿔"}
 
 TEMPLATES = {
     "object": lambda c, n: f"a photo of a {c} {n}",
@@ -85,15 +86,20 @@ def caption(colour, shape, template="object"):
     return TEMPLATES[template](colour or "plain", noun)
 
 
-def vocabulary():
+def vocabulary(shapes=SHAPES):
     """Every colour/shape pair that can be spawned, as (colour, shape) tuples.
 
     This is the contrast set: a crop is scored by how much of its probability mass lands
     on the instruction's caption rather than on all the other things it could have been.
     Scoring the instruction alone gives an unnormalised number that cannot be thresholded,
     because CLIP similarities sit in a narrow band whose position moves with the wording.
+
+    Defaults to SHAPES (box/cylinder/sphere), the set every published number was measured
+    against -- adding a caption changes the softmax's denominator for every other one, so
+    a wider vocabulary (object_sdf.SPAWNABLE_SHAPES, for the generalisation experiment) is
+    something a caller opts into, not something that happens because a shape exists.
     """
-    return [(c, s) for c in COLOUR_WORDS for s in SHAPES]
+    return [(c, s) for c in COLOUR_WORDS for s in shapes]
 
 
 def choose(scores, threshold):
@@ -165,11 +171,13 @@ class ClipGrounder:
     needs_image = False
 
     def __init__(self, repo="openai/clip-vit-base-patch32", device=None,
-                 upscale=4, interpolation="nearest", template="object"):
+                 upscale=4, interpolation="nearest", template="object", shapes=SHAPES):
         import torch
         from transformers import CLIPModel, CLIPProcessor
 
         self.name = f"clip:{repo.rsplit('/', 1)[-1]}"
+        if shapes != SHAPES:
+            self.name += f"/shapes={'+'.join(shapes)}"
         self.torch = torch
         # A candidate here is about 60 px across and the model wants 224, so something has
         # to invent the difference. Which something turns out to matter more than it has
@@ -191,7 +199,7 @@ class ClipGrounder:
         dtype = torch.float16 if self.device == "cuda" else torch.float32
         self.model = CLIPModel.from_pretrained(repo, dtype=dtype).to(self.device).eval()
         self.processor = CLIPProcessor.from_pretrained(repo)
-        self.vocab = vocabulary()
+        self.vocab = vocabulary(shapes)
         self.captions = [caption(c, s, template) for c, s in self.vocab]
         with torch.no_grad():
             batch = self.processor(text=self.captions, return_tensors="pt", padding=True)
@@ -301,6 +309,37 @@ def flatness(heights):
     return float((heights > heights.max() - TOP_BAND).mean())
 
 
+# Shapes whose top-down silhouette is a circle -- indistinguishable from each other by
+# CLIP on the image alone. A cube's square and a prism's triangle are not this way, so
+# those are left to ClipGrounder's own score() like any shape the picture already answers.
+ROUND_SHAPES = ("cylinder", "sphere", "cone")
+
+# Where sphere ends and cone begins. cone was the open question of the generalisation
+# experiment this sits in front of -- whether a linear, pointed taper lands it with the
+# flat-topped shapes, the curved one, or neither -- and experiments/phase1_flatness.py (24
+# single-object scenes, 3 sizes x 2 positions each, same capture pipeline as cylinder/
+# sphere, same N for both so the comparison is matched) answered it twice over: cone reads
+# 0.010-0.118 (mean 0.040, n=6), well below FLAT_CUT, but also well below sphere's own
+# 0.219-0.376 (n=6, same scenes/sizes/positions) -- a linear taper to a point falls off
+# height faster than a sphere's curvature does, so the apex's own TOP_BAND-sized
+# neighbourhood is smaller still. The two ranges don't overlap at this sample size, with a
+# 0.101 gap between cone's max and sphere's min, so cone gets its own band rather than
+# sharing sphere's -- depth can tell the two apart even though CLIP alone cannot
+# (experiments/phase2_clip_caption.py: CLIP named every cone crop "sphere", p=0.90-0.98).
+CONE_CUT = 0.17  # midpoint of the measured gap (0.118 to 0.219), not independently tuned
+
+# The flatness band each round shape is expected to land in, half-open on the shared
+# boundary so no value is in two bands at once. cylinder/sphere are the pair FLAT_CUT was
+# originally measured against (see the comment above it); CONE_CUT splits sphere's old
+# band in two without moving FLAT_CUT itself, so the cylinder/sphere boundary this file's
+# oldest numbers were measured against is untouched.
+FLATNESS_BAND = {
+    "cylinder": (FLAT_CUT, float("inf")),
+    "sphere": (CONE_CUT, FLAT_CUT),
+    "cone": (-float("inf"), CONE_CUT),
+}
+
+
 class ClipDepthGrounder(ClipGrounder):
     """CLIP for what the picture can settle, depth for what it cannot.
 
@@ -321,14 +360,21 @@ class ClipDepthGrounder(ClipGrounder):
 
     def score(self, image, boxes, crops, instruction, geometry=None):
         colour, shape, _ = parse(instruction)
-        if shape not in ("cylinder", "sphere") or geometry is None:
-            # A cube, or an instruction that named no shape: nothing for depth to add.
+        if shape not in ROUND_SHAPES or geometry is None:
+            # A cube, a prism, or an instruction that named no shape: nothing for depth
+            # to add -- CLIP's own score already answers these from the picture alone.
             return super().score(image, boxes, crops, instruction, geometry)
+        if shape not in FLATNESS_BAND:
+            raise NotImplementedError(
+                f"no flatness band measured for {shape!r} yet -- run the geometry-only "
+                f"characterisation step (flatness distribution vs. the existing shapes) "
+                f"before scoring instructions that name it")
+        lo, hi = FLATNESS_BAND[shape]
         # What CLIP is actually able to report here is "a round thing of this colour", so
-        # that is what it is asked for -- summing the two round shapes rather than trusting
-        # its split between them.
+        # that is what it is asked for -- summing every round shape's rows rather than
+        # trusting its split between them.
         rows = [i for i, (c, sh) in enumerate(self.vocab)
-                if (colour is None or c == colour) and sh in ("cylinder", "sphere")]
+                if (colour is None or c == colour) and sh in ROUND_SHAPES]
         round_mass = self._mass(crops, rows)
         out = np.zeros(len(crops))
         for i, g in enumerate(geometry or []):
@@ -338,8 +384,7 @@ class ClipDepthGrounder(ClipGrounder):
             if flat is None:
                 out[i] = round_mass[i]
                 continue
-            is_flat = flat >= FLAT_CUT
-            out[i] = round_mass[i] if is_flat == (shape == "cylinder") else 0.0
+            out[i] = round_mass[i] if lo <= flat < hi else 0.0
         return out
 
 

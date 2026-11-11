@@ -187,8 +187,26 @@ class GroundedDetect(Node):
                         # How much of the candidate sits at its own top. A cube and a
                         # cylinder both read about 0.93 and a sphere about 0.33, which is
                         # the one shape distinction the overhead picture cannot make.
-                        "flatness": grounding.flatness(above_height[idx])})
+                        "flatness": grounding.flatness(above_height[idx]),
+                        # Kept only for _save()'s cand{i}_height.npy -- a geometry-only
+                        # characterisation (e.g. a new shape's flatness distribution) needs
+                        # the raw points, not just the one statistic they were reduced to.
+                        "heights": above_height[idx]})
         return out
+
+    def _nearest(self, centre):
+        """(name, planar error) of the truth model closest to `centre`, or (None, None)
+        if no ground truth is available (report_error:=false, or model_states not seen
+        yet).
+        """
+        if not self.truth:
+            return None, None
+        name, pose = min(
+            self.truth.items(),
+            key=lambda kv: (kv[1].position.x - centre[0]) ** 2
+            + (kv[1].position.y - centre[1]) ** 2)
+        err = float(np.hypot(pose.position.x - centre[0], pose.position.y - centre[1]))
+        return name, err
 
     def _save(self, cands):
         where = self.get_parameter("save_crops").value
@@ -199,6 +217,7 @@ class GroundedDetect(Node):
         os.makedirs(where, exist_ok=True)
         cv2.imwrite(os.path.join(where, "frame.png"), self.image)
         marked = self.image.copy()
+        candidates_json = []
         for i, c in enumerate(cands):
             x0, y0, x1, y1 = c["box"]
             cv2.rectangle(marked, (x0, y0), (x1, y1), (0, 255, 0), 2)
@@ -206,7 +225,20 @@ class GroundedDetect(Node):
                         cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 255, 0), 1)
             if c["crop"] is not None:
                 cv2.imwrite(os.path.join(where, f"cand{i}.png"), c["crop"])
+            np.save(os.path.join(where, f"cand{i}_height.npy"), c["heights"])
+            nearest, err = self._nearest(c["centre"])
+            candidates_json.append({
+                "index": i, "box": [int(v) for v in c["box"]],
+                "centre": [round(float(v), 5) for v in c["centre"]],
+                "width": round(c["width"], 5), "extent_z": round(c["height"], 5),
+                "points": int(len(c["heights"])),
+                "nearest": nearest,
+                "nearest_error": None if err is None else round(err, 5)})
         cv2.imwrite(os.path.join(where, "boxes.png"), marked)
+        truth = {n: [round(p.position.x, 5), round(p.position.y, 5), round(p.position.z, 5)]
+                 for n, p in self.truth.items()}
+        with open(os.path.join(where, "scene.json"), "w") as f:
+            json.dump({"truth": truth, "candidates": candidates_json}, f, indent=2)
         self.get_logger().info(f"saved {len(cands)} candidate crops to {where}")
 
     def _on_cloud(self, msg):
@@ -258,17 +290,13 @@ class GroundedDetect(Node):
         self.pose_pub.publish(out)
         self.width_pub.publish(Float64(data=won["width"]))
 
-        if self.truth:
-            near = min(self.truth.items(),
-                       key=lambda kv: (kv[1].position.x - won["centre"][0]) ** 2
-                       + (kv[1].position.y - won["centre"][1]) ** 2)
-            err = np.hypot(near[1].position.x - won["centre"][0],
-                           near[1].position.y - won["centre"][1])
+        near_name, err = self._nearest(won["centre"])
+        if near_name is not None:
             self.get_logger().info(
                 f"{instruction!r} -> candidate {chosen} of {len(cands)} "
                 f"at ({won['centre'][0]*1000:.1f}, {won['centre'][1]*1000:.1f}) mm, "
                 f"{won['width']*1000:.1f} mm across, score {scores[chosen]:.2f}; "
-                f"nearest model is {near[0]} at {err*1000:.1f} mm",
+                f"nearest model is {near_name} at {err*1000:.1f} mm",
                 throttle_duration_sec=1.0)
 
 

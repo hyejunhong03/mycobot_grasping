@@ -16,6 +16,9 @@ setup(
         (os.path.join('share', package_name, 'urdf'), glob('urdf/*')),
         (os.path.join('share', package_name, 'config'), glob('config/*')),
         (os.path.join('share', package_name, 'worlds'), glob('worlds/*')),
+        # Only the built mesh, not make_cone_mesh.py that builds it -- a generator script
+        # has nothing to do once the file it writes is checked in.
+        (os.path.join('share', package_name, 'meshes'), glob('meshes/*.stl')),
     ],
     install_requires=['setuptools'],
     zip_safe=True,
@@ -28,6 +31,7 @@ setup(
         'console_scripts': [
             'demo_motion = mycobot_280_gazebo.demo_motion:main',
             'go_home = mycobot_280_gazebo.go_home:main',
+            'go_look = mycobot_280_gazebo.go_look:main',
             'grasp_attach = mycobot_280_gazebo.grasp_attach:main',
             'gripper = mycobot_280_gazebo.gripper:main',
             'gripper_coupler = mycobot_280_gazebo.gripper:coupler_main',
