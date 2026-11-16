@@ -23,6 +23,7 @@ import time
 import rclpy
 from builtin_interfaces.msg import Duration
 from control_msgs.action import FollowJointTrajectory
+from mycobot_280_gazebo.trajectory_result import send_and_wait
 from rclpy.action import ActionClient
 from rclpy.node import Node
 from std_msgs.msg import Float64MultiArray
@@ -348,15 +349,7 @@ def send_gripper(node, client, driving_value, seconds=1.5):
     if not client.wait_for_server(timeout_sec=30.0):
         node.get_logger().error("gripper_trajectory_controller never showed up")
         return False
-    send = client.send_goal_async(gripper_goal(driving_value, seconds))
-    rclpy.spin_until_future_complete(node, send, timeout_sec=30.0)
-    handle = send.result()
-    if handle is None or not handle.accepted:
-        node.get_logger().error("gripper_trajectory_controller rejected the goal")
-        return False
-    result = handle.get_result_async()
-    rclpy.spin_until_future_complete(node, result, timeout_sec=30.0)
-    return True
+    return send_and_wait(node, client, gripper_goal(driving_value, seconds), 'gripper')
 
 
 def make_client(node, timeout_sec=20.0):

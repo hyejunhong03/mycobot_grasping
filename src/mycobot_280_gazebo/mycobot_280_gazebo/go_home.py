@@ -14,6 +14,7 @@ import sys
 import rclpy
 from builtin_interfaces.msg import Duration
 from control_msgs.action import FollowJointTrajectory
+from mycobot_280_gazebo.trajectory_result import send_and_wait
 from rclpy.action import ActionClient
 from rclpy.node import Node
 from trajectory_msgs.msg import JointTrajectory, JointTrajectoryPoint
@@ -56,15 +57,7 @@ class GoHome(Node):
         )
         goal.trajectory.points = [point]
 
-        send = client.send_goal_async(goal)
-        rclpy.spin_until_future_complete(self, send)
-        handle = send.result()
-        if handle is None or not handle.accepted:
-            self.get_logger().error(f"{label} rejected the home goal")
-            return False
-        result = handle.get_result_async()
-        rclpy.spin_until_future_complete(self, result)
-        return True
+        return send_and_wait(self, client, goal, label)
 
     def run(self):
         ok = send_gripper(self, self.gripper, OPEN, self.seconds)

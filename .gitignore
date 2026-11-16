@@ -4,3 +4,6 @@ log/
 __pycache__/
 *.pyc
 *.egg-info/
+
+# Generated M0 runs (raw logs, snapshots, simulator exports)
+experiments/vla/artifacts/

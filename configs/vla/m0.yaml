@@ -1,0 +1,35 @@
+schema_version: 1
+scope: gazebo_simulation_only
+arm:
+  action: /arm_controller/follow_joint_trajectory
+  state: /arm_controller/controller_state
+  joints: [joint2_to_joint1, joint3_to_joint2, joint4_to_joint3, joint5_to_joint4, joint6_to_joint5, joint6output_to_joint6]
+  lower: [-2.9321, -2.4434, -2.6179, -2.6179, -2.7052, -3.14159]
+  upper: [2.9321, 2.4434, 2.6179, 2.6179, 2.7925, 3.14159]
+  urdf_velocity_rad_s: 2.0
+  probe_velocity_rad_s: 0.5
+  probe_acceleration_rad_s2: 1.0
+gripper:
+  action: /gripper_trajectory_controller/follow_joint_trajectory
+  state: /gripper_trajectory_controller/controller_state
+  joints: [gripper_controller, gripper_base_to_gripper_left2, gripper_left3_to_gripper_left1, gripper_base_to_gripper_right3, gripper_base_to_gripper_right2, gripper_right3_to_gripper_right1]
+  multipliers: [1, 1, -1, -1, -1, 1]
+  closed_rad: -0.74
+  open_rad: 0.15
+  urdf_velocity_rad_s: 1.0
+  probe_velocity_rad_s: 0.5
+  probe_acceleration_rad_s2: 1.0
+topics:
+  rgb: /camera/hand_camera/image_raw
+  camera_info: /camera/hand_camera/camera_info
+  joints: /joint_states
+  clock: /clock
+timing:
+  dt_s: 0.1
+  horizon: 16
+  execute_steps: 2
+  max_image_age_s: 0.1
+  lead_time_s: 0.1
+  action_timeout_wall_s: 15.0
+# Probe limits are conservative test limits, not certified hardware limits.
+# No collision planner or object ground truth is included in the action adapter.

@@ -17,6 +17,9 @@ source install/setup.bash
 
 ## Layout
 
+CLIP–ACT VLA implementation starts with the simulator/controller audit:
+[M0 instructions and contracts](experiments/vla/README.md).
+
 - `src/mycobot_280_gazebo/` — the ROS2 (ament_python) package: `package.xml`, `setup.py`,
   `setup.cfg`, `launch/`, `worlds/`, `config/`, `urdf/`, `resource/`.
   - `mycobot_280_gazebo/` — the package's Python module: object detection

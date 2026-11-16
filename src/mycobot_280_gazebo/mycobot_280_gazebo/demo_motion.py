@@ -20,6 +20,7 @@ import time
 import rclpy
 from builtin_interfaces.msg import Duration
 from control_msgs.action import FollowJointTrajectory
+from mycobot_280_gazebo.trajectory_result import send_and_wait
 from rclpy.action import ActionClient
 from rclpy.node import Node
 from trajectory_msgs.msg import JointTrajectory, JointTrajectoryPoint
@@ -411,21 +412,13 @@ class DemoMotion(Node):
         )
         goal.trajectory.points = [point]
 
-        send = self.arm.send_goal_async(goal)
-        rclpy.spin_until_future_complete(self, send)
-        handle = send.result()
-        if handle is None or not handle.accepted:
-            self.get_logger().error("arm_controller rejected the trajectory goal")
-            return False
-        result = handle.get_result_async()
-        rclpy.spin_until_future_complete(self, result)
-        return True
+        return send_and_wait(self, self.arm, goal, 'arm')
 
     def run(self):
         self.get_logger().info("waiting for controllers...")
         if not self.arm.wait_for_server(timeout_sec=30.0):
             self.get_logger().error("arm_controller never showed up")
-            return
+            return False
 
         for name, positions, seconds, grip in self._sequence():
             self.get_logger().info(f"-> {name}")
@@ -434,23 +427,25 @@ class DemoMotion(Node):
             if grip is not None and not send_gripper(
                 self, self.gripper, grip, seconds if positions is None else 1.5
             ):
-                return
+                return False
             if positions is not None and not self.move_arm(positions, seconds):
-                return
+                return False
         self.get_logger().info("done")
+        return True
 
 
 def main():
     rclpy.init()
     node = DemoMotion()
     try:
-        node.run()
+        ok = node.run()
     except KeyboardInterrupt:
-        pass
+        ok = False
     finally:
         node.destroy_node()
         rclpy.shutdown()
+    return 0 if ok else 1
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

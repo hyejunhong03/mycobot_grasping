@@ -1,0 +1,339 @@
+{
+  "milestone": "M0",
+  "status": "passed_with_clock_reset_restart_contract",
+  "date": "2026-11-16",
+  "branch": "feat/clip-act-vla",
+  "base_commit": "711e41cadd661ffb4d2f1e0e820fbb6edc9943da",
+  "uncommitted": true,
+  "plan": "CLIP_ACT_VLA_기본구현계획서_v3.pdf",
+  "runs": {
+    "throughput": "artifacts/m0_verified/report.json",
+    "final_code": "artifacts/m0_final_contract_v3/report.json"
+  },
+  "provenance_note": "20-episode throughput run preceded optional JSONL logging, additional past-header/delayed-chunk probes and reset latch strengthening. Final code was tested in a separate full audit with one successful teacher episode; source hashes are in that report. Interrupted and failed diagnostic runs are not counted.",
+  "versions": {
+    "ros": "humble",
+    "packages": "gazebo\t11.10.2+dfsg-1\nros-humble-gazebo-ros2-control\t0.4.10-1jammy.20260325.235140\nros-humble-joint-trajectory-controller\t2.53.1-1jammy.20260505.183141\nros-humble-rclpy\t3.3.21-1jammy.20260310.163951\n",
+    "python": {
+      "numpy": "1.24.4",
+      "torch": "2.8.0",
+      "transformers": "4.56.0"
+    },
+    "clip_weights": "not loaded in M0"
+  },
+  "validation": {
+    "build": "2 ROS packages passed",
+    "unit_tests": 12,
+    "unit_failures": 0,
+    "source_hash_match": true,
+    "rgb_target_visible_at_224": true,
+    "final_teacher_action_count": 12,
+    "trace_complete": true
+  },
+  "checks": {
+    "arm_limits_match_urdf": true,
+    "controller_order_reference_feedback": true,
+    "manual_7d": {
+      "ok": true,
+      "reason": null,
+      "accepted": [
+        true,
+        true
+      ],
+      "results": [
+        {
+          "status": 4,
+          "error_code": 0,
+          "error_string": "Goal successfully reached!"
+        },
+        {
+          "status": 4,
+          "error_code": 0,
+          "error_string": "Goal successfully reached!"
+        }
+      ],
+      "cancel_verified": false,
+      "max_arm_error_rad": 0.00011739650587383466,
+      "gripper_error": 5.703921978517101e-06
+    },
+    "zero_stamp": {
+      "ok": true,
+      "reason": null,
+      "accepted": [
+        true,
+        true
+      ],
+      "results": [
+        {
+          "status": 4,
+          "error_code": 0,
+          "error_string": "Goal successfully reached!"
+        },
+        {
+          "status": 4,
+          "error_code": 0,
+          "error_string": "Goal successfully reached!"
+        }
+      ],
+      "cancel_verified": false,
+      "max_arm_error_rad": 0.0001327736485592368,
+      "gripper_error": 5.029997167671496e-07
+    },
+    "past_start": {
+      "ok": true,
+      "reason": null,
+      "accepted": [
+        true,
+        true
+      ],
+      "results": [
+        {
+          "status": 4,
+          "error_code": 0,
+          "error_string": "Goal successfully reached!"
+        },
+        {
+          "status": 4,
+          "error_code": 0,
+          "error_string": "Goal successfully reached!"
+        }
+      ],
+      "cancel_verified": false,
+      "max_arm_error_rad": 0.0001327949004918949,
+      "gripper_error": 4.999786586967758e-07
+    },
+    "future_stamp": {
+      "ok": true,
+      "reason": null,
+      "accepted": [
+        true,
+        true
+      ],
+      "results": [
+        {
+          "status": 4,
+          "error_code": 0,
+          "error_string": "Goal successfully reached!"
+        },
+        {
+          "status": 4,
+          "error_code": 0,
+          "error_string": "Goal successfully reached!"
+        }
+      ],
+      "cancel_verified": false,
+      "max_arm_error_rad": 0.00013277649525367252,
+      "gripper_error": 5.03066875934266e-07,
+      "max_pre_start_motion_rad": 0.0001328403038503012
+    },
+    "partial_rejection": {
+      "ok": false,
+      "reason": "partial_rejection",
+      "accepted": [
+        true,
+        false
+      ],
+      "results": [
+        {
+          "status": 5,
+          "error_code": 0,
+          "error_string": ""
+        },
+        null
+      ],
+      "cancel_verified": true,
+      "max_arm_error_rad": 0.030052165841349704,
+      "gripper_error": 0.1000005028595411
+    },
+    "watchdog": {
+      "ok": false,
+      "reason": "watchdog_timeout",
+      "accepted": [
+        true,
+        true
+      ],
+      "results": [
+        {
+          "status": 5,
+          "error_code": 0,
+          "error_string": ""
+        },
+        {
+          "status": 5,
+          "error_code": 0,
+          "error_string": ""
+        }
+      ],
+      "cancel_verified": true,
+      "max_arm_error_rad": 0.0006641379576395323,
+      "gripper_error": 5.039640549320268e-07
+    },
+    "chunk_delay_0.15": {
+      "ok": true,
+      "reason": null,
+      "accepted": [
+        true,
+        true
+      ],
+      "results": [
+        {
+          "status": 4,
+          "error_code": 0,
+          "error_string": "Goal successfully reached!"
+        },
+        {
+          "status": 4,
+          "error_code": 0,
+          "error_string": "Goal successfully reached!"
+        }
+      ],
+      "cancel_verified": false,
+      "indices": [
+        2,
+        3
+      ],
+      "absolute_targets": [
+        193.044,
+        193.144
+      ],
+      "observed_sim": 192.744
+    },
+    "chunk_delay_0.3": {
+      "ok": true,
+      "reason": null,
+      "accepted": [
+        true,
+        true
+      ],
+      "results": [
+        {
+          "status": 4,
+          "error_code": 0,
+          "error_string": "Goal successfully reached!"
+        },
+        {
+          "status": 4,
+          "error_code": 0,
+          "error_string": "Goal successfully reached!"
+        }
+      ],
+      "cancel_verified": false,
+      "indices": [
+        4,
+        5
+      ],
+      "absolute_targets": [
+        193.695,
+        193.795
+      ],
+      "observed_sim": 193.195
+    },
+    "clock_reset": {
+      "ok": false,
+      "reason": "invalidated",
+      "accepted": [
+        true,
+        true
+      ],
+      "results": [
+        {
+          "status": 5,
+          "error_code": 0,
+          "error_string": ""
+        },
+        {
+          "status": 5,
+          "error_code": 0,
+          "error_string": ""
+        }
+      ],
+      "cancel_verified": true,
+      "max_arm_error_rad": 0.00026552973872284724,
+      "gripper_error": 5.041738535549456e-07
+    }
+  },
+  "throughput": {
+    "n": 20,
+    "successes": 20,
+    "wall_duration_p50_s": 30.629964475461747,
+    "wall_duration_p95_s": 30.720228894246976,
+    "sim_duration_p95_s": 30.552999999999976,
+    "reset_wall_p50_s": 9.89454395195935,
+    "note": "Repeated single default cube/layout, not randomized task generalization. IK teacher only.",
+    "failure_rate": 0.0,
+    "reset_wall_p95_s": 10.892325989721575,
+    "mean_cycle_with_1_2s_tail_s": 42.007063637679686
+  },
+  "measurement_window": {
+    "wall_s": 10.000055156997405,
+    "sim_s": 9.992999999999995,
+    "real_time_factor": 0.9992944881916503
+  },
+  "rates": {
+    "clock": {
+      "messages": 9989,
+      "wall_hz": 998.8944903979185,
+      "sim_hz": 999.5997198038632
+    },
+    "joints": {
+      "messages": 9988,
+      "wall_hz": 998.7944909494854,
+      "sim_hz": 999.4996497548289
+    },
+    "arm": {
+      "messages": 499,
+      "wall_hz": 49.899724768101045,
+      "sim_hz": 49.934954468127714
+    },
+    "arm_legacy": {
+      "messages": 499,
+      "wall_hz": 49.899724768101045,
+      "sim_hz": 49.934954468127714
+    },
+    "gripper_legacy": {
+      "messages": 499,
+      "wall_hz": 49.899724768101045,
+      "sim_hz": 49.934954468127714
+    },
+    "gripper": {
+      "messages": 499,
+      "wall_hz": 49.899724768101045,
+      "sim_hz": 49.934954468127714
+    },
+    "camera_info": {
+      "messages": 150,
+      "wall_hz": 14.999917264960235,
+      "sim_hz": 15.010507355148611
+    },
+    "rgb": {
+      "messages": 150,
+      "wall_hz": 14.999917264960235,
+      "sim_hz": 15.010507355148611
+    }
+  },
+  "rgb_receive_age_s": {
+    "p50": 0.007999999999981355,
+    "p95": 0.012999999999999545
+  },
+  "observation_qg": [
+    1.0442059150093002,
+    -0.05881863448977587,
+    -0.5580832657024928,
+    -0.9579842392670876,
+    0.007058514787763315,
+    1.0385799967727802,
+    0.9999999990519647
+  ],
+  "findings": [
+    "Gazebo default clock publish_rate=10 limited observed controller state to about 10 Hz despite state_publish_rate=50. Optional M0 clock config at 1000 yields about 50 Hz controller state.",
+    "Future header without an initial anchor caused 0.00785 rad pre-start movement; an explicit current-position point at t=0 reduced measured drift to about 0.000133 rad.",
+    "Clock reversal cancels both goals. Controller updates did not promptly recover, including after attempted controller deactivate/reactivate. Require full Gazebo restart and a new gate; never continue on the reversed clock.",
+    "Measured gripper g can exceed 1 by about 5e-7. Measurements retain their values with 1e-4 tolerance; commands outside [0,1] remain rejected."
+  ],
+  "limitations": [
+    "Only fixed single-cube IK teacher with existing grasp_attach; not learned VLA or randomized-scene success.",
+    "Motion rate validation uses sampled differences, not continuous collision/dynamic guarantees.",
+    "No M1 dense recorder, attach/detach timeline, replay, CLIP features or learned policy yet."
+  ],
+  "next": "M1 dense desired/actual recorder, causal alignment and replay validation"
+}

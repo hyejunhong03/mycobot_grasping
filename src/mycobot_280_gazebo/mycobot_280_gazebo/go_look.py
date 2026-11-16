@@ -19,6 +19,7 @@ import sys
 import rclpy
 from builtin_interfaces.msg import Duration
 from control_msgs.action import FollowJointTrajectory
+from mycobot_280_gazebo.trajectory_result import send_and_wait
 from rclpy.action import ActionClient
 from rclpy.node import Node
 from trajectory_msgs.msg import JointTrajectory, JointTrajectoryPoint
@@ -70,15 +71,7 @@ class GoLook(Node):
         point.time_from_start = Duration(
             sec=int(self.seconds), nanosec=int((self.seconds % 1.0) * 1e9))
         goal.trajectory.points = [point]
-        send = self.arm.send_goal_async(goal)
-        rclpy.spin_until_future_complete(self, send)
-        handle = send.result()
-        if handle is None or not handle.accepted:
-            self.get_logger().error("look goal rejected")
-            return False
-        rclpy.spin_until_future_complete(self, handle.get_result_async())
-        self.get_logger().info("at look pose")
-        return True
+        return send_and_wait(self, self.arm, goal, 'arm')
 
 
 def main(argv=None):

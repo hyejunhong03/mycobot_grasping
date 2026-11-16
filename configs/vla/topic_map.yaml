@@ -1,0 +1,59 @@
+schema_version: 1
+scope: gazebo_simulation_only
+# Measured with configs/vla/gazebo_clock.yaml. Rates are observations, not guarantees.
+streams:
+  rgb:
+    topic: /camera/hand_camera/image_raw
+    type: sensor_msgs/msg/Image
+    encoding: rgb8
+    shape_hw: [480, 640]
+    nominal_hz: 15
+    time: header.stamp
+    use: policy_observation
+  camera_info:
+    topic: /camera/hand_camera/camera_info
+    type: sensor_msgs/msg/CameraInfo
+    use: calibration_metadata
+  actual_joints:
+    topic: /joint_states
+    type: sensor_msgs/msg/JointState
+    fields: [name, position, velocity]
+    nominal_hz: 1000
+    time: header.stamp
+    use: policy_observation
+  arm_state:
+    topic: /arm_controller/controller_state
+    type: control_msgs/msg/JointTrajectoryControllerState
+    target: reference.positions
+    actual: feedback.positions
+    nominal_hz: 50
+    time: header.stamp
+    use: label_and_tracking_audit
+  gripper_state:
+    topic: /gripper_trajectory_controller/controller_state
+    type: control_msgs/msg/JointTrajectoryControllerState
+    target: reference.positions
+    actual: feedback.positions
+    nominal_hz: 50
+    time: header.stamp
+    use: label_and_tracking_audit
+  clock:
+    topic: /clock
+    type: rosgraph_msgs/msg/Clock
+    nominal_hz: 1000
+    use: simulation_time
+  object_truth:
+    topic: /gazebo/model_states
+    type: gazebo_msgs/msg/ModelStates
+    use: teacher_and_evaluator_only
+legacy:
+  topics: [/arm_controller/state, /gripper_trajectory_controller/state]
+  target: desired.positions
+  actual: actual.positions
+  note: reference/feedback are empty on these legacy topics in the tested Humble installation
+actions:
+  arm: /arm_controller/follow_joint_trajectory
+  gripper: /gripper_trajectory_controller/follow_joint_trajectory
+  type: control_msgs/action/FollowJointTrajectory
+  success_requires: status_SUCCEEDED_and_error_code_0
+joint_order_and_limits: m0.yaml

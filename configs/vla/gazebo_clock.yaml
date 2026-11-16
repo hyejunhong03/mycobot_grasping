@@ -1,0 +1,5 @@
+gazebo:
+  ros__parameters:
+    # Default Gazebo clock is 10 Hz. JTC state publication was limited to 10 Hz
+    # despite state_publish_rate=50. Measure again whenever this value changes.
+    publish_rate: 1000.0

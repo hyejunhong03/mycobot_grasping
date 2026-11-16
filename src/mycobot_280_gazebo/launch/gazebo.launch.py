@@ -359,6 +359,8 @@ def generate_launch_description():
     model_path = os.path.dirname(description_share)
 
     args = [
+        DeclareLaunchArgument("gazebo_params_file", default_value="",
+                              description="Optional Gazebo ROS parameters (e.g. clock publish_rate)"),
         DeclareLaunchArgument(
             "world",
             default_value=os.path.join(pkg, "worlds", "mycobot_pick.world"),
@@ -668,6 +670,7 @@ def generate_launch_description():
             "world": LaunchConfiguration("world"),
             "gui": LaunchConfiguration("gui"),
             "verbose": "true",
+            "params_file": LaunchConfiguration("gazebo_params_file"),
         }.items(),
     )
 
