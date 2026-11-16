@@ -26,12 +26,12 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src" / "mycobot_280_gazebo"))
 from mycobot_280_gazebo import grounding
-from mycobot_280_gazebo.object_sdf import COLOURS, SPAWNABLE_SHAPES
+from mycobot_280_gazebo.object_sdf import COLOURS, SHAPE_WORDS, SPAWNABLE_SHAPES
 
 HERE = Path(__file__).resolve().parent
 SCENES_DIR = HERE / "scenes_phase1"
 NAME_RE = re.compile(r"^prism_s(\d+)_([ab])$")
-WORDS = ("prism", "wedge", "triangle")  # grounding.object_sdf.SHAPE_WORDS["prism"]
+WORDS = ("prism", "wedge", "triangle")  # every alias in SHAPE_WORDS["prism"], any order
 
 
 def load_prism_crops():
@@ -63,9 +63,15 @@ def main():
     print(f"{'word':10s} {'top-1 acc':>10s} {'p(true) mean':>13s} {'p(true) range':>18s} "
           f"{'most common top-1':>20s}")
     print("-" * 78)
+    # Swap out whichever noun caption() currently uses, not the literal "prism": this
+    # experiment is why SHAPE_WORDS["prism"][0] became "triangle", so matching on "prism"
+    # finds nothing and every row comes out identical with no error.
+    default_noun = SHAPE_WORDS["prism"][0]
+
     for word in WORDS:
         captions = [
-            grounding.caption(colour, "prism", "object").replace(" prism", f" {word}")
+            grounding.caption(colour, "prism", "object").replace(
+                f" {default_noun}", f" {word}")
             if shape == "prism" else grounding.caption(colour, shape, "object")
             for colour, shape in base_vocab
         ]
