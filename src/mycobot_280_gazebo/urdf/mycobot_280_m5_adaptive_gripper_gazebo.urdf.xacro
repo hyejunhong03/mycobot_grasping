@@ -72,13 +72,14 @@
 
        The default sits on top of joint6_flange looking the way the fingers point: in that
        frame the gripper runs along +z, and Gazebo aims a camera down its link's +x, hence
-       the rpy of 0 -pi/2 0. Offsetting 38 mm along -y lifts it clear of the gripper, and
+       the pitch of -pi/2. A local +pi/2 roll rotates the image counterclockwise by
+       90 degrees without changing the viewing axis. Offsetting 38 mm along -y lifts it clear of the gripper, and
        that is what makes this mount work at all. Looking down over the gripper reads the
        object whole (0.5 mm) where looking past it from the side gets slivers (9.6 mm).
        Sideways is the axis that fails; a camera has to be moved 70 mm out to clear the
        fingers that way, past the edge of the bracket. -->
-  <xacro:arg name="camera_xyz" default="0 -0.038 0.04"/>
-  <xacro:arg name="camera_rpy" default="0 -1.5708 0"/>
+  <xacro:arg name="camera_xyz" default="0 -0.038 0.02"/>
+  <xacro:arg name="camera_rpy" default="1.5707963267948966 -1.5708 0"/>
   <xacro:arg name="camera_fov" default="1.2"/>
   <xacro:arg name="camera_rate" default="15.0"/>
   <xacro:arg name="depth" default="true"/>

@@ -19,6 +19,7 @@ source install/setup.bash
 
 CLIP–ACT VLA implementation starts with the simulator/controller audit:
 [M0 instructions and contracts](experiments/vla/README.md).
+Continue with [M1 episode recording and replay](experiments/vla/M1.md).
 
 - `src/mycobot_280_gazebo/` — the ROS2 (ament_python) package: `package.xml`, `setup.py`,
   `setup.cfg`, `launch/`, `worlds/`, `config/`, `urdf/`, `resource/`.
@@ -42,6 +43,13 @@ CLIP–ACT VLA implementation starts with the simulator/controller audit:
   - `scenes_fig/` — the single captured scene (`cand2_height.npy`, 679 points) behind Fig. 4.
 
 ## Run
+
+The default wrist camera view is rotated 90 degrees counterclockwise about its viewing
+axis. This applies to the standard launch command and the VLA launch script. To use the
+original view, pass `camera_rpy:="0 -1.5708 0" camera_xyz:="0 -0.038 0.04"` explicitly.
+The current mount position is `0 -0.038 0.02` m relative to `joint6_flange`, with its z
+coordinate lowered by 2 cm from the original mount to show more of the gripper. Restart Gazebo after changing
+the camera mount parameters.
 
 ```bash
 ros2 launch mycobot_280_gazebo gazebo.launch.py                  # simulator only

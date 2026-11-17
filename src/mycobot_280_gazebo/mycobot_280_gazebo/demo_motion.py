@@ -421,6 +421,7 @@ class DemoMotion(Node):
             return False
 
         for name, positions, seconds, grip in self._sequence():
+            self.trace_phase = name
             self.get_logger().info(f"-> {name}")
             # A gripper-only step gets the whole segment time; otherwise the gripper
             # move is short and the arm move carries the timing.

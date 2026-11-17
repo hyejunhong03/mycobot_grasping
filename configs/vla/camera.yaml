@@ -1,0 +1,11 @@
+schema_version: 1
+view_id: wrist_rgb_ccw90_z20_v3
+camera_mount: joint6_flange
+camera_xyz: "0 -0.038 0.02"
+# Gazebo's optical direction is camera_link +X. Positive local X roll rotates
+# the observed image counterclockwise, without changing position or viewing axis.
+camera_rpy: "1.5707963267948966 -1.5708 0"
+image_rotation_ccw_degrees: 90
+width: 640
+height: 480
+note: Physical sensor rotation, no image postprocessing rotation.

@@ -1,0 +1,33 @@
+schema_version: 1
+camera_view_id: wrist_rgb_ccw90_z20_v3
+instruction: pick the red cube
+object_id: cube
+object_size_m: 0.025
+place_xy: [0.05, 0.17]
+# Positions are candidates until visibility, IK teacher and replay gates pass.
+scenes:
+  S0: {xy: [0.18, 0.0], episodes: 10, purpose: M0 reproduction}
+  S1: {xy: [0.175, 0.01], episodes: 10, purpose: small position change}
+  S2: {xy: [0.16, 0.025], episodes: 10, purpose: different reachable trajectory}
+episode:
+  terminal_hold_s: 2.0
+  initial_settle_s: 0.5
+  initial_scene_family: m1_red_cube_local_neighborhood
+alignment:
+  dt_s: 0.1
+  horizon: 16
+  max_image_age_s: 0.1
+  max_joint_gap_s: 0.02
+  max_reference_gap_s: 0.06
+  max_missing_fraction: 0.02
+replay:
+  sample_dt_s: 0.02
+  start_lead_s: 0.5
+  initial_arm_tolerance_rad: 0.005
+  initial_gripper_tolerance: 0.005
+  reference_max_error_rad: 0.03
+  actual_max_error_rad: 0.05
+  gripper_max_error: 0.05
+  event_time_tolerance_s: 0.3
+  s0_gate_count: 5
+  other_scene_checks: 1

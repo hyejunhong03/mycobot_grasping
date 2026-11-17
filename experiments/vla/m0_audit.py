@@ -47,7 +47,7 @@ def command(args):
 
 
 class Audit(Node):
-    def __init__(self,cfg,out):
+    def __init__(self,cfg,out,sensor_qos=qos_profile_sensor_data):
         super().__init__('vla_m0_audit',parameter_overrides=[Parameter('use_sim_time',value=True)])
         self.cfg=cfg; self.out=out; self.gate=ChunkGate('m0'); self.sim=0.
         self.latest={}; self.samples=defaultdict(lambda:deque(maxlen=50000))
@@ -59,7 +59,7 @@ class Audit(Node):
                               ('arm_legacy',JointTrajectoryControllerState,'/arm_controller/state'),
                               ('gripper_legacy',JointTrajectoryControllerState,'/gripper_trajectory_controller/state'),
                               ('gripper',JointTrajectoryControllerState,cfg['gripper']['state'])]:
-            self.create_subscription(typ,topic,lambda m,k=key:self.receive(k,m),qos_profile_sensor_data)
+            self.create_subscription(typ,topic,lambda m,k=key:self.receive(k,m),sensor_qos)
         self.create_subscription(ModelStates,'/gazebo/model_states',self.models,qos_profile_sensor_data)
         self.create_subscription(String,'/robot_description',lambda m:self.latest.update(urdf=m.data),
                                  QoSProfile(depth=1,durability=DurabilityPolicy.TRANSIENT_LOCAL))

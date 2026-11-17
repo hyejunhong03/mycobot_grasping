@@ -59,7 +59,7 @@ class RosContracts(unittest.TestCase):
         handle=Mock(accepted=True);handle.goal_id=NS(uuid=np.ones(16,dtype=np.uint8));handle.get_result_async.return_value=terminal
         accepted=Mock();accepted.done.return_value=True;accepted.exception.return_value=None;accepted.result.return_value=handle
         client=Mock();client.send_goal_async.return_value=accepted
-        node=Mock();node.get_clock().now.return_value.nanoseconds=12_000_000_000
+        node=Mock();node.trace_phase='approach';node.get_clock().now.return_value.nanoseconds=12_000_000_000
         with tempfile.TemporaryDirectory() as directory:
             path=Path(directory)/'actions.jsonl'
             with patch.dict('os.environ',{'MYCOBOT_ACTION_TRACE':str(path)}), patch('mycobot_280_gazebo.trajectory_result.rclpy.spin_until_future_complete'):

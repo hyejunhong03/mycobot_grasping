@@ -24,6 +24,7 @@ held identically. Do not use this to study grasp quality.
 """
 
 import math
+import json
 import sys
 
 import rclpy
@@ -31,7 +32,10 @@ from gazebo_msgs.msg import LinkStates, ModelStates
 from gazebo_msgs.srv import SetEntityState
 from geometry_msgs.msg import Pose
 from rclpy.node import Node
+from rclpy.qos import qos_profile_sensor_data
 from sensor_msgs.msg import JointState
+from std_msgs.msg import String
+from rosgraph_msgs.msg import Clock
 
 from mycobot_280_gazebo.gripper import GRIPPER_JOINTS
 from mycobot_280_gazebo.gripper_gap import gap_at, pad_vertices
@@ -109,6 +113,10 @@ class GraspAttach(Node):
             self.sizes = {self.get_parameter("object").value:
                           float(self.get_parameter("size").value)}
         self.held = None  # which object is pinned, once one is
+        # Evaluator/recorder only: never a policy input or an execution signal.
+        self.events = self.create_publisher(String, '/grasp_attach/events', 20)
+        self.event_sim_s = 0.0
+        self.create_subscription(Clock, '/clock', self._on_clock, qos_profile_sensor_data)
 
         # Pad geometry straight from the meshes, so the gap and the grip centre here are
         # the same numbers `gripper_gap` reports rather than an approximation of them.
@@ -141,6 +149,9 @@ class GraspAttach(Node):
                                    for k, v in self.sizes.items())
             + " when the gripper closes on it"
         )
+
+    def _on_clock(self, msg):
+        self.event_sim_s = msg.clock.sec + msg.clock.nanosec * 1e-9
 
     def _on_joints(self, msg):
         if GRIPPER_JOINTS[0] in msg.name:
@@ -227,6 +238,9 @@ class GraspAttach(Node):
         limit = self.sizes[self.held] if self.held else max(self.sizes.values())
         if gap > limit + RELEASE_MARGIN:
             if self.held_offset is not None:
+                self.events.publish(String(data=json.dumps(dict(
+                    event='detach', object_id=self.held,
+                    sim_s=self.event_sim_s))))
                 self.get_logger().info(f"released (pads {gap * 1000:.1f} mm)")
                 self.held_offset = None
                 self.held = None
@@ -271,6 +285,9 @@ class GraspAttach(Node):
 
         offset, self.held, local, orientation = best
         self.held_offset = (local, orientation)
+        self.events.publish(String(data=json.dumps(dict(
+            event='attach', object_id=self.held,
+            sim_s=self.event_sim_s))))
         self.get_logger().info(
             f"holding {self.held} (pads {gap * 1000:.1f} mm, "
             f"{offset * 1000:.1f} mm off centre)"

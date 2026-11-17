@@ -526,14 +526,15 @@ def generate_launch_description():
         ),
         DeclareLaunchArgument(
             "camera_xyz",
-            default_value="0 -0.038 0.04",
+            default_value="0 -0.038 0.02",
             description="Camera position relative to camera_mount, metres",
         ),
         DeclareLaunchArgument(
             "camera_rpy",
-            default_value="0 -1.5708 0",
-            description="Where the mast camera aims. The default points it at the "
-            "workspace centre (0.138, 0.067)",
+            default_value="1.5707963267948966 -1.5708 0",
+            description="Camera orientation relative to camera_mount. The default "
+            "wrist view has a 90-degree counterclockwise image rotation about "
+            "the viewing axis, with the camera position and viewing direction unchanged",
         ),
         DeclareLaunchArgument(
             "camera_x",

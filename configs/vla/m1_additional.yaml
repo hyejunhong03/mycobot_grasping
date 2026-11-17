@@ -1,0 +1,44 @@
+# Evaluation-only supplement. Original 30 training episodes remain unchanged.
+schema_version: 1
+camera_view_id: wrist_rgb_ccw90_z20_v3
+instruction: pick the red cube
+object_id: cube
+object_size_m: 0.025
+place_xy:
+- 0.05
+- 0.17
+scenes:
+  R4:
+    xy:
+    - 0.18
+    - -0.015
+    episodes: 1
+    purpose: Distinct arm path compared with S0/S1/S2
+  R5:
+    xy:
+    - 0.15
+    - 0.04
+    episodes: 1
+    purpose: Distinct arm path compared with S0/S1/S2 and R4
+episode:
+  terminal_hold_s: 2.0
+  initial_settle_s: 0.5
+  initial_scene_family: m1_additional_replay_verification
+alignment:
+  dt_s: 0.1
+  horizon: 16
+  max_image_age_s: 0.1
+  max_joint_gap_s: 0.02
+  max_reference_gap_s: 0.06
+  max_missing_fraction: 0.02
+replay:
+  sample_dt_s: 0.02
+  start_lead_s: 0.5
+  initial_arm_tolerance_rad: 0.005
+  initial_gripper_tolerance: 0.005
+  reference_max_error_rad: 0.03
+  actual_max_error_rad: 0.05
+  gripper_max_error: 0.05
+  event_time_tolerance_s: 0.3
+  s0_gate_count: 0
+  other_scene_checks: 1

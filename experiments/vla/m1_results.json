@@ -1,0 +1,204 @@
+{
+  "milestone": "M1",
+  "status": "passed",
+  "date": "2026-11-16",
+  "branch": "feat/clip-act-vla",
+  "base_commit": "7f9557979e09c61e00d2b178740b758708272a5d",
+  "uncommitted": true,
+  "data_root": "experiments/vla/artifacts/m1_z20",
+  "camera": {
+    "schema_version": 1,
+    "view_id": "wrist_rgb_ccw90_z20_v3",
+    "camera_mount": "joint6_flange",
+    "camera_xyz": "0 -0.038 0.02",
+    "camera_rpy": "1.5707963267948966 -1.5708 0",
+    "image_rotation_ccw_degrees": 90,
+    "width": 640,
+    "height": 480,
+    "note": "Physical sensor rotation, no image postprocessing rotation."
+  },
+  "scenes": {
+    "S0": {
+      "xy": [
+        0.18,
+        0.0
+      ],
+      "episodes": 10
+    },
+    "S1": {
+      "xy": [
+        0.175,
+        0.01
+      ],
+      "episodes": 10
+    },
+    "S2": {
+      "xy": [
+        0.16,
+        0.025
+      ],
+      "episodes": 10
+    }
+  },
+  "instruction": "pick the red cube",
+  "terminal_hold_s": 2.0,
+  "episode_scope": "Initial object placement, language instruction, approach, grasp, lift, carry, place, retreat and terminal hold. Policy samples begin after observation-ready.",
+  "accepted_teacher_episodes": 30,
+  "teacher_attempts": 32,
+  "robot_task_successes": 32,
+  "quality_rejected_attempts": 2,
+  "rejected_records": [
+    {
+      "episode_id": "S1_06",
+      "path": "rejected_attempts/S1_06_attempt01",
+      "reason": "RGB delivery/rendering delay: sample exclusion 2.388%, exceeds fixed 2% criterion",
+      "robot_task_success": true,
+      "alignment": {
+        "candidate_steps": 335,
+        "steps": 327,
+        "rejected": {
+          "no_causal_image": 1,
+          "stale_image": 6,
+          "missing_state": 1,
+          "reused_image": 0
+        },
+        "missing_fraction": 0.023880597014925398,
+        "valid_targets": 5096,
+        "gripper_numerical_projection_max": 0.0,
+        "implementation_sha256": "9aaa69791fd4e8d0d44dd788c82d9dcbcf6e7e2505d6f5438b1a0a561411805c"
+      }
+    },
+    {
+      "episode_id": "S2_08",
+      "path": "rejected_attempts/S2_08_attempt01",
+      "reason": "RGB delivery/rendering delay: sample exclusion 2.761%, exceeds fixed 2% criterion",
+      "robot_task_success": true,
+      "alignment": {
+        "candidate_steps": 326,
+        "steps": 317,
+        "rejected": {
+          "no_causal_image": 1,
+          "stale_image": 6,
+          "missing_state": 2,
+          "reused_image": 0
+        },
+        "missing_fraction": 0.027607361963190136,
+        "valid_targets": 4936,
+        "gripper_numerical_projection_max": 0.0,
+        "implementation_sha256": "9aaa69791fd4e8d0d44dd788c82d9dcbcf6e7e2505d6f5438b1a0a561411805c"
+      }
+    }
+  ],
+  "replays": {
+    "count": 7,
+    "successes": 7,
+    "max_reference_error_rad": 0.0005226183617871305,
+    "max_actual_error_rad": 0.0007563304249161851,
+    "max_gripper_error": 0.00011690870196678915,
+    "max_attach_detach_time_difference_s": 0.03799999999998249
+  },
+  "data": {
+    "rgb_frames": 17104,
+    "training_steps": 9689,
+    "action_shape": [
+      16,
+      7
+    ],
+    "dt_s": 0.1,
+    "valid_future_targets": 150966,
+    "max_episode_sample_exclusion_fraction": 0.018404907975460127,
+    "aggregate_sample_exclusion_fraction": 0.009810935104752172,
+    "split_counts": {
+      "train": 30,
+      "validation": 0,
+      "test": 0
+    },
+    "scene_families": [
+      "m1_red_cube_local_neighborhood"
+    ],
+    "normalization": "train-only q_actual and q_desired statistics, std floor=1e-3; gripper unchanged"
+  },
+  "physical_measurements": {
+    "max_final_place_error_m": 0.000166870632994191,
+    "min_lift_hold_s": 8.070000000000164,
+    "full_episode_sim_duration_p50_s": 38.05500000000002,
+    "full_episode_sim_duration_p95_s": 38.88440000000001,
+    "grasp_joint_difference_vs_S0_rad": {
+      "S1": 0.06370560042806178,
+      "S2": 0.21575921140906296
+    }
+  },
+  "checks": {
+    "unit_tests": 18,
+    "unit_failures": 0,
+    "raw_bags_checked": 39,
+    "raw_rgb_samples_checked": 117,
+    "lossless_rgb_pixel_and_timestamp_check": true,
+    "runtime_sources_unchanged": true
+  },
+  "versions": "gazebo\t11.10.2+dfsg-1\nros-humble-gazebo-ros2-control\t0.4.10-1jammy.20260325.235140\nros-humble-joint-trajectory-controller\t2.53.1-1jammy.20260505.183141\nros-humble-rclpy\t3.3.21-1jammy.20260310.163951\n",
+  "artifacts": [
+    "manifest.csv",
+    "stats.json",
+    "progress.json",
+    "provenance.json",
+    "raw_integrity.json",
+    "rejected_attempts.json"
+  ],
+  "limitations": [
+    "Fixed single red cube and IK teacher with grasp_attach; not learned VLA performance.",
+    "Three nearby layouts are one scene family; all 30 are smoke/overfit train data, with no independent validation/test claim.",
+    "RGB delivery/rendering jitter caused quality rejections; all rejected attempts were retained and thresholds were unchanged."
+  ],
+  "next": "M1.5: frozen CLIP spatial-information probe before CLIP-ACT training",
+  "original_collection_status": "passed",
+  "followup_verification": {
+    "date": "2026-11-17",
+    "report": "experiments/vla/M1_VERIFICATION.md",
+    "details": "experiments/vla/artifacts/m1_verification_20261117/report.json",
+    "passed_stages": [
+      1,
+      2,
+      3,
+      5
+    ],
+    "revalidated_replays": 7,
+    "distinct_nominal_paths": 3,
+    "required_distinct_paths": 5,
+    "all_five_stages_passed": false,
+    "scope": "Reanalysis of existing simulator recordings; no new rollout",
+    "manifest_unchanged": true
+  },
+  "status_updated": "2026-11-17",
+  "additional_verification": {
+    "date": "2026-11-17",
+    "report": "experiments/vla/M1_ADDITIONAL_VERIFICATION.md",
+    "details": "experiments/vla/artifacts/m1_additional_verification_20261117/report.json",
+    "data_root": "/home/hhj/mycobot_grasping/experiments/vla/artifacts/m1_additional_z20",
+    "all_five_stages_passed": true,
+    "additional_teacher_episodes": 2,
+    "additional_replays": 2,
+    "additional_attempt_failures": 0,
+    "split": "verification_only",
+    "training_episodes_unchanged": 30,
+    "revalidated_replays": 9,
+    "distinct_nominal_paths": 5,
+    "original_dataset_unchanged": true,
+    "original_files_checked": 23349,
+    "scenes": {
+      "R4": [
+        0.18,
+        -0.015
+      ],
+      "R5": [
+        0.15,
+        0.04
+      ]
+    },
+    "tests_passed": 21,
+    "duplicate_path_negative_check_passed": true,
+    "max_reference_error_rad_all_replays": 0.0006025224725737521,
+    "max_actual_error_rad_all_replays": 0.0007563304249161851,
+    "max_event_time_difference_s_all_replays": 0.03799999999998249
+  }
+}

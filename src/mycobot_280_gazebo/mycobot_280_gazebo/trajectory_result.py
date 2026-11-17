@@ -12,6 +12,7 @@ def send_and_wait(node, client, goal, label, timeout=30.0):
         path = os.environ.get('MYCOBOT_ACTION_TRACE')
         if path:
             record = dict(event=event, label=label,
+                          phase=getattr(node, 'trace_phase', None),
                           sim_s=node.get_clock().now().nanoseconds * 1e-9,
                           wall_monotonic_s=time.monotonic(), **fields)
             with open(path, 'a', encoding='utf-8') as stream:
