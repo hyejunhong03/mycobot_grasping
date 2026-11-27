@@ -34,9 +34,13 @@ class EpisodeRecorder:
         self.error = None
         self.pending = queue.Queue(maxsize=20000)
         self.max_queue = 0
-        self.writer = rosbag2_py.SequentialWriter()
-        self.writer.open(rosbag2_py.StorageOptions(uri=str(self.path / 'raw'), storage_id='sqlite3'),
-                         rosbag2_py.ConverterOptions('', ''))
+        # record_raw=False skips the rosbag (about 44 MB/episode). Training and evaluation read only
+        # rgb/, frames.csv, signals.npz and episode_events.json, which are written either way.
+        self.record_raw = bool(config.get('record_raw', True))
+        self.writer = rosbag2_py.SequentialWriter() if self.record_raw else None
+        if self.writer:
+            self.writer.open(rosbag2_py.StorageOptions(uri=str(self.path / 'raw'), storage_id='sqlite3'),
+                             rosbag2_py.ConverterOptions('', ''))
         self.topics = {
             'clock': ('/clock', 'rosgraph_msgs/msg/Clock'),
             'joints': (config['topics']['joints'], 'sensor_msgs/msg/JointState'),
@@ -46,7 +50,7 @@ class EpisodeRecorder:
             'rgb': ('/vla/hand_camera/image_lossless', 'sensor_msgs/msg/CompressedImage'),
             'event': ('/vla/episode_events', 'std_msgs/msg/String'),
         }
-        for topic, typ in self.topics.values():
+        for topic, typ in (self.topics.values() if self.writer else ()):
             self.writer.create_topic(rosbag2_py.TopicMetadata(name=topic, type=typ, serialization_format='cdr'))
         self.thread = threading.Thread(target=self._write, daemon=True)
         self.thread.start()
@@ -111,7 +115,8 @@ class EpisodeRecorder:
                         image.data = png.tobytes()
                         msg = image
                     topic = self.topics[key][0]
-                    self.writer.write(topic, serialize_message(msg), round(received*1e9))
+                    if self.writer:
+                        self.writer.write(topic, serialize_message(msg), round(received*1e9))
                     receipts.write(json.dumps(dict(topic=topic, received_sim=received,
                                                    wall_monotonic_s=wall, frame_index=index))+'\n')
         except BaseException as exc:
@@ -135,4 +140,4 @@ class EpisodeRecorder:
                                                         for k, v in self.rows.items()})
         (self.path / 'episode_events.json').write_text(json.dumps(self.events, indent=2))
         return dict(frames=len(self.frames), samples={k: len(v) for k, v in self.rows.items()},
-                    max_writer_queue=self.max_queue, lossless_rgb=True)
+                    max_writer_queue=self.max_queue, lossless_rgb=True, raw_bag=self.record_raw)

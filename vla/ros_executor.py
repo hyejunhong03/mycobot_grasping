@@ -5,6 +5,7 @@ on timeout. Cancellation is verified through action terminal results, not only r
 acknowledgement. Keep the node spinning after errors for late responses.
 """
 import time
+import os
 import rclpy
 from builtin_interfaces.msg import Duration, Time
 from control_msgs.action import FollowJointTrajectory
@@ -17,22 +18,28 @@ def stamp(seconds, cls=Time):
     return cls(sec=ns//1000000000, nanosec=ns%1000000000)
 
 
-def goal(joints, points, absolute_times, start, initial=None):
+def goal(joints, points, absolute_times, start, initial=None, velocities=None, initial_velocity=None):
     out=FollowJointTrajectory.Goal()
-    out.trajectory.joint_names=list(joints)
+    out.trajectory.joint_names=[n + "_mimic" if os.environ.get("P3_MIMIC_INTERFACES") == "true" and "gripper" in n and n != "gripper_controller" else n for n in joints]
     out.trajectory.header.stamp=stamp(start)
     if initial is not None:
         # Explicit hold anchor prevents interpolation towards the first target BEFORE
         # a future header stamp on the installed Humble controller.
         pt=JointTrajectoryPoint(); pt.positions=[float(x) for x in initial]
+        if velocities is not None:
+            if initial_velocity is None or len(initial_velocity)!=len(joints):raise ValueError('initial velocity missing')
+            pt.velocities=[float(x) for x in initial_velocity]
         out.trajectory.points.append(pt)
     if len(points) != len(absolute_times): raise ValueError('time length mismatch')
+    if velocities is not None and (len(velocities)!=len(points) or any(len(v)!=len(joints) for v in velocities)):
+        raise ValueError('velocity shape mismatch')
     previous=start
-    for p,t in zip(points,absolute_times):
+    for i,(p,t) in enumerate(zip(points,absolute_times)):
         if t <= previous: raise ValueError('nonincreasing time_from_start')
         previous=t
         pt=JointTrajectoryPoint()
         pt.positions=[float(x) for x in p]
+        if velocities is not None:pt.velocities=[float(x) for x in velocities[i]]
         pt.time_from_start=stamp(t-start,Duration)
         out.trajectory.points.append(pt)
     return out

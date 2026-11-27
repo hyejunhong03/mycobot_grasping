@@ -1,0 +1,1 @@
+"""Frozen CLIP + ACT components."""

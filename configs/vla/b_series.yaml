@@ -1,0 +1,40 @@
+schema_version: 1
+visual_mode: patch
+base_checkpoint: experiments/vla/artifacts/m2_patch_matched/best.pt
+base_dataset: experiments/vla/artifacts/m1_z20
+base_cache: experiments/vla/artifacts/m2_cache
+output: experiments/vla/artifacts/b_series_20261118
+training_episodes: [S0_00, S0_01, S1_00, S1_01, S2_00, S2_01]
+initial_alignment:
+  onset_arm_max_displacement_rad: 0.001
+  onset_sustained_s: 0.05
+  first_frame_max_initial_arm_error_rad: 0.005
+  first_frame_max_lead_to_onset_s: 0.1
+  labels: original_absolute_t_obs_plus_0_1_to_1_6_seconds
+normalization:
+  B0_B3: exact_frozen_B0_state_and_action_mean_std
+  followup_data: B3
+  followup_state_methods: [std_floor_0_02, joint_limit, hybrid_1pct_joint_range]
+  followup_action: exact_frozen_B0_action_mean_std
+recovery:
+  scene: S0
+  anchor_s: [2.5, 4.0, 6.5, 7.5]
+  # Reserve q5 +0.005 at every anchor and the initial pose for evaluation.
+  perturbations:
+    - {joint: 5, delta_rad: -0.005}
+    - {joint: 1, delta_rad: -0.005}
+    - {joint: 1, delta_rad: 0.005}
+    - {joint: 2, delta_rad: -0.005}
+    - {joint: 5, delta_rad: -0.01}
+    - {joint: 5, delta_rad: 0.01}
+  successful_episodes: 24
+  correction_s: 0.8
+  desired_sample_dt_s: 0.05
+  held_out: {joint: 5, delta_rad: 0.005}
+evaluation:
+  execution_mode: complete_chunk
+  normal_S0_repetitions: 3
+  held_out_initial_q5_plus_0_005_repetitions: 1
+  normalization_pilot_normal_repetitions: 1
+  normalization_pilot_held_out_repetitions: 1
+  video_extension: webm

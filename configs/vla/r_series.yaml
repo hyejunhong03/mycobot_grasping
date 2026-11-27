@@ -1,0 +1,33 @@
+schema_version: 1
+source: experiments/vla/artifacts/b_series_20261118
+output: experiments/vla/artifacts/r_series_20261118
+visual_mode: patch
+sampler:
+  batch_size: 64
+  groups: [normal, correction, post_recovery]
+  R1: [0.5, 0.3, 0.2]
+  R2: [0.7, 0.2, 0.1]
+  R3: [0.5, 0.3, 0.2]
+  within_group: uniform_with_replacement
+correction:
+  min_joint_l2_progress_rad: 0.0001
+  require_executable_horizon: [1, 2]
+  criterion: future_desired_inside_correction_and_closer_to_new_IK_endpoint_with_positive_correction_projection
+training:
+  R1_updates: 3000
+  R2_updates: 3000
+  R3_updates: 6000
+  initialization: same_from_scratch_seed_as_B1
+  checkpoint_for_evaluation: fixed_final_update_not_minimum_average_MAE
+  R3_schedule: identical_first_3000_updates_then_original_min_learning_rate
+r3_gate:
+  max_ratio_to_B1: 1.10
+  metrics: [normal_arm_mae_rad, normal_gripper_mae, first_target_tcp_mm]
+  interpretation: provisional_non_degradation_tolerance_not_a_success_threshold
+evaluation:
+  normal_S0_repetitions: 3
+  held_out_q5_plus005_repetitions: 1
+  execution_mode: complete_chunk
+  local_q5_anchors_s: [0, 4, 6.1, 7.5]
+  local_q5_deltas_rad: [-0.02, -0.01, -0.005, 0, 0.005, 0.01, 0.02]
+  video_extension: webm

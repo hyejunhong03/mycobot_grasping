@@ -1,0 +1,123 @@
+# M1.5 preregistered criteria and protocol; do not tune using test results.
+schema_version: 1
+milestone: M1.5
+status: completed
+camera_view_id: wrist_rgb_ccw90_z20_v3
+evaluation:
+  primary_coordinates: original_rgb_pixels
+  image_width: 640
+  image_height: 480
+  model_input_width: 224
+  model_input_height: 224
+  prediction_clipping: false
+  pixel_mae:
+    formula: mean((abs(u_pred-u_gt) + abs(v_pred-v_gt)) / 2)
+    excellent_max_px_inclusive: 5.0
+    further_validation_max_px_inclusive: 10.0
+    improve_spatial_features_above_px: 10.0
+  patch_improvement:
+    formula: (global_pixel_mae-patch_pixel_mae) / global_pixel_mae
+    evidence_min_fraction_inclusive: 0.2
+    zero_global_mae: undefined_no_relative_improvement_claim
+    matched_test_samples_required: true
+  large_error:
+    per_sample_formula: sqrt((u_pred-u_gt)^2 + (v_pred-v_gt)^2)
+    threshold_px_exclusive: 15.0
+    max_fraction_inclusive: 0.05
+  relative_error:
+    formula: sqrt((u_pred-u_gt)^2 + (v_pred-v_gt)^2) / object_width_px
+    object_width: visible_target_bbox_horizontal_width_in_original_rgb
+    required_statistics:
+    - mean
+    - median
+    - p95
+    pass_threshold: null
+    report_by:
+    - position_region
+    - color
+    - object_width_bin
+  validity:
+    leakage_count_required: 0
+    changed_clip_state_tensor_count_required: 0
+    invalid_prediction_count_required: 0
+    positive_object_width_required: true
+    clip_eval_mode: true
+    clip_requires_grad: false
+    clip_in_probe_optimizer: false
+    split_unit: position_scene_family
+    variants_share_split:
+    - repeated_frame
+    - color
+    - size
+    fit_preprocessing_on: train_only
+    select_probe_hyperparameters_on: validation_only
+    lock_models_before_test: true
+report:
+  required:
+  - test_sample_count
+  - test_position_family_count
+  - pixel_mae
+  - pixel_mae_u
+  - pixel_mae_v
+  - mean_l2_pixel_error
+  - large_error_count
+  - large_error_fraction
+  - relative_error
+  - patch_improvement_fraction
+  - leakage_count
+  - changed_clip_state_tensor_count
+  - invalid_prediction_count
+  physical_grasp_threshold_validated: false
+collection:
+  x_range_m:
+  - 0.155
+  - 0.205
+  y_range_m:
+  - -0.015
+  - 0.055
+  colours:
+  - red
+  - blue
+  sizes_m:
+  - 0.02
+  - 0.025
+  - 0.03
+  positions: 80
+  family_grid:
+  - 2
+  - 2
+  split_seed: 20261117
+  settle_sim_s: 0.25
+  max_projected_bbox_error_px: 4.0
+encoder:
+  model_id: openai/clip-vit-base-patch32
+  revision: 3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268
+  global: projected CLS, L2 normalized, 512D
+  patch: final transformer layer 12, before post_layernorm, exclude CLS; 49x768, L2
+    per token then flatten / sqrt(49)
+  normalization_mean:
+  - 0.48145466
+  - 0.4578275
+  - 0.40821073
+  normalization_std:
+  - 0.26862954
+  - 0.26130258
+  - 0.27577711
+  dtype: float32
+  batch_size: 16
+probe:
+  type: linear_ridge
+  alphas:
+  - 1.0e-06
+  - 1.0e-05
+  - 0.0001
+  - 0.001
+  - 0.01
+  - 0.1
+  - 1.0
+  - 10.0
+  - 100.0
+  feature_centering: train_only
+  selection: minimum validation coordinate MAE; tie selects first alpha
+  test_evaluations: 1
+  baseline: train_mean_uv

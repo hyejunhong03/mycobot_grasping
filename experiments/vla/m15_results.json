@@ -1,0 +1,91 @@
+{
+  "experiment": "M1.5 Frozen CLIP spatial feature probe",
+  "date": "2026-11-17",
+  "split_counts": {
+    "train": 288,
+    "validation": 96,
+    "test": 96
+  },
+  "positions": 80,
+  "test_sample_count": 96,
+  "test_position_count": 16,
+  "test_position_family_count": 4,
+  "leakage_count": 0,
+  "changed_clip_state_tensor_count": 0,
+  "invalid_prediction_count": 0,
+  "test_evaluations": 1,
+  "metrics": {
+    "global": {
+      "n": 96,
+      "pixel_mae": 9.248823434539794,
+      "pixel_mae_u": 7.9068053290984395,
+      "pixel_mae_v": 10.590841539981147,
+      "mean_l2_pixel_error": 14.621553793776448,
+      "large_error_count": 42,
+      "large_error_fraction": 0.4375,
+      "relative_error": {
+        "mean": 0.28445570583811935,
+        "median": 0.2657225796021409,
+        "p95": 0.5239816818038382
+      },
+      "grade": "further_validation",
+      "large_error_pass": false,
+      "invalid_prediction_count": 0
+    },
+    "patch": {
+      "n": 96,
+      "pixel_mae": 2.6755814468750763,
+      "pixel_mae_u": 2.3995240874788752,
+      "pixel_mae_v": 2.9516388062712777,
+      "mean_l2_pixel_error": 4.162393379420418,
+      "large_error_count": 0,
+      "large_error_fraction": 0.0,
+      "relative_error": {
+        "mean": 0.08292368496389606,
+        "median": 0.07203720466529204,
+        "p95": 0.18352064476694513
+      },
+      "grade": "excellent",
+      "large_error_pass": true,
+      "invalid_prediction_count": 0
+    },
+    "train_mean_baseline": {
+      "n": 96,
+      "pixel_mae": 31.081597222222225,
+      "pixel_mae_u": 34.572916666666664,
+      "pixel_mae_v": 27.590277777777782,
+      "mean_l2_pixel_error": 48.575946407114564,
+      "large_error_count": 90,
+      "large_error_fraction": 0.9375,
+      "relative_error": {
+        "mean": 0.9617225401422482,
+        "median": 0.9527396860696333,
+        "p95": 1.6960899409515957
+      },
+      "grade": "improve_spatial_features",
+      "large_error_pass": false,
+      "invalid_prediction_count": 0
+    }
+  },
+  "patch_improvement_fraction": 0.7107111552283397,
+  "patch_adoption_evidence": true,
+  "physical_grasp_threshold_validated": false,
+  "limitations": [
+    "Local reachable grid, fixed camera/background and one cube; no independent scene/background generalization.",
+    "Only four held-out spatial blocks (16 positions); 96 colour/size variants are correlated.",
+    "Both colours and all sizes occur in training; colour breakdown is not unseen-colour generalization.",
+    "Global/Patch dimensions differ; ridge heads have different parameter counts.",
+    "Static diagnostic objects and IK feasibility only; no new physical grasp trials.",
+    "This is a linear probe; no claim about all possible nonlinear decoders or closed-loop ACT success."
+  ],
+  "milestone": "M1.5",
+  "status": "completed",
+  "unit_tests_passed": 25,
+  "report": "experiments/vla/M1_5_RESULTS.md",
+  "dataset": "experiments/vla/artifacts/m15_z20",
+  "artifacts": "experiments/vla/artifacts/m15_probe_z20",
+  "recommendation": "Preserve the Global baseline and compare Patch inputs early in M2; Global fails the large-error criterion.",
+  "next": "M2: CLIP-ACT tensor contract and 5-10 episode overfit, followed by same-start closed-loop verification",
+  "model_id": "openai/clip-vit-base-patch32",
+  "model_revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268"
+}

@@ -1,0 +1,15 @@
+Use case: precise-object-edit / scientific educational annotation.
+Edit the provided real 1280x720 Gazebo observer screenshot into a clear Korean research explainer. Preserve the original screenshot's robot geometry, exact robot pose, red cube, shadows, ground, camera perspective and pixel positions. Do not invent another robot or change physical objects. Add annotations only, with a neat readable inset in the empty right-hand area.
+Main title at upper right: "Teacher 파지 검증 위치".
+On the ground near the red cube draw a very lightly translucent teal quadrilateral with corners in ORIGINAL 1280x720 coordinates: (651.1,516.6), (687.5,531.7), (719.7,504.6), (684.0,490.6). This is intentionally SMALL, immediately around the cube's base, not a big disk around the robot. It is a reference grid footprint, NOT a proven continuous reachable region. 20 verified grid point centers projected onto ground:
+[(651.1,516.6),(659.6,509.9),(667.9,503.3),(676.0,496.9),(684.0,490.6),
+(663.1,521.6),(671.5,514.8),(679.7,508.1),(687.8,501.6),(695.8,495.2),
+(675.2,526.6),(683.6,519.7),(691.8,513.0),(699.8,506.4),(707.7,499.9),
+(687.5,531.7),(695.8,524.8),(703.9,517.9),(711.9,511.2),(719.7,504.6)].
+Add small teal point marks where visible. Keep original cube foreground intact. A leader line should connect this small footprint to an enlarged TOP-DOWN coordinate inset in the empty right area (approximately x860..1245 y160..520). The inset is schematic orthographic XY, not the camera view. Label inset "확대 평면도 · 단위 mm". In inset horizontal axis +x right, vertical +y up. Draw a rectangle of width 45mm height60mm; x tick values 150,165,180,195; y ticks -30,-15,0,15,30. Exactly 4 columns × 5 rows = 20 teal circular grid points. Label S0 at (180,0) as a red ring around that teal point, S1 at (175,10) as orange star and S2 at (160,25) as purple star. S1 and S2 are additional original teaching positions, NOT grid points. Avoid leader overlaps. Place the three coordinate labels below inset: "S0 (180, 0)" / "S1 (175, 10)" / "S2 (160, 25)". Use clear high-contrast legible Korean sans typography with appropriate spacing.
+Add concise legend at bottom right:
+"● 격자 20곳: Teacher 파지 확인"
+"청록색 면: 검증 지점의 배치 구역"
+"최대 도달 범위 / ACT 성공 영역이 아님"
+Small bottom footnote: "격자 사이와 바깥 영역은 별도 검증 필요 · 위치 표시는 설명용".
+Do NOT draw a 280mm radius reach circle. Do NOT label outside as unreachable. Do NOT color this entire area as guaranteed success. This is an annotated actual simulation screenshot with a clearly schematic inset. Favor accurate spatial annotations over decorative design.

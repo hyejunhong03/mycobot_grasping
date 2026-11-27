@@ -1,0 +1,3699 @@
+{
+  "date": "2026-11-17",
+  "status": "D1-D4 performed; M2 remains incomplete; no retraining",
+  "scope": "six matched training episodes and six matched rollouts; six new policy-free D3 trials",
+  "d1": {
+    "global": {
+      "zero_extra_latency": {
+        "added_sim_latency_s": 0.0,
+        "excluded": 12,
+        "overall": {
+          "teacher": {
+            "eligible": 1916,
+            "rejected": 0,
+            "rejection_rate": 0.0,
+            "first_reasons": {},
+            "all_violation_kinds": {}
+          },
+          "policy": {
+            "eligible": 1916,
+            "rejected": 0,
+            "rejection_rate": 0.0,
+            "first_reasons": {},
+            "all_violation_kinds": {}
+          },
+          "first_K_error": {
+            "arm_mae_rad": 0.002543272461001649,
+            "arm_max_rad": 0.0641627689630836,
+            "gripper_mae": 0.0026728078528725887,
+            "gripper_max": 0.055730419576961676
+          }
+        },
+        "phases": {
+          "approach": {
+            "teacher": {
+              "eligible": 339,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "policy": {
+              "eligible": 339,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "first_K_error": {
+              "arm_mae_rad": 0.0031203121932670977,
+              "arm_max_rad": 0.0641627689630836,
+              "gripper_mae": 0.0011170899446031688,
+              "gripper_max": 0.002422630786895752
+            }
+          },
+          "before_teacher": {
+            "teacher": {
+              "eligible": 17,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "policy": {
+              "eligible": 17,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "first_K_error": {
+              "arm_mae_rad": 0.0010645013659821042,
+              "arm_max_rad": 0.00400938099268644,
+              "gripper_mae": 0.0011622064253863167,
+              "gripper_max": 0.0013658404350280762
+            }
+          },
+          "clear1": {
+            "teacher": {
+              "eligible": 52,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "policy": {
+              "eligible": 52,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "first_K_error": {
+              "arm_mae_rad": 0.0053195494793599,
+              "arm_max_rad": 0.03239331757823849,
+              "gripper_mae": 0.0023030399769341345,
+              "gripper_max": 0.006208730721149247
+            }
+          },
+          "clear2": {
+            "teacher": {
+              "eligible": 103,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "policy": {
+              "eligible": 103,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "first_K_error": {
+              "arm_mae_rad": 0.0022057607765946035,
+              "arm_max_rad": 0.015114949716970583,
+              "gripper_mae": 0.004569345583713072,
+              "gripper_max": 0.03132165070599868
+            }
+          },
+          "close": {
+            "teacher": {
+              "eligible": 125,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "policy": {
+              "eligible": 125,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "first_K_error": {
+              "arm_mae_rad": 0.0019675808362115514,
+              "arm_max_rad": 0.015579327824835731,
+              "gripper_mae": 0.007682570380563492,
+              "gripper_max": 0.055730419576961676
+            }
+          },
+          "descend": {
+            "teacher": {
+              "eligible": 180,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "policy": {
+              "eligible": 180,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "first_K_error": {
+              "arm_mae_rad": 0.0022789805268415312,
+              "arm_max_rad": 0.014322512423944778,
+              "gripper_mae": 0.003491353174001925,
+              "gripper_max": 0.031138962678179505
+            }
+          },
+          "lift": {
+            "teacher": {
+              "eligible": 181,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "policy": {
+              "eligible": 181,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "first_K_error": {
+              "arm_mae_rad": 0.0034644709001177905,
+              "arm_max_rad": 0.03147565782839801,
+              "gripper_mae": 0.0016280453650418406,
+              "gripper_max": 0.005068396171909739
+            }
+          },
+          "lower": {
+            "teacher": {
+              "eligible": 214,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "policy": {
+              "eligible": 214,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "first_K_error": {
+              "arm_mae_rad": 0.0021354608502391417,
+              "arm_max_rad": 0.02209209587467613,
+              "gripper_mae": 0.0020815835503731612,
+              "gripper_max": 0.012954127821226125
+            }
+          },
+          "move": {
+            "teacher": {
+              "eligible": 233,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "policy": {
+              "eligible": 233,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "first_K_error": {
+              "arm_mae_rad": 0.002653251166356989,
+              "arm_max_rad": 0.016026861715266127,
+              "gripper_mae": 0.0019786759061723846,
+              "gripper_max": 0.006873752036708425
+            }
+          },
+          "open": {
+            "teacher": {
+              "eligible": 91,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "policy": {
+              "eligible": 91,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "first_K_error": {
+              "arm_mae_rad": 0.0013635265235262134,
+              "arm_max_rad": 0.01280884896965051,
+              "gripper_mae": 0.007673481906485991,
+              "gripper_max": 0.03170064948986995
+            }
+          },
+          "release": {
+            "teacher": {
+              "eligible": 90,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "policy": {
+              "eligible": 90,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "first_K_error": {
+              "arm_mae_rad": 0.003262784074391865,
+              "arm_max_rad": 0.043759819382045984,
+              "gripper_mae": 0.0036744977229101134,
+              "gripper_max": 0.016350304493936374
+            }
+          },
+          "retreat": {
+            "teacher": {
+              "eligible": 190,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "policy": {
+              "eligible": 190,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "first_K_error": {
+              "arm_mae_rad": 0.0018137290745611416,
+              "arm_max_rad": 0.011601911670986897,
+              "gripper_mae": 0.0013378598188099108,
+              "gripper_max": 0.005223751068115234
+            }
+          },
+          "terminal_hold": {
+            "teacher": {
+              "eligible": 101,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "policy": {
+              "eligible": 101,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "first_K_error": {
+              "arm_mae_rad": 0.0017074085656395433,
+              "arm_max_rad": 0.0037857972674268936,
+              "gripper_mae": 0.00058546249229129,
+              "gripper_max": 0.0006021261215209961
+            }
+          }
+        }
+      },
+      "common_32ms_sim_latency": {
+        "added_sim_latency_s": 0.032,
+        "excluded": 14,
+        "overall": {
+          "teacher": {
+            "eligible": 1914,
+            "rejected": 6,
+            "rejection_rate": 0.003134796238244514,
+            "first_reasons": {
+              "acceleration_limit": 6
+            },
+            "all_violation_kinds": {
+              "acceleration": 6
+            }
+          },
+          "policy": {
+            "eligible": 1914,
+            "rejected": 9,
+            "rejection_rate": 0.004702194357366771,
+            "first_reasons": {
+              "acceleration_limit": 9
+            },
+            "all_violation_kinds": {
+              "acceleration": 9
+            }
+          },
+          "first_K_error": {
+            "arm_mae_rad": 0.002570294781790817,
+            "arm_max_rad": 0.08640285047193663,
+            "gripper_mae": 0.0026735190653457102,
+            "gripper_max": 0.055730419576961676
+          }
+        },
+        "phases": {
+          "approach": {
+            "teacher": {
+              "eligible": 339,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "policy": {
+              "eligible": 339,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "first_K_error": {
+              "arm_mae_rad": 0.0032536998546784366,
+              "arm_max_rad": 0.08640285047193663,
+              "gripper_mae": 0.0010904054374469769,
+              "gripper_max": 0.002374708652496338
+            }
+          },
+          "before_teacher": {
+            "teacher": {
+              "eligible": 17,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "policy": {
+              "eligible": 17,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "first_K_error": {
+              "arm_mae_rad": 0.0010448386825626886,
+              "arm_max_rad": 0.0043071657979842914,
+              "gripper_mae": 0.0011572189190808464,
+              "gripper_max": 0.0013658404350280762
+            }
+          },
+          "clear1": {
+            "teacher": {
+              "eligible": 52,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "policy": {
+              "eligible": 52,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "first_K_error": {
+              "arm_mae_rad": 0.005253830613800793,
+              "arm_max_rad": 0.03239331757823849,
+              "gripper_mae": 0.002249337663315478,
+              "gripper_max": 0.006208730721149247
+            }
+          },
+          "clear2": {
+            "teacher": {
+              "eligible": 103,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "policy": {
+              "eligible": 103,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "first_K_error": {
+              "arm_mae_rad": 0.0022228646067022004,
+              "arm_max_rad": 0.015114949716970583,
+              "gripper_mae": 0.004885210397467462,
+              "gripper_max": 0.03132165070599868
+            }
+          },
+          "close": {
+            "teacher": {
+              "eligible": 125,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "policy": {
+              "eligible": 125,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "first_K_error": {
+              "arm_mae_rad": 0.0019689104547214813,
+              "arm_max_rad": 0.015579327824835731,
+              "gripper_mae": 0.007824385544287597,
+              "gripper_max": 0.055730419576961676
+            }
+          },
+          "descend": {
+            "teacher": {
+              "eligible": 180,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "policy": {
+              "eligible": 180,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "first_K_error": {
+              "arm_mae_rad": 0.002252550886633692,
+              "arm_max_rad": 0.014322512423944778,
+              "gripper_mae": 0.003589854156019224,
+              "gripper_max": 0.031138962678179505
+            }
+          },
+          "lift": {
+            "teacher": {
+              "eligible": 181,
+              "rejected": 6,
+              "rejection_rate": 0.03314917127071823,
+              "first_reasons": {
+                "acceleration_limit": 6
+              },
+              "all_violation_kinds": {
+                "acceleration": 6
+              }
+            },
+            "policy": {
+              "eligible": 181,
+              "rejected": 9,
+              "rejection_rate": 0.049723756906077346,
+              "first_reasons": {
+                "acceleration_limit": 9
+              },
+              "all_violation_kinds": {
+                "acceleration": 9
+              }
+            },
+            "first_K_error": {
+              "arm_mae_rad": 0.0034992153225587904,
+              "arm_max_rad": 0.03147565782839801,
+              "gripper_mae": 0.0015184359378829346,
+              "gripper_max": 0.005068396171909739
+            }
+          },
+          "lower": {
+            "teacher": {
+              "eligible": 214,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "policy": {
+              "eligible": 214,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "first_K_error": {
+              "arm_mae_rad": 0.002113119243831182,
+              "arm_max_rad": 0.02209209587467613,
+              "gripper_mae": 0.002163569315808508,
+              "gripper_max": 0.013713621932001041
+            }
+          },
+          "move": {
+            "teacher": {
+              "eligible": 233,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "policy": {
+              "eligible": 233,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "first_K_error": {
+              "arm_mae_rad": 0.0026516718395303285,
+              "arm_max_rad": 0.016026861715266127,
+              "gripper_mae": 0.0018878362972826678,
+              "gripper_max": 0.006873752036708425
+            }
+          },
+          "open": {
+            "teacher": {
+              "eligible": 91,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "policy": {
+              "eligible": 91,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "first_K_error": {
+              "arm_mae_rad": 0.0012976515145028157,
+              "arm_max_rad": 0.01280884896965051,
+              "gripper_mae": 0.00747380595377287,
+              "gripper_max": 0.03154439929787356
+            }
+          },
+          "release": {
+            "teacher": {
+              "eligible": 90,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "policy": {
+              "eligible": 90,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "first_K_error": {
+              "arm_mae_rad": 0.0034093884937416723,
+              "arm_max_rad": 0.04423734251994882,
+              "gripper_mae": 0.003593661194474672,
+              "gripper_max": 0.013754902697163951
+            }
+          },
+          "retreat": {
+            "teacher": {
+              "eligible": 190,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "policy": {
+              "eligible": 190,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "first_K_error": {
+              "arm_mae_rad": 0.0017973973050598954,
+              "arm_max_rad": 0.011280931179923903,
+              "gripper_mae": 0.00128773874358127,
+              "gripper_max": 0.004914700984954834
+            }
+          },
+          "terminal_hold": {
+            "teacher": {
+              "eligible": 99,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "policy": {
+              "eligible": 99,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "first_K_error": {
+              "arm_mae_rad": 0.001769785058327092,
+              "arm_max_rad": 0.004790612369050429,
+              "gripper_mae": 0.0005808924183701024,
+              "gripper_max": 0.0006021261215209961
+            }
+          }
+        }
+      },
+      "observed_median_sim_latency": {
+        "added_sim_latency_s": 0.029999999999972715,
+        "excluded": 13,
+        "overall": {
+          "teacher": {
+            "eligible": 1915,
+            "rejected": 12,
+            "rejection_rate": 0.006266318537859008,
+            "first_reasons": {
+              "acceleration_limit": 12
+            },
+            "all_violation_kinds": {
+              "acceleration": 12
+            }
+          },
+          "policy": {
+            "eligible": 1915,
+            "rejected": 14,
+            "rejection_rate": 0.007310704960835509,
+            "first_reasons": {
+              "acceleration_limit": 14
+            },
+            "all_violation_kinds": {
+              "acceleration": 14
+            }
+          },
+          "first_K_error": {
+            "arm_mae_rad": 0.002557350747238589,
+            "arm_max_rad": 0.08640285047193663,
+            "gripper_mae": 0.0026749375013951004,
+            "gripper_max": 0.055730419576961676
+          }
+        },
+        "phases": {
+          "approach": {
+            "teacher": {
+              "eligible": 339,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "policy": {
+              "eligible": 339,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "first_K_error": {
+              "arm_mae_rad": 0.003216989903237265,
+              "arm_max_rad": 0.08640285047193663,
+              "gripper_mae": 0.0011006304472245298,
+              "gripper_max": 0.002374708652496338
+            }
+          },
+          "before_teacher": {
+            "teacher": {
+              "eligible": 17,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "policy": {
+              "eligible": 17,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "first_K_error": {
+              "arm_mae_rad": 0.00105133868228167,
+              "arm_max_rad": 0.00400938099268644,
+              "gripper_mae": 0.0011598204865175136,
+              "gripper_max": 0.0013658404350280762
+            }
+          },
+          "clear1": {
+            "teacher": {
+              "eligible": 52,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "policy": {
+              "eligible": 52,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "first_K_error": {
+              "arm_mae_rad": 0.005247910910081121,
+              "arm_max_rad": 0.03239331757823849,
+              "gripper_mae": 0.002292999784978205,
+              "gripper_max": 0.006208730721149247
+            }
+          },
+          "clear2": {
+            "teacher": {
+              "eligible": 103,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "policy": {
+              "eligible": 103,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "first_K_error": {
+              "arm_mae_rad": 0.0022256924321241043,
+              "arm_max_rad": 0.015114949716970583,
+              "gripper_mae": 0.004791517726015061,
+              "gripper_max": 0.03132165070599868
+            }
+          },
+          "close": {
+            "teacher": {
+              "eligible": 125,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "policy": {
+              "eligible": 125,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "first_K_error": {
+              "arm_mae_rad": 0.001975033349481852,
+              "arm_max_rad": 0.015579327824835731,
+              "gripper_mae": 0.007704053717226346,
+              "gripper_max": 0.055730419576961676
+            }
+          },
+          "descend": {
+            "teacher": {
+              "eligible": 180,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "policy": {
+              "eligible": 180,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "first_K_error": {
+              "arm_mae_rad": 0.0022671484264239075,
+              "arm_max_rad": 0.014322512423944778,
+              "gripper_mae": 0.003534339146487236,
+              "gripper_max": 0.031138962678179505
+            }
+          },
+          "lift": {
+            "teacher": {
+              "eligible": 181,
+              "rejected": 12,
+              "rejection_rate": 0.06629834254143646,
+              "first_reasons": {
+                "acceleration_limit": 12
+              },
+              "all_violation_kinds": {
+                "acceleration": 12
+              }
+            },
+            "policy": {
+              "eligible": 181,
+              "rejected": 14,
+              "rejection_rate": 0.07734806629834254,
+              "first_reasons": {
+                "acceleration_limit": 14
+              },
+              "all_violation_kinds": {
+                "acceleration": 14
+              }
+            },
+            "first_K_error": {
+              "arm_mae_rad": 0.003485207998200697,
+              "arm_max_rad": 0.03147565782839801,
+              "gripper_mae": 0.00156396631242045,
+              "gripper_max": 0.005068396171909739
+            }
+          },
+          "lower": {
+            "teacher": {
+              "eligible": 214,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "policy": {
+              "eligible": 214,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "first_K_error": {
+              "arm_mae_rad": 0.0021189209419125634,
+              "arm_max_rad": 0.02209209587467613,
+              "gripper_mae": 0.002133128267097433,
+              "gripper_max": 0.013095452302332444
+            }
+          },
+          "move": {
+            "teacher": {
+              "eligible": 233,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "policy": {
+              "eligible": 233,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "first_K_error": {
+              "arm_mae_rad": 0.0026419619222641305,
+              "arm_max_rad": 0.016026861715266127,
+              "gripper_mae": 0.0019396453324283414,
+              "gripper_max": 0.006873752036708425
+            }
+          },
+          "open": {
+            "teacher": {
+              "eligible": 91,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "policy": {
+              "eligible": 91,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "first_K_error": {
+              "arm_mae_rad": 0.001327888955144184,
+              "arm_max_rad": 0.01280884896965051,
+              "gripper_mae": 0.007563087854728362,
+              "gripper_max": 0.028762836766872857
+            }
+          },
+          "release": {
+            "teacher": {
+              "eligible": 90,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "policy": {
+              "eligible": 90,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "first_K_error": {
+              "arm_mae_rad": 0.0032783059239373715,
+              "arm_max_rad": 0.043759819382045984,
+              "gripper_mae": 0.0036569904286918443,
+              "gripper_max": 0.015153130521227798
+            }
+          },
+          "retreat": {
+            "teacher": {
+              "eligible": 190,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "policy": {
+              "eligible": 190,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "first_K_error": {
+              "arm_mae_rad": 0.001805398557863725,
+              "arm_max_rad": 0.01136570987458263,
+              "gripper_mae": 0.0013182636938597026,
+              "gripper_max": 0.005223751068115234
+            }
+          },
+          "terminal_hold": {
+            "teacher": {
+              "eligible": 100,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "policy": {
+              "eligible": 100,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "first_K_error": {
+              "arm_mae_rad": 0.0017303076169339201,
+              "arm_max_rad": 0.004790612369050429,
+              "gripper_mae": 0.0005837962031364441,
+              "gripper_max": 0.0006021261215209961
+            }
+          }
+        }
+      },
+      "observed_p95_sim_latency": {
+        "added_sim_latency_s": 0.03300000000001546,
+        "excluded": 14,
+        "overall": {
+          "teacher": {
+            "eligible": 1914,
+            "rejected": 6,
+            "rejection_rate": 0.003134796238244514,
+            "first_reasons": {
+              "acceleration_limit": 6
+            },
+            "all_violation_kinds": {
+              "acceleration": 6
+            }
+          },
+          "policy": {
+            "eligible": 1914,
+            "rejected": 9,
+            "rejection_rate": 0.004702194357366771,
+            "first_reasons": {
+              "acceleration_limit": 9
+            },
+            "all_violation_kinds": {
+              "acceleration": 9
+            }
+          },
+          "first_K_error": {
+            "arm_mae_rad": 0.0025723963429182045,
+            "arm_max_rad": 0.08640285047193663,
+            "gripper_mae": 0.0026732374769971104,
+            "gripper_max": 0.055730419576961676
+          }
+        },
+        "phases": {
+          "approach": {
+            "teacher": {
+              "eligible": 339,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "policy": {
+              "eligible": 339,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "first_K_error": {
+              "arm_mae_rad": 0.0032534966634662544,
+              "arm_max_rad": 0.08640285047193663,
+              "gripper_mae": 0.001089824248204189,
+              "gripper_max": 0.002374708652496338
+            }
+          },
+          "before_teacher": {
+            "teacher": {
+              "eligible": 17,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "policy": {
+              "eligible": 17,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "first_K_error": {
+              "arm_mae_rad": 0.0010448386825626886,
+              "arm_max_rad": 0.0043071657979842914,
+              "gripper_mae": 0.0011572189190808464,
+              "gripper_max": 0.0013658404350280762
+            }
+          },
+          "clear1": {
+            "teacher": {
+              "eligible": 52,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "policy": {
+              "eligible": 52,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "first_K_error": {
+              "arm_mae_rad": 0.005329946612520361,
+              "arm_max_rad": 0.03239331757823849,
+              "gripper_mae": 0.002239153292761068,
+              "gripper_max": 0.006208730721149247
+            }
+          },
+          "clear2": {
+            "teacher": {
+              "eligible": 103,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "policy": {
+              "eligible": 103,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "first_K_error": {
+              "arm_mae_rad": 0.0022228646067022004,
+              "arm_max_rad": 0.015114949716970583,
+              "gripper_mae": 0.004885210397467462,
+              "gripper_max": 0.03132165070599868
+            }
+          },
+          "close": {
+            "teacher": {
+              "eligible": 125,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "policy": {
+              "eligible": 125,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "first_K_error": {
+              "arm_mae_rad": 0.0019689104547214813,
+              "arm_max_rad": 0.015579327824835731,
+              "gripper_mae": 0.007824385544287597,
+              "gripper_max": 0.055730419576961676
+            }
+          },
+          "descend": {
+            "teacher": {
+              "eligible": 180,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "policy": {
+              "eligible": 180,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "first_K_error": {
+              "arm_mae_rad": 0.002252550886633692,
+              "arm_max_rad": 0.014322512423944778,
+              "gripper_mae": 0.003589854156019224,
+              "gripper_max": 0.031138962678179505
+            }
+          },
+          "lift": {
+            "teacher": {
+              "eligible": 181,
+              "rejected": 6,
+              "rejection_rate": 0.03314917127071823,
+              "first_reasons": {
+                "acceleration_limit": 6
+              },
+              "all_violation_kinds": {
+                "acceleration": 6
+              }
+            },
+            "policy": {
+              "eligible": 181,
+              "rejected": 9,
+              "rejection_rate": 0.049723756906077346,
+              "first_reasons": {
+                "acceleration_limit": 9
+              },
+              "all_violation_kinds": {
+                "acceleration": 9
+              }
+            },
+            "first_K_error": {
+              "arm_mae_rad": 0.0034992153225587904,
+              "arm_max_rad": 0.03147565782839801,
+              "gripper_mae": 0.0015184359378829346,
+              "gripper_max": 0.005068396171909739
+            }
+          },
+          "lower": {
+            "teacher": {
+              "eligible": 214,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "policy": {
+              "eligible": 214,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "first_K_error": {
+              "arm_mae_rad": 0.002113741850771988,
+              "arm_max_rad": 0.02209209587467613,
+              "gripper_mae": 0.002164446186476331,
+              "gripper_max": 0.013713621932001041
+            }
+          },
+          "move": {
+            "teacher": {
+              "eligible": 233,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "policy": {
+              "eligible": 233,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "first_K_error": {
+              "arm_mae_rad": 0.0026516718395303285,
+              "arm_max_rad": 0.016026861715266127,
+              "gripper_mae": 0.0018878362972826678,
+              "gripper_max": 0.006873752036708425
+            }
+          },
+          "open": {
+            "teacher": {
+              "eligible": 91,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "policy": {
+              "eligible": 91,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "first_K_error": {
+              "arm_mae_rad": 0.0012976515145028157,
+              "arm_max_rad": 0.01280884896965051,
+              "gripper_mae": 0.00747380595377287,
+              "gripper_max": 0.03154439929787356
+            }
+          },
+          "release": {
+            "teacher": {
+              "eligible": 90,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "policy": {
+              "eligible": 90,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "first_K_error": {
+              "arm_mae_rad": 0.0034093884937416723,
+              "arm_max_rad": 0.04423734251994882,
+              "gripper_mae": 0.003593661194474672,
+              "gripper_max": 0.013754902697163951
+            }
+          },
+          "retreat": {
+            "teacher": {
+              "eligible": 190,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "policy": {
+              "eligible": 190,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "first_K_error": {
+              "arm_mae_rad": 0.0017973973050598954,
+              "arm_max_rad": 0.011280931179923903,
+              "gripper_mae": 0.00128773874358127,
+              "gripper_max": 0.004914700984954834
+            }
+          },
+          "terminal_hold": {
+            "teacher": {
+              "eligible": 99,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "policy": {
+              "eligible": 99,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "first_K_error": {
+              "arm_mae_rad": 0.001769785058327092,
+              "arm_max_rad": 0.004790612369050429,
+              "gripper_mae": 0.0005808924183701024,
+              "gripper_max": 0.0006021261215209961
+            }
+          }
+        }
+      }
+    },
+    "patch": {
+      "zero_extra_latency": {
+        "added_sim_latency_s": 0.0,
+        "excluded": 12,
+        "overall": {
+          "teacher": {
+            "eligible": 1916,
+            "rejected": 0,
+            "rejection_rate": 0.0,
+            "first_reasons": {},
+            "all_violation_kinds": {}
+          },
+          "policy": {
+            "eligible": 1916,
+            "rejected": 0,
+            "rejection_rate": 0.0,
+            "first_reasons": {},
+            "all_violation_kinds": {}
+          },
+          "first_K_error": {
+            "arm_mae_rad": 0.0035936948177958824,
+            "arm_max_rad": 0.0839633202270414,
+            "gripper_mae": 0.003795854068995342,
+            "gripper_max": 0.05249626057551837
+          }
+        },
+        "phases": {
+          "approach": {
+            "teacher": {
+              "eligible": 339,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "policy": {
+              "eligible": 339,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "first_K_error": {
+              "arm_mae_rad": 0.0046527756081189454,
+              "arm_max_rad": 0.06494460308860239,
+              "gripper_mae": 0.0008867300365526768,
+              "gripper_max": 0.0014066100120544434
+            }
+          },
+          "before_teacher": {
+            "teacher": {
+              "eligible": 17,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "policy": {
+              "eligible": 17,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "first_K_error": {
+              "arm_mae_rad": 0.003642500501208057,
+              "arm_max_rad": 0.008426085170542885,
+              "gripper_mae": 0.001272648572921753,
+              "gripper_max": 0.0014061331748962402
+            }
+          },
+          "clear1": {
+            "teacher": {
+              "eligible": 52,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "policy": {
+              "eligible": 52,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "first_K_error": {
+              "arm_mae_rad": 0.011806700575961013,
+              "arm_max_rad": 0.0839633202270414,
+              "gripper_mae": 0.0033500557851723323,
+              "gripper_max": 0.006787764048900802
+            }
+          },
+          "clear2": {
+            "teacher": {
+              "eligible": 103,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "policy": {
+              "eligible": 103,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "first_K_error": {
+              "arm_mae_rad": 0.0030088656378753492,
+              "arm_max_rad": 0.021744531287608115,
+              "gripper_mae": 0.0054884620415597265,
+              "gripper_max": 0.024471759705540386
+            }
+          },
+          "close": {
+            "teacher": {
+              "eligible": 125,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "policy": {
+              "eligible": 125,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "first_K_error": {
+              "arm_mae_rad": 0.003681293760708793,
+              "arm_max_rad": 0.03332590363003618,
+              "gripper_mae": 0.011230470727952961,
+              "gripper_max": 0.033784625110079625
+            }
+          },
+          "descend": {
+            "teacher": {
+              "eligible": 180,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "policy": {
+              "eligible": 180,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "first_K_error": {
+              "arm_mae_rad": 0.0028266009486324828,
+              "arm_max_rad": 0.016860286180888084,
+              "gripper_mae": 0.005783927288271605,
+              "gripper_max": 0.05249626057551837
+            }
+          },
+          "lift": {
+            "teacher": {
+              "eligible": 181,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "policy": {
+              "eligible": 181,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "first_K_error": {
+              "arm_mae_rad": 0.004258749722340625,
+              "arm_max_rad": 0.03870516479784991,
+              "gripper_mae": 0.0018304417923066542,
+              "gripper_max": 0.005218838295322825
+            }
+          },
+          "lower": {
+            "teacher": {
+              "eligible": 214,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "policy": {
+              "eligible": 214,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "first_K_error": {
+              "arm_mae_rad": 0.0032894244610030036,
+              "arm_max_rad": 0.02536646213425102,
+              "gripper_mae": 0.003966170438940434,
+              "gripper_max": 0.011285477948654588
+            }
+          },
+          "move": {
+            "teacher": {
+              "eligible": 233,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "policy": {
+              "eligible": 233,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "first_K_error": {
+              "arm_mae_rad": 0.0030393558440271976,
+              "arm_max_rad": 0.0213830075326404,
+              "gripper_mae": 0.0026312707292824463,
+              "gripper_max": 0.005397195974010061
+            }
+          },
+          "open": {
+            "teacher": {
+              "eligible": 91,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "policy": {
+              "eligible": 91,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "first_K_error": {
+              "arm_mae_rad": 0.003169124846293017,
+              "arm_max_rad": 0.017374537514893817,
+              "gripper_mae": 0.012012713748097101,
+              "gripper_max": 0.04091994883756889
+            }
+          },
+          "release": {
+            "teacher": {
+              "eligible": 90,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "policy": {
+              "eligible": 90,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "first_K_error": {
+              "arm_mae_rad": 0.00353180371514816,
+              "arm_max_rad": 0.021959766122861213,
+              "gripper_mae": 0.007064358815031652,
+              "gripper_max": 0.01462689032203135
+            }
+          },
+          "retreat": {
+            "teacher": {
+              "eligible": 190,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "policy": {
+              "eligible": 190,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "first_K_error": {
+              "arm_mae_rad": 0.0019533300735529394,
+              "arm_max_rad": 0.01820583866011516,
+              "gripper_mae": 0.0009440428332278603,
+              "gripper_max": 0.0031302571296691895
+            }
+          },
+          "terminal_hold": {
+            "teacher": {
+              "eligible": 101,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "policy": {
+              "eligible": 101,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "first_K_error": {
+              "arm_mae_rad": 0.0019125593497305098,
+              "arm_max_rad": 0.00524050955671896,
+              "gripper_mae": 0.0006407499313354492,
+              "gripper_max": 0.0006775856018066406
+            }
+          }
+        }
+      },
+      "common_32ms_sim_latency": {
+        "added_sim_latency_s": 0.032,
+        "excluded": 14,
+        "overall": {
+          "teacher": {
+            "eligible": 1914,
+            "rejected": 6,
+            "rejection_rate": 0.003134796238244514,
+            "first_reasons": {
+              "acceleration_limit": 6
+            },
+            "all_violation_kinds": {
+              "acceleration": 6
+            }
+          },
+          "policy": {
+            "eligible": 1914,
+            "rejected": 4,
+            "rejection_rate": 0.0020898641588296763,
+            "first_reasons": {
+              "acceleration_limit": 4
+            },
+            "all_violation_kinds": {
+              "acceleration": 4
+            }
+          },
+          "first_K_error": {
+            "arm_mae_rad": 0.0036432697055340728,
+            "arm_max_rad": 0.09025700601240294,
+            "gripper_mae": 0.003848362980280758,
+            "gripper_max": 0.05249626057551837
+          }
+        },
+        "phases": {
+          "approach": {
+            "teacher": {
+              "eligible": 339,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "policy": {
+              "eligible": 339,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "first_K_error": {
+              "arm_mae_rad": 0.00474295766500646,
+              "arm_max_rad": 0.09025700601240294,
+              "gripper_mae": 0.0008554319716484498,
+              "gripper_max": 0.0014066100120544434
+            }
+          },
+          "before_teacher": {
+            "teacher": {
+              "eligible": 17,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "policy": {
+              "eligible": 17,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "first_K_error": {
+              "arm_mae_rad": 0.003584057795477168,
+              "arm_max_rad": 0.008426085170542885,
+              "gripper_mae": 0.001249839277828441,
+              "gripper_max": 0.0014061331748962402
+            }
+          },
+          "clear1": {
+            "teacher": {
+              "eligible": 52,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "policy": {
+              "eligible": 52,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "first_K_error": {
+              "arm_mae_rad": 0.01191563204272365,
+              "arm_max_rad": 0.0839633202270414,
+              "gripper_mae": 0.003341500722242291,
+              "gripper_max": 0.006787764048900802
+            }
+          },
+          "clear2": {
+            "teacher": {
+              "eligible": 103,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "policy": {
+              "eligible": 103,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "first_K_error": {
+              "arm_mae_rad": 0.002953231761564201,
+              "arm_max_rad": 0.021744531287608115,
+              "gripper_mae": 0.005402639157345415,
+              "gripper_max": 0.024471759705540386
+            }
+          },
+          "close": {
+            "teacher": {
+              "eligible": 125,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "policy": {
+              "eligible": 125,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "first_K_error": {
+              "arm_mae_rad": 0.003822822037826348,
+              "arm_max_rad": 0.04815038946009875,
+              "gripper_mae": 0.01126812931103291,
+              "gripper_max": 0.033784625110079625
+            }
+          },
+          "descend": {
+            "teacher": {
+              "eligible": 180,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "policy": {
+              "eligible": 180,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "first_K_error": {
+              "arm_mae_rad": 0.0028037571115613383,
+              "arm_max_rad": 0.016860286180888084,
+              "gripper_mae": 0.005914941445034675,
+              "gripper_max": 0.05249626057551837
+            }
+          },
+          "lift": {
+            "teacher": {
+              "eligible": 181,
+              "rejected": 6,
+              "rejection_rate": 0.03314917127071823,
+              "first_reasons": {
+                "acceleration_limit": 6
+              },
+              "all_violation_kinds": {
+                "acceleration": 6
+              }
+            },
+            "policy": {
+              "eligible": 181,
+              "rejected": 4,
+              "rejection_rate": 0.022099447513812154,
+              "first_reasons": {
+                "acceleration_limit": 4
+              },
+              "all_violation_kinds": {
+                "acceleration": 4
+              }
+            },
+            "first_K_error": {
+              "arm_mae_rad": 0.004322990244425131,
+              "arm_max_rad": 0.03870516479784991,
+              "gripper_mae": 0.0018329782768725434,
+              "gripper_max": 0.005120431026798655
+            }
+          },
+          "lower": {
+            "teacher": {
+              "eligible": 214,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "policy": {
+              "eligible": 214,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "first_K_error": {
+              "arm_mae_rad": 0.0033036424428292007,
+              "arm_max_rad": 0.02536646213425102,
+              "gripper_mae": 0.004024558710273977,
+              "gripper_max": 0.013370895355496903
+            }
+          },
+          "move": {
+            "teacher": {
+              "eligible": 233,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "policy": {
+              "eligible": 233,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "first_K_error": {
+              "arm_mae_rad": 0.003083024982809743,
+              "arm_max_rad": 0.027504909438873335,
+              "gripper_mae": 0.0026747429408635294,
+              "gripper_max": 0.006060148635524343
+            }
+          },
+          "open": {
+            "teacher": {
+              "eligible": 91,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "policy": {
+              "eligible": 91,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "first_K_error": {
+              "arm_mae_rad": 0.0031399393529160263,
+              "arm_max_rad": 0.017279018485524267,
+              "gripper_mae": 0.012712503044422821,
+              "gripper_max": 0.04358255236188924
+            }
+          },
+          "release": {
+            "teacher": {
+              "eligible": 90,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "policy": {
+              "eligible": 90,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "first_K_error": {
+              "arm_mae_rad": 0.003853465637413423,
+              "arm_max_rad": 0.030773446332522214,
+              "gripper_mae": 0.007141599915508682,
+              "gripper_max": 0.01462689032203135
+            }
+          },
+          "retreat": {
+            "teacher": {
+              "eligible": 190,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "policy": {
+              "eligible": 190,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "first_K_error": {
+              "arm_mae_rad": 0.001957427479159258,
+              "arm_max_rad": 0.01820583866011516,
+              "gripper_mae": 0.0009106706631811041,
+              "gripper_max": 0.0027360916137695312
+            }
+          },
+          "terminal_hold": {
+            "teacher": {
+              "eligible": 99,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "policy": {
+              "eligible": 99,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "first_K_error": {
+              "arm_mae_rad": 0.0018773602569287216,
+              "arm_max_rad": 0.006022142516561642,
+              "gripper_mae": 0.0006287233396009965,
+              "gripper_max": 0.0006775856018066406
+            }
+          }
+        }
+      },
+      "observed_median_sim_latency": {
+        "added_sim_latency_s": 0.03200000000003911,
+        "excluded": 14,
+        "overall": {
+          "teacher": {
+            "eligible": 1914,
+            "rejected": 6,
+            "rejection_rate": 0.003134796238244514,
+            "first_reasons": {
+              "acceleration_limit": 6
+            },
+            "all_violation_kinds": {
+              "acceleration": 6
+            }
+          },
+          "policy": {
+            "eligible": 1914,
+            "rejected": 4,
+            "rejection_rate": 0.0020898641588296763,
+            "first_reasons": {
+              "acceleration_limit": 4
+            },
+            "all_violation_kinds": {
+              "acceleration": 4
+            }
+          },
+          "first_K_error": {
+            "arm_mae_rad": 0.0036432697055340728,
+            "arm_max_rad": 0.09025700601240294,
+            "gripper_mae": 0.003848362980280758,
+            "gripper_max": 0.05249626057551837
+          }
+        },
+        "phases": {
+          "approach": {
+            "teacher": {
+              "eligible": 339,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "policy": {
+              "eligible": 339,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "first_K_error": {
+              "arm_mae_rad": 0.00474295766500646,
+              "arm_max_rad": 0.09025700601240294,
+              "gripper_mae": 0.0008554319716484498,
+              "gripper_max": 0.0014066100120544434
+            }
+          },
+          "before_teacher": {
+            "teacher": {
+              "eligible": 17,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "policy": {
+              "eligible": 17,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "first_K_error": {
+              "arm_mae_rad": 0.003584057795477168,
+              "arm_max_rad": 0.008426085170542885,
+              "gripper_mae": 0.001249839277828441,
+              "gripper_max": 0.0014061331748962402
+            }
+          },
+          "clear1": {
+            "teacher": {
+              "eligible": 52,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "policy": {
+              "eligible": 52,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "first_K_error": {
+              "arm_mae_rad": 0.01191563204272365,
+              "arm_max_rad": 0.0839633202270414,
+              "gripper_mae": 0.003341500722242291,
+              "gripper_max": 0.006787764048900802
+            }
+          },
+          "clear2": {
+            "teacher": {
+              "eligible": 103,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "policy": {
+              "eligible": 103,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "first_K_error": {
+              "arm_mae_rad": 0.002953231761564201,
+              "arm_max_rad": 0.021744531287608115,
+              "gripper_mae": 0.005402639157345415,
+              "gripper_max": 0.024471759705540386
+            }
+          },
+          "close": {
+            "teacher": {
+              "eligible": 125,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "policy": {
+              "eligible": 125,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "first_K_error": {
+              "arm_mae_rad": 0.003822822037826348,
+              "arm_max_rad": 0.04815038946009875,
+              "gripper_mae": 0.01126812931103291,
+              "gripper_max": 0.033784625110079625
+            }
+          },
+          "descend": {
+            "teacher": {
+              "eligible": 180,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "policy": {
+              "eligible": 180,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "first_K_error": {
+              "arm_mae_rad": 0.0028037571115613383,
+              "arm_max_rad": 0.016860286180888084,
+              "gripper_mae": 0.005914941445034675,
+              "gripper_max": 0.05249626057551837
+            }
+          },
+          "lift": {
+            "teacher": {
+              "eligible": 181,
+              "rejected": 6,
+              "rejection_rate": 0.03314917127071823,
+              "first_reasons": {
+                "acceleration_limit": 6
+              },
+              "all_violation_kinds": {
+                "acceleration": 6
+              }
+            },
+            "policy": {
+              "eligible": 181,
+              "rejected": 4,
+              "rejection_rate": 0.022099447513812154,
+              "first_reasons": {
+                "acceleration_limit": 4
+              },
+              "all_violation_kinds": {
+                "acceleration": 4
+              }
+            },
+            "first_K_error": {
+              "arm_mae_rad": 0.004322990244425131,
+              "arm_max_rad": 0.03870516479784991,
+              "gripper_mae": 0.0018329782768725434,
+              "gripper_max": 0.005120431026798655
+            }
+          },
+          "lower": {
+            "teacher": {
+              "eligible": 214,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "policy": {
+              "eligible": 214,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "first_K_error": {
+              "arm_mae_rad": 0.0033036424428292007,
+              "arm_max_rad": 0.02536646213425102,
+              "gripper_mae": 0.004024558710273977,
+              "gripper_max": 0.013370895355496903
+            }
+          },
+          "move": {
+            "teacher": {
+              "eligible": 233,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "policy": {
+              "eligible": 233,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "first_K_error": {
+              "arm_mae_rad": 0.003083024982809743,
+              "arm_max_rad": 0.027504909438873335,
+              "gripper_mae": 0.0026747429408635294,
+              "gripper_max": 0.006060148635524343
+            }
+          },
+          "open": {
+            "teacher": {
+              "eligible": 91,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "policy": {
+              "eligible": 91,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "first_K_error": {
+              "arm_mae_rad": 0.0031399393529160263,
+              "arm_max_rad": 0.017279018485524267,
+              "gripper_mae": 0.012712503044422821,
+              "gripper_max": 0.04358255236188924
+            }
+          },
+          "release": {
+            "teacher": {
+              "eligible": 90,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "policy": {
+              "eligible": 90,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "first_K_error": {
+              "arm_mae_rad": 0.003853465637413423,
+              "arm_max_rad": 0.030773446332522214,
+              "gripper_mae": 0.007141599915508682,
+              "gripper_max": 0.01462689032203135
+            }
+          },
+          "retreat": {
+            "teacher": {
+              "eligible": 190,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "policy": {
+              "eligible": 190,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "first_K_error": {
+              "arm_mae_rad": 0.001957427479159258,
+              "arm_max_rad": 0.01820583866011516,
+              "gripper_mae": 0.0009106706631811041,
+              "gripper_max": 0.0027360916137695312
+            }
+          },
+          "terminal_hold": {
+            "teacher": {
+              "eligible": 99,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "policy": {
+              "eligible": 99,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "first_K_error": {
+              "arm_mae_rad": 0.0018773602569287216,
+              "arm_max_rad": 0.006022142516561642,
+              "gripper_mae": 0.0006287233396009965,
+              "gripper_max": 0.0006775856018066406
+            }
+          }
+        }
+      },
+      "observed_p95_sim_latency": {
+        "added_sim_latency_s": 0.03579999999994925,
+        "excluded": 14,
+        "overall": {
+          "teacher": {
+            "eligible": 1914,
+            "rejected": 7,
+            "rejection_rate": 0.0036572622779519333,
+            "first_reasons": {
+              "acceleration_limit": 7
+            },
+            "all_violation_kinds": {
+              "acceleration": 8
+            }
+          },
+          "policy": {
+            "eligible": 1914,
+            "rejected": 5,
+            "rejection_rate": 0.002612330198537095,
+            "first_reasons": {
+              "acceleration_limit": 5
+            },
+            "all_violation_kinds": {
+              "acceleration": 5
+            }
+          },
+          "first_K_error": {
+            "arm_mae_rad": 0.0036453422057821563,
+            "arm_max_rad": 0.09025700601240294,
+            "gripper_mae": 0.003847760137221864,
+            "gripper_max": 0.05249626057551837
+          }
+        },
+        "phases": {
+          "approach": {
+            "teacher": {
+              "eligible": 339,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "policy": {
+              "eligible": 339,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "first_K_error": {
+              "arm_mae_rad": 0.004739154257682346,
+              "arm_max_rad": 0.09025700601240294,
+              "gripper_mae": 0.0008550640580225131,
+              "gripper_max": 0.0014066100120544434
+            }
+          },
+          "before_teacher": {
+            "teacher": {
+              "eligible": 17,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "policy": {
+              "eligible": 17,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "first_K_error": {
+              "arm_mae_rad": 0.003584057795477168,
+              "arm_max_rad": 0.008426085170542885,
+              "gripper_mae": 0.001249839277828441,
+              "gripper_max": 0.0014061331748962402
+            }
+          },
+          "clear1": {
+            "teacher": {
+              "eligible": 52,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "policy": {
+              "eligible": 52,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "first_K_error": {
+              "arm_mae_rad": 0.012015979965975405,
+              "arm_max_rad": 0.0839633202270414,
+              "gripper_mae": 0.003325616657531234,
+              "gripper_max": 0.006787764048900802
+            }
+          },
+          "clear2": {
+            "teacher": {
+              "eligible": 103,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "policy": {
+              "eligible": 103,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "first_K_error": {
+              "arm_mae_rad": 0.002953231761564201,
+              "arm_max_rad": 0.021744531287608115,
+              "gripper_mae": 0.005402639157345415,
+              "gripper_max": 0.024471759705540386
+            }
+          },
+          "close": {
+            "teacher": {
+              "eligible": 125,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "policy": {
+              "eligible": 125,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "first_K_error": {
+              "arm_mae_rad": 0.003822822037826348,
+              "arm_max_rad": 0.04815038946009875,
+              "gripper_mae": 0.01126812931103291,
+              "gripper_max": 0.033784625110079625
+            }
+          },
+          "descend": {
+            "teacher": {
+              "eligible": 180,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "policy": {
+              "eligible": 180,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "first_K_error": {
+              "arm_mae_rad": 0.0028037571115613383,
+              "arm_max_rad": 0.016860286180888084,
+              "gripper_mae": 0.005914941445034675,
+              "gripper_max": 0.05249626057551837
+            }
+          },
+          "lift": {
+            "teacher": {
+              "eligible": 181,
+              "rejected": 7,
+              "rejection_rate": 0.03867403314917127,
+              "first_reasons": {
+                "acceleration_limit": 7
+              },
+              "all_violation_kinds": {
+                "acceleration": 8
+              }
+            },
+            "policy": {
+              "eligible": 181,
+              "rejected": 5,
+              "rejection_rate": 0.027624309392265192,
+              "first_reasons": {
+                "acceleration_limit": 5
+              },
+              "all_violation_kinds": {
+                "acceleration": 5
+              }
+            },
+            "first_K_error": {
+              "arm_mae_rad": 0.004322990244425131,
+              "arm_max_rad": 0.03870516479784991,
+              "gripper_mae": 0.0018329782768725434,
+              "gripper_max": 0.005120431026798655
+            }
+          },
+          "lower": {
+            "teacher": {
+              "eligible": 214,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "policy": {
+              "eligible": 214,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "first_K_error": {
+              "arm_mae_rad": 0.0033038201463274023,
+              "arm_max_rad": 0.02536646213425102,
+              "gripper_mae": 0.0040236094227480155,
+              "gripper_max": 0.013370895355496903
+            }
+          },
+          "move": {
+            "teacher": {
+              "eligible": 233,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "policy": {
+              "eligible": 233,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "first_K_error": {
+              "arm_mae_rad": 0.003083024982809743,
+              "arm_max_rad": 0.027504909438873335,
+              "gripper_mae": 0.0026747429408635294,
+              "gripper_max": 0.006060148635524343
+            }
+          },
+          "open": {
+            "teacher": {
+              "eligible": 91,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "policy": {
+              "eligible": 91,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "first_K_error": {
+              "arm_mae_rad": 0.0031399393529160263,
+              "arm_max_rad": 0.017279018485524267,
+              "gripper_mae": 0.012712503044422821,
+              "gripper_max": 0.04358255236188924
+            }
+          },
+          "release": {
+            "teacher": {
+              "eligible": 90,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "policy": {
+              "eligible": 90,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "first_K_error": {
+              "arm_mae_rad": 0.003853465637413423,
+              "arm_max_rad": 0.030773446332522214,
+              "gripper_mae": 0.007141599915508682,
+              "gripper_max": 0.01462689032203135
+            }
+          },
+          "retreat": {
+            "teacher": {
+              "eligible": 190,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "policy": {
+              "eligible": 190,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "first_K_error": {
+              "arm_mae_rad": 0.001957427479159258,
+              "arm_max_rad": 0.01820583866011516,
+              "gripper_mae": 0.0009106706631811041,
+              "gripper_max": 0.0027360916137695312
+            }
+          },
+          "terminal_hold": {
+            "teacher": {
+              "eligible": 99,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "policy": {
+              "eligible": 99,
+              "rejected": 0,
+              "rejection_rate": 0.0,
+              "first_reasons": {},
+              "all_violation_kinds": {}
+            },
+            "first_K_error": {
+              "arm_mae_rad": 0.0018773602569287216,
+              "arm_max_rad": 0.006022142516561642,
+              "gripper_mae": 0.0006287233396009965,
+              "gripper_max": 0.0006775856018066406
+            }
+          }
+        }
+      }
+    }
+  },
+  "d2": {
+    "global_S0": {
+      "commands": 25,
+      "sent": 24,
+      "validator_discrepancies": [],
+      "violations": 9,
+      "violation_locations": {
+        "measured_state": 1,
+        "chunk_boundary": 4,
+        "inside_chunk": 4
+      },
+      "violation_kinds": {
+        "measured_range": 1,
+        "velocity": 2,
+        "acceleration": 6
+      },
+      "abort": {
+        "reason": "measured_state_range",
+        "sim": 558.176,
+        "last_rgb": {
+          "stamp": 558.136,
+          "receipt": 558.138,
+          "bag_id": 27145
+        },
+        "age_s": 0.04000000000007731,
+        "receipt_lag_s": 0.002000000000066393
+      },
+      "misattached_rejection": []
+    },
+    "global_S1": {
+      "commands": 9,
+      "sent": 8,
+      "validator_discrepancies": [],
+      "violations": 1,
+      "violation_locations": {
+        "chunk_boundary": 1
+      },
+      "violation_kinds": {
+        "acceleration": 1
+      },
+      "abort": {
+        "reason": "acceleration_limit",
+        "sim": 572.833,
+        "last_rgb": {
+          "stamp": 572.803,
+          "receipt": 572.815,
+          "bag_id": 16983
+        },
+        "age_s": 0.029999999999972715,
+        "receipt_lag_s": 0.012000000000057298
+      },
+      "misattached_rejection": []
+    },
+    "global_S2": {
+      "commands": 113,
+      "sent": 113,
+      "validator_discrepancies": [],
+      "violations": 0,
+      "violation_locations": {},
+      "violation_kinds": {},
+      "abort": {
+        "reason": "stale_image",
+        "sim": 621.018,
+        "last_rgb": {
+          "stamp": 620.802,
+          "receipt": 620.8050000000001,
+          "bag_id": 86334
+        },
+        "age_s": 0.21600000000000819,
+        "receipt_lag_s": 0.0030000000000427463,
+        "nearby_frames": [
+          {
+            "index": "612",
+            "stamp": "620.536",
+            "received_sim": "620.54",
+            "wall_monotonic_s": "588611.243518047",
+            "filename": "rgb/000612.png",
+            "encoding": "rgb8"
+          },
+          {
+            "index": "613",
+            "stamp": "620.602",
+            "received_sim": "620.605",
+            "wall_monotonic_s": "588611.309740836",
+            "filename": "rgb/000613.png",
+            "encoding": "rgb8"
+          },
+          {
+            "index": "614",
+            "stamp": "620.669",
+            "received_sim": "620.672",
+            "wall_monotonic_s": "588611.37656397",
+            "filename": "rgb/000614.png",
+            "encoding": "rgb8"
+          },
+          {
+            "index": "615",
+            "stamp": "620.736",
+            "received_sim": "620.74",
+            "wall_monotonic_s": "588611.444326299",
+            "filename": "rgb/000615.png",
+            "encoding": "rgb8"
+          },
+          {
+            "index": "616",
+            "stamp": "620.802",
+            "received_sim": "620.805",
+            "wall_monotonic_s": "588611.510638906",
+            "filename": "rgb/000616.png",
+            "encoding": "rgb8"
+          },
+          {
+            "index": "617",
+            "stamp": "620.869",
+            "received_sim": "621.018",
+            "wall_monotonic_s": "588611.742444324",
+            "filename": "rgb/000617.png",
+            "encoding": "rgb8"
+          },
+          {
+            "index": "618",
+            "stamp": "620.937",
+            "received_sim": "621.035",
+            "wall_monotonic_s": "588611.745080933",
+            "filename": "rgb/000618.png",
+            "encoding": "rgb8"
+          },
+          {
+            "index": "619",
+            "stamp": "621.002",
+            "received_sim": "621.038",
+            "wall_monotonic_s": "588611.74745075",
+            "filename": "rgb/000619.png",
+            "encoding": "rgb8"
+          },
+          {
+            "index": "620",
+            "stamp": "621.069",
+            "received_sim": "621.07",
+            "wall_monotonic_s": "588611.779899988",
+            "filename": "rgb/000620.png",
+            "encoding": "rgb8"
+          },
+          {
+            "index": "621",
+            "stamp": "621.137",
+            "received_sim": "621.14",
+            "wall_monotonic_s": "588611.845618201",
+            "filename": "rgb/000621.png",
+            "encoding": "rgb8"
+          },
+          {
+            "index": "622",
+            "stamp": "621.202",
+            "received_sim": "621.204",
+            "wall_monotonic_s": "588611.910609293",
+            "filename": "rgb/000622.png",
+            "encoding": "rgb8"
+          },
+          {
+            "index": "623",
+            "stamp": "621.27",
+            "received_sim": "621.273",
+            "wall_monotonic_s": "588611.97958044",
+            "filename": "rgb/000623.png",
+            "encoding": "rgb8"
+          },
+          {
+            "index": "624",
+            "stamp": "621.338",
+            "received_sim": "621.34",
+            "wall_monotonic_s": "588612.046799333",
+            "filename": "rgb/000624.png",
+            "encoding": "rgb8"
+          },
+          {
+            "index": "625",
+            "stamp": "621.402",
+            "received_sim": "621.405",
+            "wall_monotonic_s": "588612.111742406",
+            "filename": "rgb/000625.png",
+            "encoding": "rgb8"
+          },
+          {
+            "index": "626",
+            "stamp": "621.469",
+            "received_sim": "621.471",
+            "wall_monotonic_s": "588612.178335716",
+            "filename": "rgb/000626.png",
+            "encoding": "rgb8"
+          }
+        ]
+      },
+      "misattached_rejection": [
+        112
+      ]
+    },
+    "patch_S0": {
+      "commands": 8,
+      "sent": 7,
+      "validator_discrepancies": [],
+      "violations": 1,
+      "violation_locations": {
+        "chunk_boundary": 1
+      },
+      "violation_kinds": {
+        "acceleration": 1
+      },
+      "abort": {
+        "reason": "acceleration_limit",
+        "sim": 641.435,
+        "last_rgb": {
+          "stamp": 641.403,
+          "receipt": 641.416,
+          "bag_id": 15760
+        },
+        "age_s": 0.03199999999992542,
+        "receipt_lag_s": 0.013000000000033651
+      },
+      "misattached_rejection": []
+    },
+    "patch_S1": {
+      "commands": 11,
+      "sent": 10,
+      "validator_discrepancies": [],
+      "violations": 2,
+      "violation_locations": {
+        "chunk_boundary": 2
+      },
+      "violation_kinds": {
+        "acceleration": 2
+      },
+      "abort": {
+        "reason": "acceleration_limit",
+        "sim": 656.768,
+        "last_rgb": {
+          "stamp": 656.736,
+          "receipt": 656.741,
+          "bag_id": 18394
+        },
+        "age_s": 0.03200000000003911,
+        "receipt_lag_s": 0.0049999999999954525
+      },
+      "misattached_rejection": []
+    },
+    "patch_S2": {
+      "commands": 66,
+      "sent": 65,
+      "validator_discrepancies": [],
+      "violations": 3,
+      "violation_locations": {
+        "chunk_boundary": 2,
+        "inside_chunk": 1
+      },
+      "violation_kinds": {
+        "velocity": 1,
+        "acceleration": 2
+      },
+      "abort": {
+        "reason": "velocity_limit",
+        "sim": 689.818,
+        "last_rgb": {
+          "stamp": 689.802,
+          "receipt": 689.8000000000001,
+          "bag_id": 54926
+        },
+        "age_s": 0.01599999999996271,
+        "receipt_lag_s": -0.0019999999999527063
+      },
+      "misattached_rejection": []
+    }
+  },
+  "d3": [
+    {
+      "condition": "idle_camera",
+      "path": "experiments/vla/artifacts/m2_diagnostics_20261117/d3_live/00_idle_camera",
+      "policy_used": false,
+      "ready": 40.632,
+      "end": 110.632,
+      "reason": null,
+      "range_fault": null,
+      "command_transactions": 0,
+      "actual_gripper_min": 0.9999999991694518,
+      "actual_gripper_max": 1.000070565070172,
+      "gripper_out_of_range_samples": 0,
+      "joint_samples": 69976,
+      "camera_probes": 7682,
+      "stale_camera_probes": 23,
+      "max_camera_age_s": 0.1460000000000008,
+      "p95_camera_age_s": 0.07200000000000273,
+      "max_receipt_lag_s": 0.05799999999999983,
+      "command_schedule": "Replay saved targets and within-chunk time offsets, fresh now+0.02 header/current-state anchor each transaction; original inter-chunk wall timing not forced",
+      "fault_watchdog": "Measured range monitored during replay; no limit relaxation",
+      "stale_intervals": [
+        {
+          "first_sim": 44.527,
+          "last_sim": 44.527,
+          "probes": 1,
+          "max_age_s": 0.125
+        },
+        {
+          "first_sim": 44.636,
+          "last_sim": 44.673,
+          "probes": 5,
+          "max_age_s": 0.13800000000000523
+        },
+        {
+          "first_sim": 67.001,
+          "last_sim": 67.001,
+          "probes": 1,
+          "max_age_s": 0.132000000000005
+        },
+        {
+          "first_sim": 76.905,
+          "last_sim": 76.932,
+          "probes": 4,
+          "max_age_s": 0.12999999999999545
+        },
+        {
+          "first_sim": 80.108,
+          "last_sim": 80.108,
+          "probes": 1,
+          "max_age_s": 0.10600000000000875
+        },
+        {
+          "first_sim": 86.569,
+          "last_sim": 86.614,
+          "probes": 6,
+          "max_age_s": 0.1460000000000008
+        },
+        {
+          "first_sim": 92.135,
+          "last_sim": 92.135,
+          "probes": 1,
+          "max_age_s": 0.13300000000000978
+        },
+        {
+          "first_sim": 106.575,
+          "last_sim": 106.602,
+          "probes": 4,
+          "max_age_s": 0.13300000000000978
+        }
+      ],
+      "including_terminal_hold_gripper_min": 0.9999999991694518,
+      "including_terminal_hold_gripper_max": 1.000070565070172,
+      "last_transaction": null
+    },
+    {
+      "condition": "teacher_gripper",
+      "path": "experiments/vla/artifacts/m2_diagnostics_20261117/d3_live/01_teacher_gripper",
+      "policy_used": false,
+      "ready": 123.172,
+      "end": 155.739,
+      "reason": null,
+      "range_fault": null,
+      "command_transactions": 1,
+      "actual_gripper_min": 0.46097681414580016,
+      "actual_gripper_max": 1.000070564141403,
+      "gripper_out_of_range_samples": 0,
+      "joint_samples": 32558,
+      "camera_probes": 3390,
+      "stale_camera_probes": 2,
+      "max_camera_age_s": 0.20199999999999818,
+      "p95_camera_age_s": 0.07200000000000273,
+      "max_receipt_lag_s": 0.0619999999999834,
+      "command_schedule": "Replay saved targets and within-chunk time offsets, fresh now+0.02 header/current-state anchor each transaction; original inter-chunk wall timing not forced",
+      "fault_watchdog": "Measured range monitored during replay; no limit relaxation",
+      "stale_intervals": [
+        {
+          "first_sim": 123.337,
+          "last_sim": 123.337,
+          "probes": 1,
+          "max_age_s": 0.20199999999999818
+        },
+        {
+          "first_sim": 150.794,
+          "last_sim": 150.794,
+          "probes": 1,
+          "max_age_s": 0.19200000000000728
+        }
+      ],
+      "including_terminal_hold_gripper_min": 0.46097681414580016,
+      "including_terminal_hold_gripper_max": 1.000070564141403,
+      "last_transaction": {
+        "ok": true,
+        "reason": null,
+        "accepted": [
+          true,
+          true
+        ],
+        "accept_wall_s": [
+          0.008037002990022302,
+          0.011060906923376024
+        ],
+        "results": [
+          {
+            "status": 4,
+            "error_code": 0,
+            "error_string": "Goal successfully reached!"
+          },
+          {
+            "status": 4,
+            "error_code": 0,
+            "error_string": "Goal successfully reached!"
+          }
+        ],
+        "wall_s": 32.45412483497057,
+        "cancel_verified": false
+      }
+    },
+    {
+      "condition": "recorded_gripper",
+      "path": "experiments/vla/artifacts/m2_diagnostics_20261117/d3_live/02_recorded_gripper",
+      "policy_used": false,
+      "ready": 168.008,
+      "end": 175.167,
+      "reason": null,
+      "range_fault": null,
+      "command_transactions": 24,
+      "actual_gripper_min": 0.994965479762559,
+      "actual_gripper_max": 1.000070560186939,
+      "gripper_out_of_range_samples": 0,
+      "joint_samples": 7158,
+      "camera_probes": 744,
+      "stale_camera_probes": 0,
+      "max_camera_age_s": 0.08500000000000796,
+      "p95_camera_age_s": 0.0730000000000075,
+      "max_receipt_lag_s": 0.02200000000001978,
+      "command_schedule": "Replay saved targets and within-chunk time offsets, fresh now+0.02 header/current-state anchor each transaction; original inter-chunk wall timing not forced",
+      "fault_watchdog": "Measured range monitored during replay; no limit relaxation",
+      "stale_intervals": [],
+      "including_terminal_hold_gripper_min": 0.9949654797465708,
+      "including_terminal_hold_gripper_max": 1.000070560186939,
+      "last_transaction": {
+        "ok": true,
+        "reason": null,
+        "accepted": [
+          true,
+          true
+        ],
+        "accept_wall_s": [
+          0.001658002962358296,
+          0.0017103709978982806
+        ],
+        "results": [
+          {
+            "status": 4,
+            "error_code": 0,
+            "error_string": "Goal successfully reached!"
+          },
+          {
+            "status": 4,
+            "error_code": 0,
+            "error_string": "Goal successfully reached!"
+          }
+        ],
+        "wall_s": 0.2515897329431027,
+        "cancel_verified": false
+      }
+    },
+    {
+      "condition": "recorded_gripper",
+      "path": "experiments/vla/artifacts/m2_diagnostics_20261117/d3_live/03_recorded_gripper",
+      "policy_used": false,
+      "ready": 187.331,
+      "end": 194.467,
+      "reason": null,
+      "range_fault": null,
+      "command_transactions": 24,
+      "actual_gripper_min": 0.9949654802107927,
+      "actual_gripper_max": 1.0000705449493372,
+      "gripper_out_of_range_samples": 0,
+      "joint_samples": 7135,
+      "camera_probes": 727,
+      "stale_camera_probes": 9,
+      "max_camera_age_s": 0.1670000000000016,
+      "p95_camera_age_s": 0.07299999999997908,
+      "max_receipt_lag_s": 0.03700000000000614,
+      "command_schedule": "Replay saved targets and within-chunk time offsets, fresh now+0.02 header/current-state anchor each transaction; original inter-chunk wall timing not forced",
+      "fault_watchdog": "Measured range monitored during replay; no limit relaxation",
+      "stale_intervals": [
+        {
+          "first_sim": 187.842,
+          "last_sim": 187.871,
+          "probes": 4,
+          "max_age_s": 0.13599999999999568
+        },
+        {
+          "first_sim": 192.91,
+          "last_sim": 192.939,
+          "probes": 4,
+          "max_age_s": 0.13599999999999568
+        },
+        {
+          "first_sim": 193.169,
+          "last_sim": 193.169,
+          "probes": 1,
+          "max_age_s": 0.1670000000000016
+        }
+      ],
+      "including_terminal_hold_gripper_min": 0.9949654802107817,
+      "including_terminal_hold_gripper_max": 1.0000705449493372,
+      "last_transaction": {
+        "ok": true,
+        "reason": null,
+        "accepted": [
+          true,
+          true
+        ],
+        "accept_wall_s": [
+          0.002768011996522546,
+          0.002826530020684004
+        ],
+        "results": [
+          {
+            "status": 4,
+            "error_code": 0,
+            "error_string": "Goal successfully reached!"
+          },
+          {
+            "status": 4,
+            "error_code": 0,
+            "error_string": "Goal successfully reached!"
+          }
+        ],
+        "wall_s": 0.252200084971264,
+        "cancel_verified": false
+      }
+    },
+    {
+      "condition": "recorded_arm_and_gripper",
+      "path": "experiments/vla/artifacts/m2_diagnostics_20261117/d3_live/04_recorded_arm_and_gripper",
+      "policy_used": false,
+      "ready": 206.577,
+      "end": 213.572,
+      "reason": "invalidated",
+      "range_fault": {
+        "reason": "measured_state_range",
+        "sim_s": 213.569,
+        "qg": [
+          0.22408942193817882,
+          -0.5691024614428413,
+          -1.972014436305221,
+          0.9582700371812036,
+          0.003120136600717416,
+          0.21119309627131067,
+          1.0009109564155136
+        ]
+      },
+      "command_transactions": 24,
+      "actual_gripper_min": 0.9965386349268514,
+      "actual_gripper_max": 1.001716851689246,
+      "gripper_out_of_range_samples": 2,
+      "joint_samples": 6990,
+      "camera_probes": 727,
+      "stale_camera_probes": 0,
+      "max_camera_age_s": 0.08200000000002206,
+      "p95_camera_age_s": 0.06999999999999318,
+      "max_receipt_lag_s": 0.016000000000019554,
+      "command_schedule": "Replay saved targets and within-chunk time offsets, fresh now+0.02 header/current-state anchor each transaction; original inter-chunk wall timing not forced",
+      "fault_watchdog": "Measured range monitored during replay; no limit relaxation",
+      "stale_intervals": [],
+      "including_terminal_hold_gripper_min": 0.9965386349268514,
+      "including_terminal_hold_gripper_max": 1.001716851689246,
+      "last_transaction": {
+        "ok": false,
+        "reason": "invalidated",
+        "accepted": [
+          true,
+          true
+        ],
+        "accept_wall_s": [
+          0.003071923041716218,
+          0.003166050068102777
+        ],
+        "results": [
+          {
+            "status": 5,
+            "error_code": 0,
+            "error_string": ""
+          },
+          {
+            "status": 5,
+            "error_code": 0,
+            "error_string": ""
+          }
+        ],
+        "wall_s": 0.052698470070026815,
+        "cancel_verified": true
+      }
+    },
+    {
+      "condition": "recorded_arm_and_gripper",
+      "path": "experiments/vla/artifacts/m2_diagnostics_20261117/d3_live/05_recorded_arm_and_gripper",
+      "policy_used": false,
+      "ready": 225.699,
+      "end": 232.817,
+      "reason": "invalidated",
+      "range_fault": {
+        "reason": "measured_state_range",
+        "sim_s": 232.815,
+        "qg": [
+          0.22408942193845593,
+          -0.5691024614430935,
+          -1.9720144363047005,
+          0.9582700371800428,
+          0.0031201366001187836,
+          0.21119309627127603,
+          1.0009109564191152
+        ]
+      },
+      "command_transactions": 24,
+      "actual_gripper_min": 0.9965386343530392,
+      "actual_gripper_max": 1.0017168516806576,
+      "gripper_out_of_range_samples": 2,
+      "joint_samples": 7118,
+      "camera_probes": 723,
+      "stale_camera_probes": 1,
+      "max_camera_age_s": 0.18500000000000227,
+      "p95_camera_age_s": 0.06999999999999318,
+      "max_receipt_lag_s": 0.055999999999983174,
+      "command_schedule": "Replay saved targets and within-chunk time offsets, fresh now+0.02 header/current-state anchor each transaction; original inter-chunk wall timing not forced",
+      "fault_watchdog": "Measured range monitored during replay; no limit relaxation",
+      "stale_intervals": [
+        {
+          "first_sim": 231.721,
+          "last_sim": 231.721,
+          "probes": 1,
+          "max_age_s": 0.18500000000000227
+        }
+      ],
+      "including_terminal_hold_gripper_min": 0.9965386343530392,
+      "including_terminal_hold_gripper_max": 1.0017168516806576,
+      "last_transaction": {
+        "ok": false,
+        "reason": "invalidated",
+        "accepted": [
+          true,
+          true
+        ],
+        "accept_wall_s": [
+          0.0021388099994510412,
+          0.004496852983720601
+        ],
+        "results": [
+          {
+            "status": 5,
+            "error_code": 0,
+            "error_string": ""
+          },
+          {
+            "status": 5,
+            "error_code": 0,
+            "error_string": ""
+          }
+        ],
+        "wall_s": 0.05348637897986919,
+        "cancel_verified": true
+      }
+    }
+  ],
+  "d4": {
+    "global": {
+      "metrics": {
+        "z0": {
+          "arm_mae_rad": 0.004441371187567711,
+          "arm_max_rad": 0.39261144399642944,
+          "arm_p95_rad": 0.011917193233966825,
+          "gripper_mae": 0.002609000075608492,
+          "gripper_max": 0.07919114828109741,
+          "valid_targets": 30137
+        },
+        "posterior_mean": {
+          "arm_mae_rad": 0.0044412328861653805,
+          "arm_max_rad": 0.39261484146118164,
+          "arm_p95_rad": 0.011915087699890137,
+          "gripper_mae": 0.002608970971778035,
+          "gripper_max": 0.07919096946716309,
+          "valid_targets": 30137
+        },
+        "z0_training_mask": {
+          "arm_mae_rad": 0.0044370777904987335,
+          "arm_max_rad": 0.392611563205719,
+          "arm_p95_rad": 0.011917306482791896,
+          "gripper_mae": 0.0026084380224347115,
+          "gripper_max": 0.07919114828109741,
+          "valid_targets": 30137
+        },
+        "posterior_mean_training_mask": {
+          "arm_mae_rad": 0.004436937626451254,
+          "arm_max_rad": 0.3926149606704712,
+          "arm_p95_rad": 0.011915078200399873,
+          "gripper_mae": 0.002608408685773611,
+          "gripper_max": 0.07919102907180786,
+          "valid_targets": 30137
+        },
+        "posterior_sample_00": {
+          "arm_mae_rad": 0.00456828810274601,
+          "arm_max_rad": 0.3928128480911255,
+          "arm_p95_rad": 0.012190331518650042,
+          "gripper_mae": 0.002640124410390854,
+          "gripper_max": 0.08256560564041138,
+          "valid_targets": 30137
+        },
+        "posterior_sample_01": {
+          "arm_mae_rad": 0.004553688690066338,
+          "arm_max_rad": 0.37794655561447144,
+          "arm_p95_rad": 0.0121512666344642,
+          "gripper_mae": 0.002641522791236639,
+          "gripper_max": 0.08239442110061646,
+          "valid_targets": 30137
+        },
+        "posterior_sample_02": {
+          "arm_mae_rad": 0.004561681300401688,
+          "arm_max_rad": 0.3867477774620056,
+          "arm_p95_rad": 0.012192712724208826,
+          "gripper_mae": 0.0026321071200072765,
+          "gripper_max": 0.08297312259674072,
+          "valid_targets": 30137
+        },
+        "posterior_sample_03": {
+          "arm_mae_rad": 0.004562304355204105,
+          "arm_max_rad": 0.3712577819824219,
+          "arm_p95_rad": 0.012123003043234333,
+          "gripper_mae": 0.002634714124724269,
+          "gripper_max": 0.08096981048583984,
+          "valid_targets": 30137
+        },
+        "posterior_sample_04": {
+          "arm_mae_rad": 0.0045638419687747955,
+          "arm_max_rad": 0.39682823419570923,
+          "arm_p95_rad": 0.012134923040866847,
+          "gripper_mae": 0.002605541842058301,
+          "gripper_max": 0.08073747158050537,
+          "valid_targets": 30137
+        },
+        "posterior_sample_05": {
+          "arm_mae_rad": 0.004570470657199621,
+          "arm_max_rad": 0.37391650676727295,
+          "arm_p95_rad": 0.012196484208106954,
+          "gripper_mae": 0.0026193629018962383,
+          "gripper_max": 0.08260542154312134,
+          "valid_targets": 30137
+        },
+        "posterior_sample_06": {
+          "arm_mae_rad": 0.0045730071142315865,
+          "arm_max_rad": 0.4091276526451111,
+          "arm_p95_rad": 0.012210230529308311,
+          "gripper_mae": 0.002618583384901285,
+          "gripper_max": 0.0836840271949768,
+          "valid_targets": 30137
+        },
+        "posterior_sample_07": {
+          "arm_mae_rad": 0.004561607260257006,
+          "arm_max_rad": 0.4008367657661438,
+          "arm_p95_rad": 0.012126246094703667,
+          "gripper_mae": 0.0026163554284721613,
+          "gripper_max": 0.0838659405708313,
+          "valid_targets": 30137
+        },
+        "posterior_sample_08": {
+          "arm_mae_rad": 0.0045777540653944016,
+          "arm_max_rad": 0.402046263217926,
+          "arm_p95_rad": 0.012164568901062003,
+          "gripper_mae": 0.0026348785031586885,
+          "gripper_max": 0.08091241121292114,
+          "valid_targets": 30137
+        },
+        "posterior_sample_09": {
+          "arm_mae_rad": 0.0045877923257648945,
+          "arm_max_rad": 0.39911311864852905,
+          "arm_p95_rad": 0.012375229597091673,
+          "gripper_mae": 0.002618625294417143,
+          "gripper_max": 0.07933950424194336,
+          "valid_targets": 30137
+        },
+        "posterior_sample_10": {
+          "arm_mae_rad": 0.004586542956531048,
+          "arm_max_rad": 0.3977794647216797,
+          "arm_p95_rad": 0.012252569198608398,
+          "gripper_mae": 0.0026385351084172726,
+          "gripper_max": 0.0835728645324707,
+          "valid_targets": 30137
+        },
+        "posterior_sample_11": {
+          "arm_mae_rad": 0.004588074050843716,
+          "arm_max_rad": 0.40194034576416016,
+          "arm_p95_rad": 0.012332867085933678,
+          "gripper_mae": 0.0026253839023411274,
+          "gripper_max": 0.0799911618232727,
+          "valid_targets": 30137
+        },
+        "posterior_sample_12": {
+          "arm_mae_rad": 0.004586683586239815,
+          "arm_max_rad": 0.3997797966003418,
+          "arm_p95_rad": 0.012192900478839853,
+          "gripper_mae": 0.0026366321835666895,
+          "gripper_max": 0.08260500431060791,
+          "valid_targets": 30137
+        },
+        "posterior_sample_13": {
+          "arm_mae_rad": 0.004592588637024164,
+          "arm_max_rad": 0.39364683628082275,
+          "arm_p95_rad": 0.012323820590972888,
+          "gripper_mae": 0.0026187363546341658,
+          "gripper_max": 0.08310282230377197,
+          "valid_targets": 30137
+        },
+        "posterior_sample_14": {
+          "arm_mae_rad": 0.004587174858897924,
+          "arm_max_rad": 0.3940255045890808,
+          "arm_p95_rad": 0.012231288477778435,
+          "gripper_mae": 0.002617977326735854,
+          "gripper_max": 0.0848894715309143,
+          "valid_targets": 30137
+        },
+        "posterior_sample_15": {
+          "arm_mae_rad": 0.004578824620693922,
+          "arm_max_rad": 0.4041650891304016,
+          "arm_p95_rad": 0.012126956880092616,
+          "gripper_mae": 0.0026286253705620766,
+          "gripper_max": 0.08350145816802979,
+          "valid_targets": 30137
+        }
+      },
+      "posterior_samples": {
+        "arm_mae_rad": {
+          "mean": 0.00457502028439194,
+          "minimum": 0.004553688690066338,
+          "maximum": 0.004592588637024164
+        },
+        "arm_max_rad": {
+          "mean": 0.3938731588423252,
+          "minimum": 0.3712577819824219,
+          "maximum": 0.4091276526451111
+        },
+        "gripper_mae": {
+          "mean": 0.0026267316279700026,
+          "minimum": 0.002605541842058301,
+          "maximum": 0.002641522791236639
+        },
+        "gripper_max": {
+          "mean": 0.08235690742731094,
+          "minimum": 0.07933950424194336,
+          "maximum": 0.0848894715309143
+        }
+      },
+      "posterior_stats_batch_mean": {
+        "mean_abs_mu": 0.0004654790391214192,
+        "mean_abs_logvar": 0.0006170253618620336,
+        "KL": 1.4199031284078956e-05
+      },
+      "decoder_equivalence_max": 0.0,
+      "changed_model_tensors": 0
+    },
+    "patch": {
+      "metrics": {
+        "z0": {
+          "arm_mae_rad": 0.005947803147137165,
+          "arm_max_rad": 0.3956376314163208,
+          "arm_p95_rad": 0.01879727244377136,
+          "gripper_mae": 0.0038030024152249098,
+          "gripper_max": 0.10456043481826782,
+          "valid_targets": 30137
+        },
+        "posterior_mean": {
+          "arm_mae_rad": 0.00594748929142952,
+          "arm_max_rad": 0.39558351039886475,
+          "arm_p95_rad": 0.018792071938514704,
+          "gripper_mae": 0.0038033784367144108,
+          "gripper_max": 0.10456240177154541,
+          "valid_targets": 30137
+        },
+        "z0_training_mask": {
+          "arm_mae_rad": 0.005946137476712465,
+          "arm_max_rad": 0.3956376314163208,
+          "arm_p95_rad": 0.01879715323448181,
+          "gripper_mae": 0.0038027677219361067,
+          "gripper_max": 0.10456055402755737,
+          "valid_targets": 30137
+        },
+        "posterior_mean_training_mask": {
+          "arm_mae_rad": 0.005945826414972544,
+          "arm_max_rad": 0.3955836296081543,
+          "arm_p95_rad": 0.018792122602462758,
+          "gripper_mae": 0.0038031432777643204,
+          "gripper_max": 0.10456246137619019,
+          "valid_targets": 30137
+        },
+        "posterior_sample_00": {
+          "arm_mae_rad": 0.0057792579755187035,
+          "arm_max_rad": 0.40041881799697876,
+          "arm_p95_rad": 0.01797498762607571,
+          "gripper_mae": 0.003395550884306431,
+          "gripper_max": 0.10111045837402344,
+          "valid_targets": 30137
+        },
+        "posterior_sample_01": {
+          "arm_mae_rad": 0.0057950676418840885,
+          "arm_max_rad": 0.4006749987602234,
+          "arm_p95_rad": 0.018229961395263672,
+          "gripper_mae": 0.003416685853153467,
+          "gripper_max": 0.09744083881378174,
+          "valid_targets": 30137
+        },
+        "posterior_sample_02": {
+          "arm_mae_rad": 0.005831744987517595,
+          "arm_max_rad": 0.403179407119751,
+          "arm_p95_rad": 0.018218472786247716,
+          "gripper_mae": 0.003414911450818181,
+          "gripper_max": 0.1013190746307373,
+          "valid_targets": 30137
+        },
+        "posterior_sample_03": {
+          "arm_mae_rad": 0.00580635154619813,
+          "arm_max_rad": 0.3967154622077942,
+          "arm_p95_rad": 0.01829349994659424,
+          "gripper_mae": 0.003399839624762535,
+          "gripper_max": 0.10764402151107788,
+          "valid_targets": 30137
+        },
+        "posterior_sample_04": {
+          "arm_mae_rad": 0.005775976460427046,
+          "arm_max_rad": 0.4045671820640564,
+          "arm_p95_rad": 0.018416580557823116,
+          "gripper_mae": 0.0034354624804109335,
+          "gripper_max": 0.10476440191268921,
+          "valid_targets": 30137
+        },
+        "posterior_sample_05": {
+          "arm_mae_rad": 0.005786051973700523,
+          "arm_max_rad": 0.38867485523223877,
+          "arm_p95_rad": 0.01812476087361568,
+          "gripper_mae": 0.003380544250831008,
+          "gripper_max": 0.10188084840774536,
+          "valid_targets": 30137
+        },
+        "posterior_sample_06": {
+          "arm_mae_rad": 0.005794576369225979,
+          "arm_max_rad": 0.404629647731781,
+          "arm_p95_rad": 0.01803870201110834,
+          "gripper_mae": 0.0034131649881601334,
+          "gripper_max": 0.10908085107803345,
+          "valid_targets": 30137
+        },
+        "posterior_sample_07": {
+          "arm_mae_rad": 0.0058115520514547825,
+          "arm_max_rad": 0.3996086120605469,
+          "arm_p95_rad": 0.018105512857437094,
+          "gripper_mae": 0.0034106774255633354,
+          "gripper_max": 0.09725821018218994,
+          "valid_targets": 30137
+        },
+        "posterior_sample_08": {
+          "arm_mae_rad": 0.005819378420710564,
+          "arm_max_rad": 0.40563392639160156,
+          "arm_p95_rad": 0.018157097697257985,
+          "gripper_mae": 0.0034238100051879883,
+          "gripper_max": 0.10357123613357544,
+          "valid_targets": 30137
+        },
+        "posterior_sample_09": {
+          "arm_mae_rad": 0.005798795726150274,
+          "arm_max_rad": 0.40470558404922485,
+          "arm_p95_rad": 0.01820901148021218,
+          "gripper_mae": 0.0034292174968868494,
+          "gripper_max": 0.10532164573669434,
+          "valid_targets": 30137
+        },
+        "posterior_sample_10": {
+          "arm_mae_rad": 0.005776900332421064,
+          "arm_max_rad": 0.4041585326194763,
+          "arm_p95_rad": 0.018121838569641092,
+          "gripper_mae": 0.003435639664530754,
+          "gripper_max": 0.10521680116653442,
+          "valid_targets": 30137
+        },
+        "posterior_sample_11": {
+          "arm_mae_rad": 0.005840095691382885,
+          "arm_max_rad": 0.41117918491363525,
+          "arm_p95_rad": 0.01832125857472417,
+          "gripper_mae": 0.0034136914182454348,
+          "gripper_max": 0.10370665788650513,
+          "valid_targets": 30137
+        },
+        "posterior_sample_12": {
+          "arm_mae_rad": 0.005791703704744577,
+          "arm_max_rad": 0.4153839945793152,
+          "arm_p95_rad": 0.018259644508361754,
+          "gripper_mae": 0.003414072096347809,
+          "gripper_max": 0.10416758060455322,
+          "valid_targets": 30137
+        },
+        "posterior_sample_13": {
+          "arm_mae_rad": 0.005767663475126028,
+          "arm_max_rad": 0.38815850019454956,
+          "arm_p95_rad": 0.018245413899421657,
+          "gripper_mae": 0.0034268067684024572,
+          "gripper_max": 0.09927111864089966,
+          "valid_targets": 30137
+        },
+        "posterior_sample_14": {
+          "arm_mae_rad": 0.005850978195667267,
+          "arm_max_rad": 0.3887922763824463,
+          "arm_p95_rad": 0.018376360833644818,
+          "gripper_mae": 0.0034483480267226696,
+          "gripper_max": 0.1070365309715271,
+          "valid_targets": 30137
+        },
+        "posterior_sample_15": {
+          "arm_mae_rad": 0.0057716346345841885,
+          "arm_max_rad": 0.4014909267425537,
+          "arm_p95_rad": 0.018009787797927817,
+          "gripper_mae": 0.0034388613421469927,
+          "gripper_max": 0.10236316919326782,
+          "valid_targets": 30137
+        }
+      },
+      "posterior_samples": {
+        "arm_mae_rad": {
+          "mean": 0.005799858074169606,
+          "minimum": 0.005767663475126028,
+          "maximum": 0.005850978195667267
+        },
+        "arm_max_rad": {
+          "mean": 0.4011232443153858,
+          "minimum": 0.38815850019454956,
+          "maximum": 0.4153839945793152
+        },
+        "gripper_mae": {
+          "mean": 0.003418580236029811,
+          "minimum": 0.003380544250831008,
+          "maximum": 0.0034483480267226696
+        },
+        "gripper_max": {
+          "mean": 0.10319709032773972,
+          "minimum": 0.09725821018218994,
+          "maximum": 0.10908085107803345
+        }
+      },
+      "posterior_stats_batch_mean": {
+        "mean_abs_mu": 0.0004713987000286579,
+        "mean_abs_logvar": 0.000624585896730423,
+        "KL": 1.4940975233912468e-05
+      },
+      "decoder_equivalence_max": 0.0,
+      "changed_model_tensors": 0
+    }
+  },
+  "source_integrity": [
+    {
+      "dataset": "m2_global_matched",
+      "files": 9,
+      "mismatches": []
+    },
+    {
+      "dataset": "m2_patch_matched",
+      "files": 9,
+      "mismatches": []
+    },
+    {
+      "dataset": "m2_rollout_global_matched",
+      "files": 1086,
+      "mismatches": []
+    },
+    {
+      "dataset": "m2_rollout_patch_matched",
+      "files": 788,
+      "mismatches": []
+    },
+    {
+      "dataset": "M1 six source episodes",
+      "files": 24,
+      "mismatches": []
+    }
+  ],
+  "tests": {
+    "passed": 37
+  },
+  "artifacts": "experiments/vla/artifacts/m2_diagnostics_20261117"
+}

@@ -1,0 +1,14 @@
+# One diagnostic intervention per fresh simulator. Defaults remain unchanged.
+variants:
+  baseline:
+    args: []
+    purpose: fresh matched reference
+  B:
+    args: [gripper_control:=position_pid]
+    purpose: configured gripper PID path; existing kp=0.05 ki=0 kd=0.002; preflight required
+  C:
+    args: [contact_min_depth:=0.0001]
+    purpose: pad contact minDepth 0 to 0.1 mm; collisions retained
+  D:
+    args: [diagnostic_gripper_mimic:=true]
+    purpose: plugin software mimic command coupling; no mechanical constraint added

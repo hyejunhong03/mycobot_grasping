@@ -18,6 +18,7 @@ separate gripper_coupler node that the launch file keeps running; see GripCouple
 """
 
 import sys
+import os
 import time
 
 import rclpy
@@ -143,7 +144,8 @@ def joint_command(driving_value):
 
 def gripper_goal(driving_value, seconds=1.5):
     goal = FollowJointTrajectory.Goal()
-    goal.trajectory = JointTrajectory(joint_names=GRIPPER_JOINTS)
+    names = [n + "_mimic" if os.environ.get("P3_MIMIC_INTERFACES") == "true" and n != "gripper_controller" else n for n in GRIPPER_JOINTS]
+    goal.trajectory = JointTrajectory(joint_names=names)
     point = JointTrajectoryPoint()
     point.positions = joint_command(float(driving_value))
     point.velocities = [0.0] * len(GRIPPER_JOINTS)

@@ -42,6 +42,18 @@ def robot_description(context):
     arm_control = LaunchConfiguration("arm_control").perform(context)
     arm_cmd = "velocity" if arm_control == "velocity" else "position"
     template = open(os.path.join(pkg, "config", "mycobot_280_controllers.yaml")).read()
+    gripper_open_loop = LaunchConfiguration("gripper_open_loop_control").perform(context).lower()
+    if gripper_open_loop not in ("true", "false"):
+        raise ValueError("gripper_open_loop_control must be true or false")
+    mimic = LaunchConfiguration("diagnostic_gripper_mimic").perform(context).lower() == "true"
+    if gripper_open_loop == "false" or mimic:
+        import yaml
+        controller_config = yaml.safe_load(template)
+        controller_config["gripper_trajectory_controller"]["ros__parameters"]["open_loop_control"] = gripper_open_loop == "true"
+        if mimic:
+            params = controller_config["gripper_trajectory_controller"]["ros__parameters"]
+            params["joints"] = [n if n == "gripper_controller" else n + "_mimic" for n in params["joints"]]
+        template = yaml.safe_dump(controller_config, sort_keys=False)
     generated = tempfile.NamedTemporaryFile(
         mode="w", suffix=".yaml", prefix="mycobot_controllers_", delete=False
     )
@@ -50,7 +62,7 @@ def robot_description(context):
     controllers_file = generated.name
 
     passthrough = [
-        "gripper_control", "grip_kp", "grip_ki", "grip_kd",
+        "diagnostic_gripper_mimic", "gripper_control", "grip_kp", "grip_ki", "grip_kd",
         "grip_damping", "grip_effort", "contact_min_depth", "contact_mu",
         "camera", "camera_fov", "camera_rate", "depth", "camera_x", "camera_tilt",
         "camera_pitch", "camera_mount", "camera_xyz", "camera_rpy",
@@ -65,6 +77,22 @@ def robot_description(context):
         ],
         text=True,
     )
+    if LaunchConfiguration("gripper_control").perform(context) == "position_pid" and arm_control == "position":
+        # 0.4.10 selects POSITION_PID per GazeboSystem, not per joint.
+        # Isolate the gripper so the arm retains its original position path.
+        import copy
+        import xml.etree.ElementTree as ET
+        root = ET.fromstring(urdf)
+        system = root.find("ros2_control")
+        grip = ET.Element("ros2_control", name="GripperDiagnosticSystem", type="system")
+        grip.append(copy.deepcopy(system.find("hardware")))
+        for joint in list(system.findall("joint")):
+            if "gripper" in joint.get("name", ""):
+                system.remove(joint)
+                grip.append(joint)
+        assert len(grip.findall("joint")) == 6
+        root.append(grip)
+        urdf = ET.tostring(root, encoding="unicode")
     return XML_COMMENT.sub("", urdf)
 
 
@@ -101,6 +129,15 @@ def launch_setup(context, *args, **kwargs):
         executable="spawn_entity.py",
         output="screen",
         arguments=["-topic", "robot_description", "-entity", "mycobot_280"],
+    )
+
+    observer_camera = Node(
+        package="gazebo_ros",
+        executable="spawn_entity.py",
+        output="screen",
+        condition=IfCondition(LaunchConfiguration("observer_camera")),
+        arguments=["-file", os.path.join(pkg, "config", "observer_camera.sdf"),
+                   "-entity", "observer_camera"],
     )
 
     # The objects are generated rather than baked into the world, so that size, the
@@ -328,6 +365,7 @@ def launch_setup(context, *args, **kwargs):
     return grasp_mode_note(context) + [
         rsp,
         spawn_entity,
+        observer_camera,
         spawn_object,
         *extra,
         # The controller_manager only exists once the model is inside Gazebo, so the
@@ -368,6 +406,10 @@ def generate_launch_description():
         ),
         DeclareLaunchArgument(
             "gui", default_value="true", description="Run the Gazebo client GUI"
+        ),
+        DeclareLaunchArgument(
+            "observer_camera", default_value="false",
+            description="Spawn a fixed recording camera on /observer/overview/image_raw; works with gui:=false",
         ),
         DeclareLaunchArgument(
             "rviz", default_value="false", description="Also start RViz2"
@@ -428,6 +470,9 @@ def generate_launch_description():
             "kinematically, which is exact and is what rqt_joint_trajectory_controller "
             "can drive, but cannot grip; 'position_pid' does not track reliably here",
         ),
+        DeclareLaunchArgument("gripper_open_loop_control", default_value="true",
+                              description="Diagnostic override for gripper trajectory controller only"),
+        DeclareLaunchArgument("diagnostic_gripper_mimic", default_value="false", description="Diagnostic software command coupling; not a mechanical constraint"),
         # Finger PID tuning, only meaningful with gripper_control:=position_pid.
         DeclareLaunchArgument("grip_kp", default_value="0.05"),
         DeclareLaunchArgument("grip_ki", default_value="0.0"),
@@ -676,5 +721,5 @@ def generate_launch_description():
     )
 
     return LaunchDescription(
-        args + env + [gazebo, OpaqueFunction(function=launch_setup)]
+        args + env + [SetEnvironmentVariable("P3_MIMIC_INTERFACES", LaunchConfiguration("diagnostic_gripper_mimic")), gazebo, OpaqueFunction(function=launch_setup)]
     )

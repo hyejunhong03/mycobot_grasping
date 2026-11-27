@@ -1,0 +1,24 @@
+schema_version: 1
+source_cache: experiments/vla/artifacts/m3_expand_20261123/cache/C
+output: experiments/vla/artifacts/e4_combined_20261124
+seed: 42
+updates: 24000
+checkpoints: [3000, 6000, 12000, 18000, 22500, 24000]
+evaluate_every: 1000
+# Match C0's original 3000-step cosine prefix, then hold the original final LR.
+lr_schedule: c0_cosine_3000_then_constant_1e-5
+validation_episode: experiments/vla/artifacts/m1_additional_z20/episodes/R5_00
+validation_xy: [0.15, 0.04]
+xy_center_m: [0.18, 0.0]
+xy_scale_m: 0.05
+xy_max_age_s: 0.1
+# E4 = E2 (visual xy aux 0.1) + E3_dropout (state token dropout 0.3), three training seeds.
+# seed overrides the cache training seed (42): model init, batch sampler and augmentation RNG.
+variants:
+  E4_s42: {aux_weight: 0.1, state_dropout: 0.3, state_noise_std: 0.0, q5_noise_std: 0.0, seed: 42}
+  E4_s43: {aux_weight: 0.1, state_dropout: 0.3, state_noise_std: 0.0, q5_noise_std: 0.0, seed: 43}
+  E4_s44: {aux_weight: 0.1, state_dropout: 0.3, state_noise_std: 0.0, q5_noise_std: 0.0, seed: 44}
+rollout:
+  execute_steps: 16
+  measurement_tolerance: 0.005
+  sets: [base, scenes, unseen, perturb]

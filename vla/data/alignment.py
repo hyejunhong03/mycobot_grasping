@@ -39,18 +39,24 @@ def desired(signals, query, config, max_gap):
     return np.concatenate([arm, np.clip(g, 0, 1)], axis=-1), valid, correction
 
 
-def make_steps(signals, frames, ready, end, config, alignment):
+def make_steps(signals, frames, ready, end, config, alignment, *, first_observation=None, first_decision=None):
     stamps = np.array([f['stamp'] for f in frames])
     received = np.array([f['received_sim'] for f in frames])
     if len(stamps) < 2 or np.any(np.diff(stamps) <= 0):
         raise ValueError('Image timestamps not strictly increasing')
-    decisions = np.arange(ready, end, alignment['dt_s'])
+    # Rephased datasets can retain the last settled RGB before motion while starting
+    # decisions only once that image was actually received. Default M1 is unchanged.
+    observation_start = ready if first_observation is None else first_observation
+    decision_start = ready if first_decision is None else first_decision
+    if decision_start < observation_start:
+        raise ValueError('Decision cannot precede the first permitted observation')
+    decisions = np.arange(decision_start, end, alignment['dt_s'])
     horizon = alignment['horizon']
     rows, rejected = [], dict(no_causal_image=0, stale_image=0, missing_state=0, reused_image=0)
     last = -1
     correction = 0.
     for decision in decisions:
-        candidates = np.flatnonzero((stamps >= ready) & (stamps <= decision) & (received <= decision))
+        candidates = np.flatnonzero((stamps >= observation_start) & (stamps <= decision) & (received <= decision))
         if not len(candidates):
             rejected['no_causal_image'] += 1
             continue

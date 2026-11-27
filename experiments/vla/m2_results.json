@@ -1,0 +1,70 @@
+{
+  "milestone": "M2",
+  "date": "2026-11-17",
+  "status": "implementation_and_overfit_done_closed_loop_not_passed",
+  "m2_complete": false,
+  "implementation_checks_passed": true,
+  "unit_tests_passed": 32,
+  "paired_minibatches": true,
+  "changed_clip_tensors": 0,
+  "train_episodes": [
+    "S0_00",
+    "S0_01",
+    "S1_00",
+    "S1_01",
+    "S2_00",
+    "S2_01"
+  ],
+  "train_observations": 1928,
+  "training_updates_per_model": 3000,
+  "independent_validation": false,
+  "report": "experiments/vla/M2_RESULTS.md",
+  "audit": "experiments/vla/artifacts/m2_audit_matched/report.json",
+  "next": "Continue M2 closed-loop debugging; do not proceed to M3 on offline mean error alone",
+  "comparison": {
+    "global": {
+      "metrics": {
+        "arm_mae_rad": 0.004441371187567711,
+        "arm_max_error_rad": 0.39261144399642944,
+        "arm_p95_error_rad": 0.011917195282876492,
+        "gripper_mae": 0.0026090003084391356,
+        "gripper_max_error": 0.07919114828109741,
+        "selection_loss": 0.02067490480840206,
+        "z": "zero",
+        "scope": "same_training_episodes_no_generalization_claim"
+      },
+      "trainable_parameters": 5600327,
+      "checkpoint": "experiments/vla/artifacts/m2_global_matched/best.pt",
+      "successes": 0,
+      "rollouts": 3,
+      "failure_reasons": {
+        "S0": "measured_state_range",
+        "S1": "acceleration_limit",
+        "S2": "stale_image"
+      },
+      "minibatch_sequence_sha256": "5b7fa9ce2f3b56ca9111c95d7f55a6bc8f1230b36b601e26f5500d956d455695"
+    },
+    "patch": {
+      "metrics": {
+        "arm_mae_rad": 0.005947802681475878,
+        "arm_max_error_rad": 0.3956376016139984,
+        "arm_p95_error_rad": 0.01879720389842987,
+        "gripper_mae": 0.003803002880886197,
+        "gripper_max_error": 0.10456043481826782,
+        "selection_loss": 0.026591280475258827,
+        "z": "zero",
+        "scope": "same_training_episodes_no_generalization_claim"
+      },
+      "trainable_parameters": 5665863,
+      "checkpoint": "experiments/vla/artifacts/m2_patch_matched/best.pt",
+      "successes": 0,
+      "rollouts": 3,
+      "failure_reasons": {
+        "S0": "acceleration_limit",
+        "S1": "acceleration_limit",
+        "S2": "velocity_limit"
+      },
+      "minibatch_sequence_sha256": "5b7fa9ce2f3b56ca9111c95d7f55a6bc8f1230b36b601e26f5500d956d455695"
+    }
+  }
+}

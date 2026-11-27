@@ -1,0 +1,14 @@
+schema_version: 1
+mode: streaming
+fresh_observation_timeout_wall_s: 0.5
+inference_timeout_wall_s: 1.0
+feedback_timeout_wall_s: 0.25
+max_feedback_age_sim_s: 0.02
+max_replan_period_sim_s: 0.2
+prepare_margin_sim_s: 0.12
+header_lead_sim_s: 0.0
+notes: >-
+  Two future targets retain the observation-based absolute times. Prepare the next
+  observation before the current buffer ends; replacement goals use the measured
+  position anchor at dispatch, with no intentional future-start hold. No target
+  clipping, retiming, blending, limit relaxation, or policy weight changes.

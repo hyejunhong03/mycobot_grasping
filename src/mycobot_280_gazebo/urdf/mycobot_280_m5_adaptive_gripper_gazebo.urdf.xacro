@@ -87,6 +87,7 @@
   <xacro:arg name="camera_tilt" default="0.0"/>
   <xacro:arg name="camera_pitch" default="0.0"/>
 
+  <xacro:arg name="diagnostic_gripper_mimic" default="false"/>
   <xacro:arg name="arm_control" default="position"/>
   <xacro:arg name="arm_kp" default="200.0"/>
   <xacro:arg name="arm_ki" default="0.0"/>
@@ -668,6 +669,12 @@
        pad has to be force driven. -->
   <xacro:macro name="grip_joint" params="name multiplier:='1.0'">
     <joint name="${name}">
+      <xacro:if value="$(arg diagnostic_gripper_mimic)">
+        <xacro:unless value="${name == 'gripper_controller'}">
+          <param name="mimic">gripper_controller</param>
+          <param name="multiplier">${multiplier}</param>
+        </xacro:unless>
+      </xacro:if>
       <xacro:if value="${gripper_control == 'effort'}">
         <command_interface name="effort"/>
       </xacro:if>

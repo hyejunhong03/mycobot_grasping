@@ -1,0 +1,25 @@
+schema_version: 1
+# P1 data scaling: E4 recipe unchanged, only the training data grows.
+# Data = cache C (B1 6 + M3 40 episodes, 13962 obs) + the first N D-collection episodes in plan
+# (farthest-point) order, so D100 is a region-covering subset of D200.
+base_cache: experiments/vla/artifacts/m3_expand_20261123/cache/C
+base_xy: experiments/vla/artifacts/e4_combined_20261124/xy_supervision.pt
+validation: experiments/vla/artifacts/e4_combined_20261124/validation_R5.pt
+d_cache: experiments/vla/artifacts/d_collect_20261125/cache
+output: experiments/vla/artifacts/d_series_20261126
+# E4: 24000 updates x 64 / 13962 obs = 110 epochs. Keep the number of passes, not updates.
+epochs: 110
+round_updates_to: 1000
+checkpoint_fractions: [0.25, 0.5, 0.75, 1.0]
+evaluate_every: 5000
+train_eval_samples: 4096
+ema_decay: 0.9995
+# LR: same as E4 (cosine 1e-4 -> 1e-5 over the first 3000 updates, then constant 1e-5)
+lr_schedule: c0_cosine_3000_then_constant_1e-5
+xy_center_m: [0.18, 0.0]
+xy_scale_m: 0.05
+variants:
+  D100_s42: {d_episodes: 100, aux_weight: 0.1, state_dropout: 0.3, state_noise_std: 0.0, q5_noise_std: 0.0, seed: 42}
+  D200_s42: {d_episodes: 200, aux_weight: 0.1, state_dropout: 0.3, state_noise_std: 0.0, q5_noise_std: 0.0, seed: 42}
+  D200_s43: {d_episodes: 200, aux_weight: 0.1, state_dropout: 0.3, state_noise_std: 0.0, q5_noise_std: 0.0, seed: 43}
+  D200_s44: {d_episodes: 200, aux_weight: 0.1, state_dropout: 0.3, state_noise_std: 0.0, q5_noise_std: 0.0, seed: 44}

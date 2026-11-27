@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+<sdf version="1.6">
+  <!-- Recording only: independent from the wrist camera and policy inputs.
+       No collision or visible geometry; +X looks toward the tabletop workspace. -->
+  <model name="observer_camera">
+    <static>true</static>
+    <pose>0.70 -0.80 0.65 0 0.4616 2.2031</pose>
+    <link name="observer_camera_link">
+      <sensor name="overview" type="camera">
+        <always_on>true</always_on>
+        <update_rate>15</update_rate>
+        <visualize>false</visualize>
+        <camera name="overview">
+          <horizontal_fov>1.0471975512</horizontal_fov>
+          <image><width>1280</width><height>720</height><format>R8G8B8</format></image>
+          <clip><near>0.02</near><far>5.0</far></clip>
+        </camera>
+        <plugin name="observer_camera_ros" filename="libgazebo_ros_camera.so">
+          <ros><namespace>/observer</namespace></ros>
+          <camera_name>overview</camera_name>
+          <frame_name>observer_camera_optical</frame_name>
+        </plugin>
+      </sensor>
+    </link>
+  </model>
+</sdf>

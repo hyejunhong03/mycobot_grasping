@@ -1,0 +1,54 @@
+schema_version: 1
+milestone: M2
+scope: gazebo_overfit_only
+clip:
+  model_id: openai/clip-vit-base-patch32
+  revision: 3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268
+  mean: [0.48145466, 0.4578275, 0.40821073]
+  std: [0.26862954, 0.26130258, 0.27577711]
+  preprocessing: rgb_uint8_black_square_pad_opencv_bicubic224_normalize_once
+  global: projected_cls_l2_512
+  patch: layer12_pre_post_layernorm_exclude_cls_l2_per_token_49x768
+model:
+  d_model: 256
+  heads: 8
+  feedforward: 1024
+  context_layers: 2
+  decoder_layers: 2
+  posterior_layers: 2
+  latent_dim: 32
+  horizon: 16
+  dropout: 0.0
+training:
+  episodes: [S0_00, S0_01, S1_00, S1_01, S2_00, S2_01]
+  seed: 42
+  batch_size: 64
+  steps: 3000
+  evaluate_every: 250
+  learning_rate: 0.0001
+  min_learning_rate: 0.00001
+  weight_decay: 0.0001
+  clip_grad_norm: 1.0
+  gripper_weight: 1.0
+  kl_weight: 10.0
+  normalization_std_floor: 0.001
+  selection: minimum_z0_overfit_loss_on_the_same_six_training_episodes
+  independent_validation: false
+offline_gate:
+  arm_mae_rad_max: 0.02
+  gripper_mae_max: 0.03
+  purpose: provisional_debug_gate_not_a_grasp_success_threshold
+rollout:
+  scenes: [S0, S1, S2]
+  budget_sim_s: 70.0
+  terminal_hold_s: 2.0
+  max_initial_arm_error_rad: 0.005
+  arm_velocity_rad_s: 2.0
+  gripper_velocity_rad_s: 1.0
+  arm_acceleration_rad_s2: 10.0
+  gripper_acceleration_rad_s2: 10.0
+  lead_time_s: 0.1
+  workspace_min_m: [-0.30, -0.30, 0.0]
+  workspace_max_m: [0.30, 0.30, 0.45]
+  workspace_point: gripper_base_origin
+  note: sampled FK and rate checks only; not a collision-free or hardware-safe guarantee

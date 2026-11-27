@@ -1,0 +1,961 @@
+{
+  "status": "executor fixes implemented and validated; M2 task success still assessed separately",
+  "audit": {
+    "runs": {
+      "teacher_isolated": [
+        {
+          "path": "experiments/vla/artifacts/m2_execution_fix/teacher_isolated/S0_00",
+          "scene": "S0",
+          "success": true,
+          "execution": {
+            "ok": true,
+            "reason": null,
+            "failure": null,
+            "chunks": 223,
+            "active_end_sim": 1307.205,
+            "budget_sim_s": 30.512999999999998,
+            "cancel_verified": true,
+            "measured_state_fault": null,
+            "execution_mode": "streaming",
+            "teacher_reference": true,
+            "inference_p50_s": 0.005194205092266202,
+            "inference_p95_s": 0.005848486116155981
+          },
+          "commands": 223,
+          "sent": 223,
+          "issues": [],
+          "selected_targets_valid": 223,
+          "raw_unmatched_observation_stamps": [
+            1296.004,
+            1304.203
+          ],
+          "raw_wall_relative_to_control_p95_s": -0.0051285624154843445,
+          "raw_wall_relative_to_control_max_s": 0.0013732940424233675,
+          "source_observation_age_max_s": 0.06999999999993634,
+          "dispatch_feedback_age_max_s": 0.005000000000109139,
+          "expired_predictions": 0,
+          "goal_gap_p50_s": -0.11999999999989086,
+          "goal_gap_max_s": -0.08799999999996544,
+          "positive_goal_gaps": 0,
+          "raw_recording_lag_max_s": 0.003000000000156433,
+          "raw_recording_lag_p95_s": 0.0,
+          "raw_joint_gap_max_s": 0.004000000000132786,
+          "raw_joint_gaps_over_2ms": 6,
+          "actual_gripper_min": 0.4609071137632619,
+          "actual_gripper_max": 1.0000705644176533,
+          "raw_gripper_out_of_range_samples": 0,
+          "controller_statuses": {
+            "5": 446
+          },
+          "contacts": 961,
+          "rejected_commands": [],
+          "outcome": {
+            "success": true,
+            "controller_ok": true,
+            "lift_hold_s": 8.047000000000025,
+            "lift_start_sim": 1288.937,
+            "place_ok": true,
+            "final_place_error_m": 0.0014399804432615247,
+            "terminal_pose_stable": true,
+            "attach_lift_detach_order": true,
+            "events": [
+              {
+                "event": "attach",
+                "object_id": "cube",
+                "sim_s": 1288.081,
+                "received_sim": 1288.081
+              },
+              {
+                "event": "detach",
+                "object_id": "cube",
+                "sim_s": 1298.912,
+                "received_sim": 1298.913
+              }
+            ],
+            "max_lift_m": 0.12223749594871779
+          }
+        },
+        {
+          "path": "experiments/vla/artifacts/m2_execution_fix/teacher_isolated/S1_00",
+          "scene": "S1",
+          "success": true,
+          "execution": {
+            "ok": true,
+            "reason": null,
+            "failure": null,
+            "chunks": 224,
+            "active_end_sim": 1355.339,
+            "budget_sim_s": 30.523000000000025,
+            "cancel_verified": true,
+            "measured_state_fault": null,
+            "execution_mode": "streaming",
+            "teacher_reference": true,
+            "inference_p50_s": 0.0050433940486982465,
+            "inference_p95_s": 0.005660337029257789
+          },
+          "commands": 224,
+          "sent": 224,
+          "issues": [],
+          "selected_targets_valid": 224,
+          "raw_unmatched_observation_stamps": [
+            1327.47,
+            1353.603
+          ],
+          "raw_wall_relative_to_control_p95_s": -0.005302824784303086,
+          "raw_wall_relative_to_control_max_s": 0.03478914499282837,
+          "source_observation_age_max_s": 0.049999999999954525,
+          "dispatch_feedback_age_max_s": 0.004000000000132786,
+          "expired_predictions": 0,
+          "goal_gap_p50_s": -0.11999999999989086,
+          "goal_gap_max_s": -0.027999999999792635,
+          "positive_goal_gaps": 0,
+          "raw_recording_lag_max_s": 0.0019999999999527063,
+          "raw_recording_lag_p95_s": 0.0,
+          "raw_joint_gap_max_s": 0.0029999999999290594,
+          "raw_joint_gaps_over_2ms": 2,
+          "actual_gripper_min": 0.4609071060134531,
+          "actual_gripper_max": 1.0000705650537967,
+          "raw_gripper_out_of_range_samples": 0,
+          "controller_statuses": {
+            "5": 448
+          },
+          "contacts": 170,
+          "rejected_commands": [],
+          "outcome": {
+            "success": true,
+            "controller_ok": true,
+            "lift_hold_s": 8.075000000000045,
+            "lift_start_sim": 1337.046,
+            "place_ok": true,
+            "final_place_error_m": 0.00017100991266654682,
+            "terminal_pose_stable": true,
+            "attach_lift_detach_order": true,
+            "events": [
+              {
+                "event": "attach",
+                "object_id": "cube",
+                "sim_s": 1336.045,
+                "received_sim": 1336.045
+              },
+              {
+                "event": "detach",
+                "object_id": "cube",
+                "sim_s": 1347.035,
+                "received_sim": 1347.035
+              }
+            ],
+            "max_lift_m": 0.12327004802646414
+          }
+        },
+        {
+          "path": "experiments/vla/artifacts/m2_execution_fix/teacher_isolated/S2_00",
+          "scene": "S2",
+          "success": true,
+          "execution": {
+            "ok": true,
+            "reason": null,
+            "failure": null,
+            "chunks": 221,
+            "active_end_sim": 1403.421,
+            "budget_sim_s": 30.514999999999873,
+            "cancel_verified": true,
+            "measured_state_fault": null,
+            "execution_mode": "streaming",
+            "teacher_reference": true,
+            "inference_p50_s": 0.005082208081148565,
+            "inference_p95_s": 0.0056790419621393085
+          },
+          "commands": 221,
+          "sent": 221,
+          "issues": [],
+          "selected_targets_valid": 221,
+          "raw_unmatched_observation_stamps": [],
+          "raw_wall_relative_to_control_p95_s": -0.00582042895257473,
+          "raw_wall_relative_to_control_max_s": 0.046712661045603454,
+          "source_observation_age_max_s": 0.084999999999809,
+          "dispatch_feedback_age_max_s": 0.0029999999999290594,
+          "expired_predictions": 0,
+          "goal_gap_p50_s": -0.11999999999989086,
+          "goal_gap_max_s": -0.016000000000076398,
+          "positive_goal_gaps": 0,
+          "raw_recording_lag_max_s": 0.0029999999999290594,
+          "raw_recording_lag_p95_s": 0.0,
+          "raw_joint_gap_max_s": 0.004000000000132786,
+          "raw_joint_gaps_over_2ms": 6,
+          "actual_gripper_min": 0.46090672762305446,
+          "actual_gripper_max": 1.000070563170506,
+          "raw_gripper_out_of_range_samples": 0,
+          "controller_statuses": {
+            "5": 442
+          },
+          "contacts": 214,
+          "rejected_commands": [],
+          "outcome": {
+            "success": true,
+            "controller_ok": true,
+            "lift_hold_s": 8.06899999999996,
+            "lift_start_sim": 1385.154,
+            "place_ok": true,
+            "final_place_error_m": 0.00034309759601933344,
+            "terminal_pose_stable": true,
+            "attach_lift_detach_order": true,
+            "events": [
+              {
+                "event": "attach",
+                "object_id": "cube",
+                "sim_s": 1384.17,
+                "received_sim": 1384.172
+              },
+              {
+                "event": "detach",
+                "object_id": "cube",
+                "sim_s": 1395.134,
+                "received_sim": 1395.134
+              }
+            ],
+            "max_lift_m": 0.1230903864393169
+          }
+        }
+      ],
+      "global_isolated": [
+        {
+          "path": "experiments/vla/artifacts/m2_execution_fix/global_isolated/S0_00",
+          "scene": "S0",
+          "success": false,
+          "execution": {
+            "ok": false,
+            "reason": "measured_state_range",
+            "failure": {
+              "reason": "measured_state_range",
+              "stage": "replan_wait",
+              "sim_s": 1543.426,
+              "command_index": null
+            },
+            "chunks": 46,
+            "active_end_sim": 1543.466,
+            "budget_sim_s": 70.0,
+            "cancel_verified": true,
+            "measured_state_fault": {
+              "reason": "measured_state_range",
+              "sim_s": 1543.426,
+              "state_stamp": 1543.426,
+              "qg": [
+                0.22426589276281295,
+                -0.5703471639633264,
+                -1.9688577840412531,
+                0.9561781683894308,
+                0.0031370394873686536,
+                0.2107369674796704,
+                1.0004950464269071
+              ],
+              "joint_names": [
+                "joint5_to_joint4",
+                "joint6_to_joint5",
+                "joint3_to_joint2",
+                "joint6output_to_joint6",
+                "gripper_controller",
+                "joint2_to_joint1",
+                "gripper_base_to_gripper_left2",
+                "gripper_left3_to_gripper_left1",
+                "joint4_to_joint3",
+                "gripper_base_to_gripper_right2",
+                "gripper_base_to_gripper_right3",
+                "gripper_right3_to_gripper_right1"
+              ],
+              "positions": [
+                0.9561781683894308,
+                0.0031370394873686536,
+                -0.5703471639633264,
+                0.2107369674796704,
+                0.15044059131994736,
+                0.22426589276281295,
+                0.14690157166668438,
+                -0.1519537046261572,
+                -1.9688577840412531,
+                -0.14780235161689426,
+                -0.14773379875662052,
+                0.14725214755978477
+              ],
+              "velocities": [
+                0.047491599984623475,
+                0.04398810089612661,
+                -0.05606436812567033,
+                -0.026410064974342395,
+                0.32396121487219487,
+                -0.012467853674062444,
+                -0.04301317055601116,
+                -0.5173903378126408,
+                -0.0059407509413823625,
+                -0.042086443795782025,
+                -0.037780365643070885,
+                -0.006508858488539434
+              ]
+            },
+            "execution_mode": "streaming",
+            "teacher_reference": false,
+            "inference_p50_s": 0.010636741062626243,
+            "inference_p95_s": 0.01266350634396076
+          },
+          "commands": 46,
+          "sent": 46,
+          "issues": [],
+          "selected_targets_valid": 46,
+          "raw_unmatched_observation_stamps": [],
+          "raw_wall_relative_to_control_p95_s": -0.00030726249678991735,
+          "raw_wall_relative_to_control_max_s": 0.0020648150239139795,
+          "source_observation_age_max_s": 0.08200000000010732,
+          "dispatch_feedback_age_max_s": 0.0010000000002037268,
+          "expired_predictions": 1,
+          "goal_gap_p50_s": -0.1089999999999236,
+          "goal_gap_max_s": -0.08599999999978536,
+          "positive_goal_gaps": 0,
+          "raw_recording_lag_max_s": 0.00200000000018008,
+          "raw_recording_lag_p95_s": 0.0,
+          "raw_joint_gap_max_s": 0.003000000000156433,
+          "raw_joint_gaps_over_2ms": 2,
+          "actual_gripper_min": 0.9971062327673421,
+          "actual_gripper_max": 1.0012535642762768,
+          "raw_gripper_out_of_range_samples": 3,
+          "controller_statuses": {
+            "5": 92
+          },
+          "contacts": 205,
+          "rejected_commands": [],
+          "outcome": {
+            "success": false,
+            "controller_ok": false,
+            "lift_hold_s": 0.0,
+            "lift_start_sim": null,
+            "place_ok": false,
+            "final_place_error_m": 0.2126278052170001,
+            "terminal_pose_stable": true,
+            "attach_lift_detach_order": false,
+            "events": [],
+            "max_lift_m": 2.9477450881918582e-05
+          }
+        },
+        {
+          "path": "experiments/vla/artifacts/m2_execution_fix/global_isolated/S1_00",
+          "scene": "S1",
+          "success": false,
+          "execution": {
+            "ok": false,
+            "reason": "velocity_limit",
+            "failure": {
+              "reason": "velocity_limit",
+              "stage": "validation",
+              "sim_s": 1611.663,
+              "command_index": 357
+            },
+            "chunks": 358,
+            "active_end_sim": 1611.726,
+            "budget_sim_s": 70.0,
+            "cancel_verified": true,
+            "measured_state_fault": null,
+            "execution_mode": "streaming",
+            "teacher_reference": false,
+            "inference_p50_s": 0.01058464648667723,
+            "inference_p95_s": 0.012924096034839747
+          },
+          "commands": 358,
+          "sent": 357,
+          "issues": [],
+          "selected_targets_valid": 357,
+          "raw_unmatched_observation_stamps": [
+            1590.473,
+            1592.739
+          ],
+          "raw_wall_relative_to_control_p95_s": -0.00036141483578830955,
+          "raw_wall_relative_to_control_max_s": 0.0006704319966956973,
+          "source_observation_age_max_s": 0.049999999999954525,
+          "dispatch_feedback_age_max_s": 0.0010000000002037268,
+          "expired_predictions": 0,
+          "goal_gap_p50_s": -0.1089999999999236,
+          "goal_gap_max_s": 0.11300000000005639,
+          "positive_goal_gaps": 1,
+          "raw_recording_lag_max_s": 0.003000000000156433,
+          "raw_recording_lag_p95_s": 0.0,
+          "raw_joint_gap_max_s": 0.003000000000156433,
+          "raw_joint_gaps_over_2ms": 4,
+          "actual_gripper_min": 0.45800424487962815,
+          "actual_gripper_max": 1.000070560183586,
+          "raw_gripper_out_of_range_samples": 0,
+          "controller_statuses": {
+            "5": 712,
+            "4": 2
+          },
+          "contacts": 707,
+          "rejected_commands": [
+            {
+              "reason": "velocity_limit",
+              "t_obs": 1611.606,
+              "detail": {
+                "first_reason": "velocity_limit",
+                "events": [
+                  {
+                    "kind": "velocity",
+                    "point": 0,
+                    "joint_index": 6,
+                    "joint_name": "gripper_controller",
+                    "value": 2.4347386059509333,
+                    "limit": 1.0,
+                    "excess": 1.4347386059509333,
+                    "time": 1611.806,
+                    "location": "entry_boundary"
+                  },
+                  {
+                    "kind": "acceleration",
+                    "point": 0,
+                    "joint_index": 6,
+                    "joint_name": "gripper_controller",
+                    "value": 16.928977026980654,
+                    "limit": 10.0,
+                    "excess": 6.928977026980654,
+                    "time": 1611.806,
+                    "location": "entry_boundary"
+                  },
+                  {
+                    "kind": "acceleration",
+                    "point": 1,
+                    "joint_index": 6,
+                    "joint_name": "gripper_controller",
+                    "value": -23.738966402776835,
+                    "limit": 10.0,
+                    "excess": 13.738966402776835,
+                    "time": 1611.906,
+                    "location": "inside_chunk"
+                  }
+                ],
+                "rate_computation_valid": true,
+                "secant_velocity": [
+                  [
+                    0.2746464337038514,
+                    0.19119618703450078,
+                    -0.10844173754037684,
+                    -0.3675133006890782,
+                    -1.2584092928539167e-05,
+                    0.3304536366385733,
+                    2.4347386059509333
+                  ],
+                  [
+                    0.057420730590872535,
+                    -0.011248067021380164,
+                    -0.1057469844819077,
+                    0.2271820604803244,
+                    0.006243367679422812,
+                    0.0592517852783742,
+                    0.06084196567540872
+                  ]
+                ],
+                "sampled_acceleration": [
+                  [
+                    1.962050469703003,
+                    1.2612772899460847,
+                    0.1658434322598284,
+                    -3.3610951392689903,
+                    -0.12714187485503553,
+                    2.3526827879992216,
+                    16.928977026980654
+                  ],
+                  [
+                    -2.172257031131764,
+                    -2.024442540560651,
+                    0.026947530584715912,
+                    5.946953611699435,
+                    0.06255951772357041,
+                    -2.7120185136044572,
+                    -23.738966402776835
+                  ]
+                ],
+                "intervals": [
+                  0.1430000000000291,
+                  0.09999999999990905
+                ]
+              }
+            }
+          ],
+          "outcome": {
+            "success": false,
+            "controller_ok": false,
+            "lift_hold_s": 6.0909999999998945,
+            "lift_start_sim": 1605.5,
+            "place_ok": true,
+            "final_place_error_m": 0.0020074708464515893,
+            "terminal_pose_stable": true,
+            "attach_lift_detach_order": true,
+            "events": [
+              {
+                "event": "attach",
+                "object_id": "cube",
+                "sim_s": 1604.01,
+                "received_sim": 1604.01
+              },
+              {
+                "event": "detach",
+                "object_id": "cube",
+                "sim_s": 1611.467,
+                "received_sim": 1611.467
+              }
+            ],
+            "max_lift_m": 0.12207971234110716
+          }
+        },
+        {
+          "path": "experiments/vla/artifacts/m2_execution_fix/global_isolated/S2_00",
+          "scene": "S2",
+          "success": false,
+          "execution": {
+            "ok": true,
+            "reason": null,
+            "failure": null,
+            "chunks": 446,
+            "active_end_sim": 1700.538,
+            "budget_sim_s": 70.0,
+            "cancel_verified": true,
+            "measured_state_fault": null,
+            "execution_mode": "streaming",
+            "teacher_reference": false,
+            "inference_p50_s": 0.01074577693361789,
+            "inference_p95_s": 0.013342613214626906
+          },
+          "commands": 446,
+          "sent": 446,
+          "issues": [],
+          "selected_targets_valid": 446,
+          "raw_unmatched_observation_stamps": [
+            1635.674
+          ],
+          "raw_wall_relative_to_control_p95_s": -0.0003404610324651003,
+          "raw_wall_relative_to_control_max_s": 0.027520384988747537,
+          "source_observation_age_max_s": 0.08000000000015461,
+          "dispatch_feedback_age_max_s": 0.0019999999999527063,
+          "expired_predictions": 1,
+          "goal_gap_p50_s": -0.10799999999994725,
+          "goal_gap_max_s": 0.24900000000002365,
+          "positive_goal_gaps": 11,
+          "raw_recording_lag_max_s": 0.003000000000156433,
+          "raw_recording_lag_p95_s": 0.0,
+          "raw_joint_gap_max_s": 0.004000000000132786,
+          "raw_joint_gaps_over_2ms": 15,
+          "actual_gripper_min": 0.9947622306724374,
+          "actual_gripper_max": 1.0000705639973853,
+          "raw_gripper_out_of_range_samples": 0,
+          "controller_statuses": {
+            "5": 870,
+            "4": 22
+          },
+          "contacts": 345,
+          "rejected_commands": [],
+          "outcome": {
+            "success": false,
+            "controller_ok": true,
+            "lift_hold_s": 0.0,
+            "lift_start_sim": null,
+            "place_ok": false,
+            "final_place_error_m": 0.17974539144195176,
+            "terminal_pose_stable": true,
+            "attach_lift_detach_order": false,
+            "events": [],
+            "max_lift_m": -4.899794203705454e-08
+          }
+        }
+      ],
+      "patch_isolated": [
+        {
+          "path": "experiments/vla/artifacts/m2_execution_fix/patch_isolated/S0_00",
+          "scene": "S0",
+          "success": false,
+          "execution": {
+            "ok": true,
+            "reason": null,
+            "failure": null,
+            "chunks": 388,
+            "active_end_sim": 1803.784,
+            "budget_sim_s": 70.0,
+            "cancel_verified": true,
+            "measured_state_fault": null,
+            "execution_mode": "streaming",
+            "teacher_reference": false,
+            "inference_p50_s": 0.0108341085142456,
+            "inference_p95_s": 0.013774132262915368
+          },
+          "commands": 388,
+          "sent": 388,
+          "issues": [],
+          "selected_targets_valid": 388,
+          "raw_unmatched_observation_stamps": [
+            1751.673,
+            1775.939,
+            1801.739
+          ],
+          "raw_wall_relative_to_control_p95_s": -0.00029752546688541773,
+          "raw_wall_relative_to_control_max_s": 0.0017508529126644135,
+          "source_observation_age_max_s": 0.049000000000205546,
+          "dispatch_feedback_age_max_s": 0.0010000000002037268,
+          "expired_predictions": 0,
+          "goal_gap_p50_s": -0.08600000000001273,
+          "goal_gap_max_s": 0.18400000000019645,
+          "positive_goal_gaps": 4,
+          "raw_recording_lag_max_s": 0.0029999999999290594,
+          "raw_recording_lag_p95_s": 0.0,
+          "raw_joint_gap_max_s": 0.0039999999999054126,
+          "raw_joint_gaps_over_2ms": 11,
+          "actual_gripper_min": 0.49843727262934145,
+          "actual_gripper_max": 1.000070563303107,
+          "raw_gripper_out_of_range_samples": 0,
+          "controller_statuses": {
+            "5": 768,
+            "4": 8
+          },
+          "contacts": 0,
+          "rejected_commands": [],
+          "outcome": {
+            "success": false,
+            "controller_ok": true,
+            "lift_hold_s": 0.0,
+            "lift_start_sim": null,
+            "place_ok": false,
+            "final_place_error_m": 0.21400934557871168,
+            "terminal_pose_stable": true,
+            "attach_lift_detach_order": false,
+            "events": [],
+            "max_lift_m": -4.899794204225871e-08
+          }
+        },
+        {
+          "path": "experiments/vla/artifacts/m2_execution_fix/patch_isolated/S1_00",
+          "scene": "S1",
+          "success": false,
+          "execution": {
+            "ok": true,
+            "reason": null,
+            "failure": null,
+            "chunks": 352,
+            "active_end_sim": 1894.443,
+            "budget_sim_s": 70.0,
+            "cancel_verified": true,
+            "measured_state_fault": null,
+            "execution_mode": "streaming",
+            "teacher_reference": false,
+            "inference_p50_s": 0.010694741504266858,
+            "inference_p95_s": 0.013281477341661227
+          },
+          "commands": 352,
+          "sent": 352,
+          "issues": [],
+          "selected_targets_valid": 352,
+          "raw_unmatched_observation_stamps": [
+            1829.607,
+            1831.074,
+            1843.673,
+            1863.344
+          ],
+          "raw_wall_relative_to_control_p95_s": -0.0003703144902829081,
+          "raw_wall_relative_to_control_max_s": 0.0011118300026282668,
+          "source_observation_age_max_s": 0.049000000000205546,
+          "dispatch_feedback_age_max_s": 0.0010000000002037268,
+          "expired_predictions": 0,
+          "goal_gap_p50_s": -0.08599999999978536,
+          "goal_gap_max_s": 0.18399999999996908,
+          "positive_goal_gaps": 20,
+          "raw_recording_lag_max_s": 0.003000000000156433,
+          "raw_recording_lag_p95_s": 0.0,
+          "raw_joint_gap_max_s": 0.004000000000132786,
+          "raw_joint_gaps_over_2ms": 8,
+          "actual_gripper_min": 0.4948199216461352,
+          "actual_gripper_max": 1.0000705157423304,
+          "raw_gripper_out_of_range_samples": 0,
+          "controller_statuses": {
+            "5": 664,
+            "4": 40
+          },
+          "contacts": 0,
+          "rejected_commands": [],
+          "outcome": {
+            "success": false,
+            "controller_ok": true,
+            "lift_hold_s": 0.0,
+            "lift_start_sim": null,
+            "place_ok": false,
+            "final_place_error_m": 0.20303940503038773,
+            "terminal_pose_stable": true,
+            "attach_lift_detach_order": false,
+            "events": [],
+            "max_lift_m": -4.899794204225871e-08
+          }
+        },
+        {
+          "path": "experiments/vla/artifacts/m2_execution_fix/patch_isolated/S2_00",
+          "scene": "S2",
+          "success": false,
+          "execution": {
+            "ok": false,
+            "reason": "velocity_limit",
+            "failure": {
+              "reason": "velocity_limit",
+              "stage": "validation",
+              "sim_s": 1935.828,
+              "command_index": 89
+            },
+            "chunks": 90,
+            "active_end_sim": 1935.997,
+            "budget_sim_s": 70.0,
+            "cancel_verified": true,
+            "measured_state_fault": null,
+            "execution_mode": "streaming",
+            "teacher_reference": false,
+            "inference_p50_s": 0.010777262970805168,
+            "inference_p95_s": 0.013553910481277853
+          },
+          "commands": 90,
+          "sent": 89,
+          "issues": [],
+          "selected_targets_valid": 89,
+          "raw_unmatched_observation_stamps": [],
+          "raw_wall_relative_to_control_p95_s": -0.0003400165820494296,
+          "raw_wall_relative_to_control_max_s": -7.024791557341814e-05,
+          "source_observation_age_max_s": 0.08000000000015461,
+          "dispatch_feedback_age_max_s": 0.0010000000002037268,
+          "expired_predictions": 1,
+          "goal_gap_p50_s": -0.084999999999809,
+          "goal_gap_max_s": 0.18400000000019645,
+          "positive_goal_gaps": 8,
+          "raw_recording_lag_max_s": 0.0029999999999290594,
+          "raw_recording_lag_p95_s": 0.0,
+          "raw_joint_gap_max_s": 0.0039999999999054126,
+          "raw_joint_gaps_over_2ms": 5,
+          "actual_gripper_min": 0.47516133969289104,
+          "actual_gripper_max": 1.0000705574192714,
+          "raw_gripper_out_of_range_samples": 0,
+          "controller_statuses": {
+            "5": 162,
+            "4": 16
+          },
+          "contacts": 0,
+          "rejected_commands": [
+            {
+              "reason": "velocity_limit",
+              "t_obs": 1935.812,
+              "detail": {
+                "first_reason": "velocity_limit",
+                "events": [
+                  {
+                    "kind": "velocity",
+                    "point": 0,
+                    "joint_index": 6,
+                    "joint_name": "gripper_controller",
+                    "value": 1.1860871351906355,
+                    "limit": 1.0,
+                    "excess": 0.18608713519063547,
+                    "time": 1936.012,
+                    "location": "entry_boundary"
+                  },
+                  {
+                    "kind": "acceleration",
+                    "point": 1,
+                    "joint_index": 6,
+                    "joint_name": "gripper_controller",
+                    "value": -11.767766572196663,
+                    "limit": 10.0,
+                    "excess": 1.7677665721966633,
+                    "time": 1936.1119999999999,
+                    "location": "inside_chunk"
+                  }
+                ],
+                "rate_computation_valid": true,
+                "secant_velocity": [
+                  [
+                    0.20851763667712275,
+                    0.12766545591588835,
+                    -0.6047851514165501,
+                    0.5109065310902957,
+                    -0.005756004220510656,
+                    0.002269711340831219,
+                    1.1860871351906355
+                  ],
+                  [
+                    0.12521862983715001,
+                    0.07840484380729176,
+                    -0.09383678436287832,
+                    0.028112381696726616,
+                    -0.0012179790064703576,
+                    0.04660129547123379,
+                    0.009310477972039462
+                  ]
+                ],
+                "sampled_acceleration": [
+                  [
+                    1.1592470475423529,
+                    0.6490381299290205,
+                    -2.577388090684259,
+                    2.131785115832668,
+                    -0.11919570980017966,
+                    0.04389231719452792,
+                    6.417385344119768
+                  ],
+                  [
+                    -0.832990068400485,
+                    -0.4926061210864139,
+                    5.109483670541365,
+                    -4.827941493940082,
+                    0.04538025214044426,
+                    0.4433158413044289,
+                    -11.767766572196663
+                  ]
+                ],
+                "intervals": [
+                  0.18399999999996908,
+                  0.09999999999990905
+                ]
+              }
+            }
+          ],
+          "outcome": {
+            "success": false,
+            "controller_ok": false,
+            "lift_hold_s": 0.0,
+            "lift_start_sim": null,
+            "place_ok": false,
+            "final_place_error_m": 0.18200274722057147,
+            "terminal_pose_stable": true,
+            "attach_lift_detach_order": false,
+            "events": [],
+            "max_lift_m": -4.899794204225871e-08
+          }
+        }
+      ]
+    },
+    "checkpoints": [
+      {
+        "mode": "global",
+        "checkpoint_sha256": "6206586283adbdc068a30828ef688ef7038d315fb7c919bbb234618534844847"
+      },
+      {
+        "mode": "patch",
+        "checkpoint_sha256": "8f457e836762ad74cdbf2878c983bfcfd6ee0d80e504e331e9e44060817716a5"
+      }
+    ],
+    "passed": true,
+    "notes": "Cancelled status 5 is expected for replaced or final stopped goals; it does not assert every target was reached. Physical task scoring is independent."
+  },
+  "worker_check": {
+    "global": {
+      "max_prediction_difference": 0,
+      "compute_wall_s": [
+        0.010956946993246675,
+        0.007204873953014612,
+        0.007026760024018586,
+        0.006853873957879841,
+        0.00714363600127399
+      ],
+      "changed_clip_tensors": 0
+    },
+    "patch": {
+      "max_prediction_difference": 0,
+      "compute_wall_s": [
+        0.010513409972190857,
+        0.007130536017939448,
+        0.007124286028556526,
+        0.007088457932695746,
+        0.0075146351009607315
+      ],
+      "changed_clip_tensors": 0
+    }
+  },
+  "contact_probe": [
+    {
+      "condition": "recorded_arm_and_gripper",
+      "path": "experiments/vla/artifacts/m2_execution_fix/contact_probe_complete/00_cube_present",
+      "policy_used": false,
+      "ready": 226.677,
+      "end": 233.716,
+      "reason": "invalidated",
+      "range_fault": {
+        "reason": "measured_state_range",
+        "sim_s": 233.714,
+        "qg": [
+          0.22408942210860605,
+          -0.5691024604919583,
+          -1.9720144370023123,
+          0.9582700373523005,
+          0.0031201359635568693,
+          0.21119309716321766,
+          1.0009109534296714
+        ]
+      },
+      "command_transactions": 24,
+      "actual_gripper_min": 0.9965386349255122,
+      "actual_gripper_max": 1.0017168486234815,
+      "gripper_out_of_range_samples": 2,
+      "joint_samples": 7040,
+      "camera_probes": 725,
+      "stale_camera_probes": 1,
+      "max_camera_age_s": 0.10700000000002774,
+      "p95_camera_age_s": 0.0689999999999884,
+      "max_receipt_lag_s": 0.040000000000020464,
+      "command_schedule": "Replay saved targets and within-chunk time offsets, fresh now+0.02 header/current-state anchor each transaction; original inter-chunk wall timing not forced",
+      "fault_watchdog": "Measured range monitored during replay; no limit relaxation",
+      "nonempty_contacts": 201,
+      "collision_pairs": [
+        [
+          "cube::link::collision",
+          "mycobot_280::gripper_left1::gripper_left1_collision"
+        ]
+      ],
+      "first_contact": {
+        "side": "left",
+        "stamp": 233.711,
+        "receipt_sim": 233.711,
+        "states": [
+          {
+            "collision1": "cube::link::collision",
+            "collision2": "mycobot_280::gripper_left1::gripper_left1_collision",
+            "depths": [
+              5.436403735936332e-05,
+              5.491137775748972e-05
+            ],
+            "positions": [
+              [
+                0.19249999991428196,
+                0.012499999963715695,
+                0.024999951063066662
+              ],
+              [
+                0.19249999991429245,
+                0.0007959221587670951,
+                0.02499995104607152
+              ]
+            ]
+          }
+        ]
+      },
+      "cube_removed": false
+    },
+    {
+      "condition": "recorded_arm_and_gripper",
+      "path": "experiments/vla/artifacts/m2_execution_fix/contact_probe_complete/01_cube_removed",
+      "policy_used": false,
+      "ready": 245.906,
+      "end": 253.297,
+      "reason": null,
+      "range_fault": null,
+      "command_transactions": 24,
+      "actual_gripper_min": 0.9949034144325211,
+      "actual_gripper_max": 1.0000705463236477,
+      "gripper_out_of_range_samples": 0,
+      "joint_samples": 7392,
+      "camera_probes": 747,
+      "stale_camera_probes": 3,
+      "max_camera_age_s": 0.12899999999999068,
+      "p95_camera_age_s": 0.06999999999999318,
+      "max_receipt_lag_s": 0.01300000000000523,
+      "command_schedule": "Replay saved targets and within-chunk time offsets, fresh now+0.02 header/current-state anchor each transaction; original inter-chunk wall timing not forced",
+      "fault_watchdog": "Measured range monitored during replay; no limit relaxation",
+      "nonempty_contacts": 0,
+      "collision_pairs": [],
+      "first_contact": null,
+      "cube_removed": true
+    }
+  ],
+  "tests_passed": 55
+}

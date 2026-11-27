@@ -41,12 +41,12 @@ def save(path, data):
 
 
 class Collector(Audit):
-    def __init__(self, cfg, plan, root):
+    def __init__(self, cfg, plan, root, sensor_qos=None):
         self.recorder = None
         self.attach_events = []
         # M0 snapshots use a depth-5 sensor queue. Continuous recording must absorb
         # disk/serialization bursts without dropping high-rate joint messages.
-        super().__init__(cfg, root, sensor_qos=QoSProfile(depth=1000, reliability=ReliabilityPolicy.BEST_EFFORT))
+        super().__init__(cfg, root, sensor_qos=sensor_qos or QoSProfile(depth=1000, reliability=ReliabilityPolicy.BEST_EFFORT))
         self.plan = plan
         self.camera = yaml.safe_load((ROOT/'configs/vla/camera.yaml').read_text())
         self.create_subscription(String, '/grasp_attach/events', self.attach_event, 100)
@@ -97,13 +97,16 @@ class Collector(Audit):
                         proc.wait()
         return dict(exit=proc.returncode, wall_s=time.monotonic()-before)
 
+    def make_recorder(self, path):
+        return EpisodeRecorder(path, self.cfg)
+
     def prepare(self, path, scene, mode):
         if self.gate.reset_required:
             raise RuntimeError('Restart Gazebo after clock reversal')
         self.out = path.parent
         self.child('go_home', [], path.name+'_reset')
         self.out = path
-        self.recorder = EpisodeRecorder(path, self.cfg)
+        self.recorder = self.make_recorder(path)
         self.attach_events = []
         self.truth = []
         self.record_truth = True
@@ -112,8 +115,8 @@ class Collector(Audit):
         req = SetEntityState.Request()
         req.state.name = self.plan['object_id']
         req.state.reference_frame = 'world'
-        req.state.pose.position.x, req.state.pose.position.y = xy
-        req.state.pose.position.z = self.plan['object_size_m']/2
+        req.state.pose.position.x, req.state.pose.position.y = map(float, xy)
+        req.state.pose.position.z = float(self.plan['object_size_m'])/2
         req.state.pose.orientation.w = 1.
         if not self.service(SetEntityState, '/gazebo/set_entity_state', req).success:
             raise RuntimeError('Scene reset failed')
@@ -130,14 +133,14 @@ class Collector(Audit):
         mask = (bgr[:, :, 2] > 90) & (bgr[:, :, 2] > bgr[:, :, 1]*1.6) & (bgr[:, :, 2] > bgr[:, :, 0]*1.6)
         y, x = np.nonzero(mask)
         visible = len(x) >= 64 and x.min() >= 8 and x.max() < bgr.shape[1]-8 and y.min() >= 8 and y.max() < bgr.shape[0]-8
-        if not visible:
+        if not visible and self.plan.get('require_initial_visibility', True):
             raise RuntimeError(f'{scene}: cube not sufficiently visible from observation pose')
         return dict(scene=scene, scene_family=self.plan['episode']['initial_scene_family'],
                     camera=self.camera, episode_start_sim=self.recorder.events[0]['sim_s'],
                     split='train', purpose='M1 recorder/replay verification; not generalization evaluation',
                     language=self.plan['instruction'], mode=mode, ready_sim=ready,
                     initial_qg=self.current().tolist(),
-                    visibility=dict(red_pixels=len(x), bbox=[int(x.min()), int(y.min()), int(x.max()), int(y.max())]),
+                    visibility=dict(visible=bool(visible), red_pixels=len(x), bbox=[int(x.min()), int(y.min()), int(x.max()), int(y.max())] if len(x) else None),
                     contract=self.cfg, preprocessing='rgb8_black_square_pad_bicubic_224_no_normalization',
                     reset_id=path.name, layout_seed=0, teacher_version=command(['git','rev-parse','HEAD'])['stdout'].strip())
 
