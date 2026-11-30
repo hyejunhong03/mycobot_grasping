@@ -15,6 +15,7 @@ export OPENBLAS_NUM_THREADS=4 OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 HF_HUB_OFFLINE
 base=experiments/vla/artifacts/protocol_20261125
 e4=experiments/vla/artifacts/e4_combined_20261124/models
 ds=experiments/vla/artifacts/d_series_20261126/models
+ps=experiments/vla/artifacts/p2_series_20261127/models
 mode=${1:?mode e4|modular|all}; set_=${2:?set V|T}; shift 2
 names=(); while [ "$#" -gt 0 ] && [[ "$1" != --* ]]; do names+=("$1"); shift; done
 [ "${#names[@]}" -eq 0 ] && names=(E4_s42 E4_s43 E4_s44)
@@ -25,6 +26,8 @@ learned() {
   for name in "${names[@]}"; do
     case "$name" in
       E4_*) ck="$e4/$name/step_24000.pt" ;;
+      DP_*_ema) d="$ps/${name%_ema}"; ck="$d/$(python3 -c "import json;print(json.load(open('$d/complete.json'))['final_ema'])")" ;;
+      DP_*) d="$ps/$name"; ck="$d/$(python3 -c "import json;print(json.load(open('$d/complete.json'))['final'])")" ;;
       D*_ema) d="$ds/${name%_ema}"; ck="$d/$(python3 -c "import json;print(json.load(open('$d/complete.json'))['final_ema'])")" ;;
       D*) d="$ds/$name"; ck="$d/$(python3 -c "import json;print(json.load(open('$d/complete.json'))['final'])")" ;;
       *) echo "unknown model $name"; exit 1 ;;

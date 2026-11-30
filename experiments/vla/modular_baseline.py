@@ -94,13 +94,17 @@ def predict(name,data='C'):
     print(f'{name}: prediction error median {np.median(e):.1f} mm, mean {e.mean():.1f}, max {e.max():.1f}, <=10 mm {(e<=10).sum()}/{len(e)}')
 
 
-def point(name,rid,data='C'):
+def point(name,rid,data='C',nudge=None,variant=None):
     import rclpy,yaml
     from m1_collect import Collector
     from workspace_teacher import CompactRecorder
-    class Probe(Collector):
+    from p_nudge import NudgeMixin,target_xy
+    class Probe(NudgeMixin,Collector):
         def make_recorder(self,path):return CompactRecorder(path,self.cfg)
-    root=P/'eval'/name/tag(data);pr=json.loads((root/'predictions.json').read_text());r=next(x for x in pr['rows'] if x['id']==rid)
+    Probe.nudge=nudge
+    # nudge runs reuse the first-frame predictions (made before the cube moves) and go to eval/<set>/<variant>/modular_<data>/
+    base=P/'eval'/name/tag(data);root=base if variant is None else P/'eval'/name/variant/tag(data);root.mkdir(parents=True,exist_ok=True)
+    pr=json.loads((base/'predictions.json').read_text());r=next(x for x in pr['rows'] if x['id']==rid)
     path=root/rid
     if (path/'result.json').exists():return
     if path.exists():raise RuntimeError(f'Incomplete evidence retained at {path}; inspect before retrying')
@@ -118,21 +122,25 @@ def point(name,rid,data='C'):
         log=(path/'teacher.log').read_text() if (path/'teacher.log').exists() else ''
         picked=bool(any(e['event']=='attach' for e in outcome['events']) and outcome['lift_hold_s']>=.5)
         status='full_success' if outcome['success'] else 'pick_lift_only' if picked else 'ik_failure' if 'cannot reach the ' in log else 'execution_failure' if error else 'grasp_failed'
-        save(path/'result.json',dict(**r,model=tag(data),data=data,protocol_set=name,status=status,evaluation=outcome,execution=execution,initial_visibility=meta['visibility']))
+        row=dict(**r,model=tag(data),data=data,protocol_set=name,status=status,evaluation=outcome,execution=execution,initial_visibility=meta['visibility'],object_xy=r['xy'])
+        if nudge:row.update(nudge=nudge,nudged_xy=target_xy(r['xy'],nudge['tangential_mm']))
+        save(path/'result.json',row)
     finally:
         if node.recorder:node.recorder.close();node.recorder=None
         node.destroy_node();rclpy.shutdown()
 
 
-def run(name,limit=None,data='C'):
-    root=P/'eval'/name/tag(data);pr=json.loads((root/'predictions.json').read_text());(root/'logs').mkdir(parents=True,exist_ok=True);done=0;t=time.monotonic()
+def run(name,limit=None,data='C',extra=(),variant=None,ids=None):
+    base=P/'eval'/name/tag(data);root=base if variant is None else P/'eval'/name/variant/tag(data)
+    pr=json.loads((base/'predictions.json').read_text());(root/'logs').mkdir(parents=True,exist_ok=True);done=0;t=time.monotonic()
     for r in pr['rows']:
+        if ids and r['id'] not in ids:continue
         res=root/r['id']/'result.json'
         if not res.exists():
             if limit is not None and done>=limit:break
             if shutil.disk_usage(root).free<2*1024**3:raise RuntimeError('Less than 2 GiB free; stopped')
             subprocess.run([sys.executable,'experiments/vla/b_sim_session.py','--log',str(root/'logs'/f"{r['id']}_gazebo.log"),
-                            sys.executable,'experiments/vla/modular_baseline.py','point',r['id'],'--set',name,'--data',data],cwd=ROOT,check=True);done+=1
+                            sys.executable,'experiments/vla/modular_baseline.py','point',r['id'],'--set',name,'--data',data,*extra],cwd=ROOT,check=True);done+=1
         row=json.loads(res.read_text());print(f"{tag(data).upper()} {r['id']} pred_err={r['error_mm']:.1f}mm {row['status']}",flush=True)
     print(f'new runs {done}, {(time.monotonic()-t)/60:.1f} min',flush=True)
 
@@ -140,9 +148,16 @@ def run(name,limit=None,data='C'):
 if __name__=='__main__':
     a=argparse.ArgumentParser();a.add_argument('mode',choices=['fit','predict','point','run']);a.add_argument('id',nargs='?')
     a.add_argument('--set',default='V',choices=['V','T']);a.add_argument('--limit',type=int);a.add_argument('--final-test',action='store_true')
-    a.add_argument('--data',default='C',choices=['C','D100','D200']);args=a.parse_args()
+    a.add_argument('--data',default='C',choices=['C','D100','D200'])
+    a.add_argument('--nudge-mm',type=float,default=0.);a.add_argument('--nudge-start',type=float,default=1.5);a.add_argument('--nudge-duration',type=float,default=.5)
+    a.add_argument('--variant',help='required with --nudge-mm: results go to eval/<set>/<variant>/modular_<data>/');a.add_argument('--ids',nargs='+');args=a.parse_args()
+    nudge=None;extra=[]
+    if args.nudge_mm:
+        from p_nudge import spec
+        assert args.variant and args.set!='T';nudge=spec(args.nudge_mm,args.nudge_start,args.nudge_duration)
+        extra=['--nudge-mm',str(args.nudge_mm),'--nudge-start',str(args.nudge_start),'--nudge-duration',str(args.nudge_duration),'--variant',args.variant]
     if args.set=='T' and args.mode in ('predict','run') and not args.final_test:raise SystemExit('T is final-report only: add --final-test')
     if args.mode=='fit':fit(args.data)
     elif args.mode=='predict':predict(args.set,args.data)
-    elif args.mode=='point':point(args.set,args.id,args.data)
-    else:run(args.set,args.limit,args.data)
+    elif args.mode=='point':point(args.set,args.id,args.data,nudge,args.variant if nudge else None)
+    else:run(args.set,args.limit,args.data,extra,args.variant if nudge else None,args.ids)

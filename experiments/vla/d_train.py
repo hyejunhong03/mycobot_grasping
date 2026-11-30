@@ -23,10 +23,10 @@ from e_train import reaction
 from m2_train import evaluate
 from vla.models.act import ACT,loss
 from vla.checkpoint import contract_id
-SOURCES=['vla/models/act.py','experiments/vla/e_common.py','experiments/vla/d_train.py','experiments/vla/d_cache.py','configs/vla/d_series.yaml']
+SOURCES=['vla/models/act.py','experiments/vla/e_common.py','experiments/vla/d_train.py','experiments/vla/d_cache.py',os.environ['E_CONFIG']]
 
 
-def load_data(cfg,n_d):
+def load_data(cfg,n_d,n_p=0):
     c=torch.load(ROOT/cfg['base_cache']/'features.pt',map_location='cpu',weights_only=True)
     cm=json.loads((ROOT/cfg['base_cache']/'cache.json').read_text());dm=json.loads((ROOT/cfg['d_cache']/'cache.json').read_text())
     bx=torch.load(ROOT/cfg['base_xy'],weights_only=True);assert bx['source_cache_sha256']==cm['cache_sha256']
@@ -42,12 +42,20 @@ def load_data(cfg,n_d):
     episodes=list(dict.fromkeys(c['episode_ids']))+names[:n_d]
     info=dict(base_cache_sha256=cm['cache_sha256'],d_cache_sha256=dm['cache_sha256'],base_samples=len(c['state']),d_samples=int(sel.sum()),
               samples=len(data['state']),episodes=len(episodes),d_episodes=names[:n_d])
+    if n_p:   # P2: recovery episodes (detour actions already masked in the cache)
+        pm=json.loads((ROOT/cfg['p_cache']/'cache.json').read_text());p=torch.load(ROOT/cfg['p_cache']/'features.pt',map_location='cpu',weights_only=True,mmap=True)
+        assert p['contract']==c['contract'] and pm['xy']['center_m']==cfg['xy_center_m'] and pm['xy']['scale_m']==cfg['xy_scale_m']
+        pn=list(dict.fromkeys(p['episode_ids']));assert len(pn)>=n_p,f'P cache has {len(pn)} episodes < {n_p}'
+        pk=set(pn[:n_p]);ps=torch.tensor([e in pk for e in p['episode_ids']])
+        for k,src in [('visual','patch_features'),('text_features','text_features'),('state','state'),('action','action'),('mask','mask'),('xy','xy'),('xy_mask','xy_mask')]:
+            data[k]=torch.cat([data[k],p[src][ps]])
+        episodes+=pn[:n_p];info.update(p_cache_sha256=pm['cache_sha256'],p_samples=int(ps.sum()),samples=len(data['state']),episodes=len(episodes),p_episodes=pn[:n_p])
     return data,c['contract'],c['config'],info
 
 
 def run(name,stop_at=None):
     cfg=config();spec=cfg['variants'][name];base=ROOT/cfg['output'];out=base/'models'/name;dev='cuda' if torch.cuda.is_available() else 'cpu'
-    data,contract,cache_cfg,info=load_data(cfg,spec['d_episodes'])
+    data,contract,cache_cfg,info=load_data(cfg,spec['d_episodes'],spec.get('p_episodes',0))
     tc=dict(cache_cfg['training']);tc['seed']=spec['seed'];B=tc['batch_size'];N=info['samples']
     r=cfg['round_updates_to'];updates=-(-int(np.ceil(cfg['epochs']*N/B))//r)*r
     marks=sorted({int(round(updates*f/r))*r for f in cfg['checkpoint_fractions']})

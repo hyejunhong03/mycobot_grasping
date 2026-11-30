@@ -123,6 +123,18 @@ class DemoMotion(Node):
         # at the table while the arm is still at home.
         self.declare_parameter("look_first", False)
         self.declare_parameter("look_point", LOOK_POINT)
+        # Recovery demonstrations (VLA P2; off by default). perturb_offset = [dx, dy] in metres:
+        # the arm first goes to a deliberately wrong point (pick + offset), stops there, then
+        # corrects back onto the normal path. perturb_stage "approach": the wrong point is at
+        # approach height and the correction ends at the normal approach pose. "descend": the
+        # normal approach is flown, then the arm drops to perturb_height over the wrong point
+        # and corrects sideways to the same height over the object before the normal descend.
+        # The first arm request keeps the phase name "approach" (episode onset detection).
+        self.declare_parameter("perturb_offset", rclpy.Parameter.Type.DOUBLE_ARRAY)
+        self.declare_parameter("perturb_stage", "approach")
+        self.declare_parameter("perturb_height", 0.055)
+        self.declare_parameter("perturb_seconds", 2.5)
+        self.declare_parameter("correct_seconds", 1.5)
 
         place = self.get_parameter("place").value
         size = self.get_parameter("object_size").value
@@ -366,6 +378,14 @@ class DemoMotion(Node):
             # cross the workspace again.
             ("retreat", (place[0], place[1], retreat)),
         ]
+        offset = self._perturb_offset()
+        if offset is not None:
+            wrong = (pick[0] + offset[0], pick[1] + offset[1])
+            if self.get_parameter("perturb_stage").value == "approach":
+                targets.insert(0, ("detour", (wrong[0], wrong[1], approach)))
+            else:
+                h = self.get_parameter("perturb_height").value
+                targets[1:1] = [("detour", (wrong[0], wrong[1], h)), ("corrected", (pick[0], pick[1], h))]
         poses, seed = {}, None
         for name, target in targets:
             joints, _, error = solve(target, tool=tool, seed=seed)
@@ -379,12 +399,33 @@ class DemoMotion(Node):
         self.get_logger().info(f"{len(poses)} arm poses solved")
         return poses
 
+    def _perturb_offset(self):
+        try:
+            value = list(self.get_parameter("perturb_offset").value or [])
+        except Exception:
+            return None
+        if not value:
+            return None
+        if len(value) != 2 or self.get_parameter("perturb_stage").value not in ("approach", "descend"):
+            raise SystemExit("perturb_offset needs [dx, dy] and perturb_stage approach|descend")
+        return value
+
+    def _start(self, p):
+        """Arm moves up to the normal descend; a recovery detour is inserted when requested."""
+        if self._perturb_offset() is None:
+            return [("approach", p["approach"], 4.0, OPEN), ("descend", p["grasp"], 3.0, None)]
+        out, back = self.get_parameter("perturb_seconds").value, self.get_parameter("correct_seconds").value
+        if self.get_parameter("perturb_stage").value == "approach":
+            return [("approach", p["detour"], out, OPEN), ("approach_correct", p["approach"], back, None),
+                    ("descend", p["grasp"], 3.0, None)]
+        return [("approach", p["approach"], 4.0, OPEN), ("detour", p["detour"], out, None),
+                ("descend_correct", p["corrected"], back, None), ("descend", p["grasp"], 2.0, None)]
+
     def _sequence(self):
         p = self.waypoints
         # (label, arm pose or None, seconds, gripper command or None)
         return [
-            ("approach", p["approach"], 4.0, OPEN),
-            ("descend", p["grasp"], 3.0, None),
+            *self._start(p),
             ("close", None, 2.0, self.closed),
             ("lift", p["lift"], 3.0, None),
             ("move", p["place"], 4.0, None),

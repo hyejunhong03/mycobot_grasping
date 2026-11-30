@@ -1,0 +1,22 @@
+schema_version: 1
+# P2 recovery data: E4 recipe and D200 unchanged; add the first N recovery episodes (Teacher detour
+# then correction; detour actions masked). Same 110-epoch rule as P1, so updates grow with data.
+base_cache: experiments/vla/artifacts/m3_expand_20261123/cache/C
+base_xy: experiments/vla/artifacts/e4_combined_20261124/xy_supervision.pt
+validation: experiments/vla/artifacts/e4_combined_20261124/validation_R5.pt
+d_cache: experiments/vla/artifacts/d_collect_20261125/cache
+p_cache: experiments/vla/artifacts/p2_collect_20261127/cache
+output: experiments/vla/artifacts/p2_series_20261127
+epochs: 110
+round_updates_to: 1000
+checkpoint_fractions: [0.25, 0.5, 0.75, 1.0]
+evaluate_every: 5000
+train_eval_samples: 4096
+ema_decay: 0.9995
+lr_schedule: c0_cosine_3000_then_constant_1e-5
+xy_center_m: [0.18, 0.0]
+xy_scale_m: 0.05
+variants:
+  DP_s42: {d_episodes: 200, p_episodes: 200, aux_weight: 0.1, state_dropout: 0.3, state_noise_std: 0.0, q5_noise_std: 0.0, seed: 42}
+  DP_s43: {d_episodes: 200, p_episodes: 200, aux_weight: 0.1, state_dropout: 0.3, state_noise_std: 0.0, q5_noise_std: 0.0, seed: 43}
+  DP_s44: {d_episodes: 200, p_episodes: 200, aux_weight: 0.1, state_dropout: 0.3, state_noise_std: 0.0, q5_noise_std: 0.0, seed: 44}
